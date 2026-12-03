@@ -12,3 +12,26 @@ export const OFFICIAL_LINKS = {
   license: 'https://github.com/mkr-infinity/mkr-music/blob/main/LICENSE',
   issues: 'https://github.com/mkr-infinity/mkr-music/issues',
 };
+
+export interface ReleaseInfo {
+  version: string;
+  sizeBytes: number;
+  sizeLabel: string;
+  publishedAt: string;
+}
+
+export const EMPTY_RELEASE: ReleaseInfo = {
+  version: '',
+  sizeBytes: 0,
+  sizeLabel: '',
+  publishedAt: '',
+};
+
+declare const __MKR_RELEASE__: ReleaseInfo | undefined;
+
+export function getLatestRelease(): ReleaseInfo {
+  if (typeof __MKR_RELEASE__ !== 'undefined' && __MKR_RELEASE__) {
+    return __MKR_RELEASE__;
+  }
+  return EMPTY_RELEASE;
+}

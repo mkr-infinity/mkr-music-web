@@ -43,7 +43,8 @@ export const FaqSection: React.FC = () => {
             type="button"
             aria-expanded={allExpanded}
             onClick={toggleAll}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-full bg-graphite-900/90 border border-anime-green/35 px-4 text-sm font-semibold text-anime-green hover:bg-graphite-850 transition-colors"
+            className="clay-cookie-chip text-sm font-semibold text-anime-green self-start"
+            style={{ padding: '0.625rem 1.125rem' }}
           >
             <ChevronsUpDown className="h-4 w-4" aria-hidden="true" />
             <span>{allExpanded ? 'Collapse all' : 'Expand all'}</span>

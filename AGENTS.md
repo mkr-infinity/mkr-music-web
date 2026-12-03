@@ -23,13 +23,15 @@ Keep this file concise, structured, and updated whenever durable preferences, wo
 - **Tooling:** Use `pnpm` (`pnpm run build` for production).
 - **Preview refresh:** Delete `dist` and `dist-ssr`, run fresh `pnpm run build`, then start preview.
 - **URL & SEO:** Read `siteUrl` from `site.config.json` (`SITE_URL` env overrides; invalid/missing -> `https://mkr-infinity.github.io/mkr-music-web/`). Derive Vite `base`, canonical URLs, OG/Twitter tags, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt`, and `CNAME` (custom domain only) at build time.
-- **Pre-rendering:** Pre-render `/`, `/install/`, and `404.html` to static HTML via React `renderToString` + `hydrateRoot`.
-- **Factual Rules:** Verify claims against `mkr-infinity/mkr-music` (Android 8.0+, GPL-3.0, free/ad-free); no fake ratings/downloads; state non-affiliation with Spotify, YouTube, or JioSaavn.
+- **Pre-rendering:** Pre-render `/`, `/install/`, `/changelog/`, `/about/`, `/privacy/`, and `404.html` to static HTML via React `renderToString` + `hydrateRoot`.
+- **Factual Rules:** Verify claims against `mkr-infinity/mkr-music` (Android 8.0+, GPL-3.0, free/ad-free); no fake ratings/downloads; state non-affiliation with Spotify or YouTube. Write for everyday Android users, not technical jargon.
 - **Visual & Responsive:**
-  - Material 3 Expressive direction; no anime backgrounds.
+  - Claymorphism + Material 3 Expressive direction on a graphite dark background (`#080809`) (cookie-style clay buttons, claymorphic popups, Record Wall features shelf); no anime backgrounds.
+  - Use `rem` + `clamp()` and `@container` queries instead of generic `@media` width breakpoints; use `rem` for button padding.
   - Immersive = easy to adjust across all devices and works cleanly on all screen sizes.
+- **Releases & Downloads:** Never hardcode app version or APK size; fetch from latest GitHub release / `CHANGELOG.md` at build time and always keep `releases/latest/download/mkr-music-universal.apk` as the APK download URL.
 - **Content & Structure:**
-  - App-first: lead with real Canvas Player screenshot + plain-language Android benefits.
+- **App-first:** Lead with real Immersive Player screenshot + plain-language Android benefits.
   - Follow hero with real screenshots + 3 clear listening benefits.
   - Keep homepage interactive, direct official APK link visible, and clear links to dedicated guides.
   - Prioritize installation guide before feature walkthroughs; explain outside-Play-Store install and Play Protect in beginner-friendly language.
