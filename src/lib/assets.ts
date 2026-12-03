@@ -58,10 +58,7 @@ export function handleLogoError(e: React.SyntheticEvent<HTMLImageElement, Event>
     target.src = getAssetUrl('assets/branding/mkr-music-logo.jpg');
   } else if (attempt === 1) {
     target.setAttribute('data-error-attempt', '2');
-    target.src = './favicon.jpg';
-  } else if (attempt === 2) {
-    target.setAttribute('data-error-attempt', '3');
-    target.src = './assets/branding/mkr-music-logo.jpg';
+    target.src = getAssetUrl('favicon.jpg');
   }
 }
 
@@ -73,10 +70,7 @@ export function handleScreenshotError(
   const attempt = Number(target.getAttribute('data-error-attempt') || 0);
   if (attempt === 0) {
     target.setAttribute('data-error-attempt', '1');
-    target.src = `./assets/screenshots/${filename}`;
-  } else if (attempt === 1) {
-    target.setAttribute('data-error-attempt', '2');
-    target.src = `assets/screenshots/${filename}`;
+    target.src = getAssetUrl(`assets/screenshots/${filename}`);
   }
 }
 
@@ -88,9 +82,6 @@ export function handleDeveloperAvatarError(e: React.SyntheticEvent<HTMLImageElem
     target.src = getAssetUrl('assets/developer_avatar.png');
   } else if (attempt === 1) {
     target.setAttribute('data-error-attempt', '2');
-    target.src = './assets/developer_avatar.png';
-  } else if (attempt === 2) {
-    target.setAttribute('data-error-attempt', '3');
     target.src = APP_LOGO;
   }
 }

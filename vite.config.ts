@@ -197,7 +197,7 @@ function buildRouteHead(
     description: PAGE_META['/'].description,
     operatingSystem: 'Android 8.0+',
     softwareRequirements: 'Android 8.0 or higher',
-    applicationCategory: 'MusicApplication',
+    applicationCategory: 'MultimediaApplication',
     ...(release.version ? { softwareVersion: release.version } : {}),
     ...(release.sizeLabel ? { fileSize: release.sizeLabel } : {}),
     keywords:
@@ -220,7 +220,7 @@ function buildRouteHead(
     downloadUrl:
       'https://github.com/mkr-infinity/mkr-music/releases/latest/download/mkr-music-universal.apk',
     author: { '@id': `${site.siteUrl}#developer` },
-    datePublished: '2025-01-01',
+    datePublished: '2026-10-24',
     dateModified: release.publishedAt || LAST_UPDATED,
   };
 
@@ -277,10 +277,16 @@ function buildRouteHead(
   if (route === '/about/') {
     graph.push({
       '@type': 'AboutPage',
+      '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: meta.title,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${site.siteUrl}#website` },
       about: { '@id': `${site.siteUrl}#app` },
       mainEntity: { '@id': `${site.siteUrl}#developer` },
+      primaryImageOfPage: ogImageUrl,
+      dateModified: LAST_UPDATED,
     });
   }
 
@@ -327,18 +333,34 @@ function buildRouteHead(
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'Does MKR Music include ads or subscriptions?',
+          name: 'How does ad-free streaming work in MKR Music?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'No. MKR Music is 100% free, open-source (GPL-3.0), and ad-free with no paid tiers.',
+            text: 'MKR Music streams songs from YouTube Music with zero banner or audio ads. You can search and play immediately without signing in, or optionally connect your account to sync likes and playlists.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Can I import Spotify playlists into MKR Music?',
+          name: 'Can I import my Spotify playlists?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. MKR Music lets you import Spotify playlists and CSV track lists with automatic matching.',
+            text: 'Yes, MKR Music includes built-in Spotify and CSV playlist import with automatic track matching. You do not need a paid subscription to bring your playlists over.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How does offline listening work?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'MKR Music works as an offline music player APK with song downloads and automatic smart caching (5s to 90s delay). Cached songs and local playlists are stored directly on your Android phone.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does MKR Music include synced lyrics and an equalizer?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes, MKR Music displays word-by-word and line-synced lyrics over blurred artwork and lets you tap any line to jump to that verse. It also includes a 10-band equalizer with presets, bass boost, and quick Bluetooth output switching.',
           },
         },
       ],
@@ -351,18 +373,26 @@ function buildRouteHead(
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'How does offline music caching work in MKR Music?',
+          name: 'How does smart offline caching work?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'You can download songs directly or enable auto-caching after 5 to 90 seconds of playback, plus scan local MP3, FLAC, M4A, OGG, and WAV files.',
+            text: 'In Settings -> Storage, you can set a caching delay between 5 and 90 seconds and cap maximum cache size. Songs you listen past that delay are saved automatically so they replay offline without using mobile data again.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Does MKR Music support synced lyrics offline?',
+          name: 'How do synced lyrics and local playlists work?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. Synchronized lyrics are pre-cached with downloaded tracks so you can read and seek lyrics offline.',
+            text: 'MKR Music supports word-by-word and line-by-line lyrics with provider switching and tap-to-seek. You can also create, reorder, and play local playlists saved on your device.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How do I back up my offline playlists?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Open Settings -> Backup & Restore to export your playlists, listening history, and preferences into a local archive file you can restore anytime or when switching phones.',
           },
         },
       ],
@@ -372,10 +402,14 @@ function buildRouteHead(
   if (route === '/privacy/') {
     graph.push({
       '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: meta.title,
       description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${site.siteUrl}#website` },
       about: { '@id': `${site.siteUrl}#app` },
+      primaryImageOfPage: ogImageUrl,
       dateModified: LAST_UPDATED,
     });
   }
@@ -386,8 +420,10 @@ function buildRouteHead(
       : CORE_FEATURES.slice(0, 8);
     graph.push({
       '@type': 'TechArticle',
-      headline: versionRelease ? title : `MKR Music ${release.version || 'Latest'} Changelog`,
+      headline: title,
       description,
+      image: ogImageUrl,
+      mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
       url: canonicalUrl,
       datePublished: versionRelease?.date || release.publishedAt || LAST_UPDATED,
       dateModified: versionRelease?.date || release.publishedAt || LAST_UPDATED,
@@ -398,7 +434,7 @@ function buildRouteHead(
     });
   }
 
-  if (route !== '/404/' && route !== '/privacy/') {
+  if (route !== '/404/' && route !== '/privacy/' && route !== '/about/') {
     graph.push({
       '@type': 'WebPage',
       '@id': `${canonicalUrl}#webpage`,
@@ -413,7 +449,8 @@ function buildRouteHead(
     });
   }
 
-  const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  const finalGraph = route === '/404/' ? [] : graph;
+  const jsonLd = finalGraph.length > 0 ? JSON.stringify({ '@context': 'https://schema.org', '@graph': finalGraph }) : '';
   const robotsContent =
     route === '/404/'
       ? robots
@@ -425,10 +462,9 @@ function buildRouteHead(
   return [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
-    `<meta name="keywords" content="${escapeHtml(keywords)}" />`,
-    `<meta name="author" content="Mohammad Kaif Raja" />`,
+    ...(route === '/404/' ? [] : [`<meta name="keywords" content="${escapeHtml(keywords)}" />`, `<meta name="author" content="Mohammad Kaif Raja" />`]),
     `<meta name="robots" content="${robotsContent}" />`,
-    `<link rel="canonical" href="${canonicalUrl}" />`,
+    ...(route === '/404/' ? [] : [`<link rel="canonical" href="${canonicalUrl}" />`]),
     `<link rel="icon" href="${site.basePath}favicon.ico" sizes="any" />`,
     `<link rel="shortcut icon" href="${site.basePath}favicon.ico" />`,
     `<link rel="icon" type="image/png" sizes="48x48" href="${site.basePath}favicon-48x48.png" />`,
@@ -437,23 +473,27 @@ function buildRouteHead(
     `<link rel="icon" type="image/png" sizes="512x512" href="${site.basePath}favicon-512x512.png" />`,
     `<link rel="apple-touch-icon" sizes="180x180" href="${site.basePath}apple-touch-icon.png" />`,
     `<link rel="manifest" href="${site.basePath}site.webmanifest" />`,
-    `<meta property="og:locale" content="en_US" />`,
-    `<meta property="og:site_name" content="MKR Music" />`,
-    `<meta property="og:type" content="${ogType}" />`,
-    `<meta property="og:url" content="${canonicalUrl}" />`,
-    `<meta property="og:title" content="${escapeHtml(title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(description)}" />`,
-    `<meta property="og:image" content="${ogImageUrl}" />`,
-    `<meta property="og:image:type" content="image/png" />`,
-    `<meta property="og:image:alt" content="MKR Music — Free Open-Source Android Music Player" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
-    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
-    `<meta name="twitter:image" content="${ogImageUrl}" />`,
-    `<meta name="twitter:image:alt" content="MKR Music — Free Open-Source Android Music Player" />`,
-    `<script type="application/ld+json">${jsonLd}</script>`,
+    ...(route === '/404/'
+      ? []
+      : [
+          `<meta property="og:locale" content="en_US" />`,
+          `<meta property="og:site_name" content="MKR Music" />`,
+          `<meta property="og:type" content="${ogType}" />`,
+          `<meta property="og:url" content="${canonicalUrl}" />`,
+          `<meta property="og:title" content="${escapeHtml(title)}" />`,
+          `<meta property="og:description" content="${escapeHtml(description)}" />`,
+          `<meta property="og:image" content="${ogImageUrl}" />`,
+          `<meta property="og:image:type" content="image/png" />`,
+          `<meta property="og:image:alt" content="${escapeHtml(title)}" />`,
+          `<meta property="og:image:width" content="1200" />`,
+          `<meta property="og:image:height" content="630" />`,
+          `<meta name="twitter:card" content="summary_large_image" />`,
+          `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+          `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+          `<meta name="twitter:image" content="${ogImageUrl}" />`,
+          `<meta name="twitter:image:alt" content="${escapeHtml(title)}" />`,
+        ]),
+    ...(jsonLd ? [`<script type="application/ld+json">${jsonLd}</script>`] : []),
   ].join('\n    ');
 }
 
@@ -567,7 +607,7 @@ function prerenderAndSeoPlugin(
         sitemapUrls
           .map(
             (u) =>
-              `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${u.priority}</priority>${
+              `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>${
                 u.images.length
                   ? '\n' + u.images.map((img) => `    <image:image><image:loc>${img}</image:loc></image:image>`).join('\n')
                   : ''
@@ -596,11 +636,16 @@ function prerenderAndSeoPlugin(
             .slice(0, 12)
         : [];
 
+      const releaseMetaSummary = [release.version, release.sizeLabel ? `APK ${release.sizeLabel}` : '', 'GPL-3.0']
+        .filter(Boolean)
+        .join(', ');
+
       const llmsTxt = [
         '# MKR Music',
         '',
-        `> Free, open-source Android music player (${release.version}, ${release.sizeLabel}, GPL-3.0) for Android 8.0+. Streams YouTube Music ad-free, imports Spotify playlists, and supports offline caching, local playlists, synced lyrics, and a 10-band equalizer.`,
+        `> Free, open-source Android music player (${releaseMetaSummary}) for Android 8.0+. Streams YouTube Music ad-free, imports Spotify playlists, and supports offline caching, local playlists, synced lyrics, and a 10-band equalizer.`,
         '',
+        '## Core Guides & Pages',
         `- Official Website: ${site.siteUrl}`,
         `- Features Overview: ${site.siteUrl}features/`,
         `- Offline Player & Lyrics Guide: ${site.siteUrl}offline-music-player/`,
@@ -611,9 +656,15 @@ function prerenderAndSeoPlugin(
         `- About: ${site.siteUrl}about/`,
         `- Privacy Policy: ${site.siteUrl}privacy/`,
         `- Privacy Policy (Raw Markdown): ${site.siteUrl}privacy.md`,
-        '- GitHub Repository: https://github.com/mkr-infinity/mkr-music',
+        `- Full LLM Context: ${site.siteUrl}llms-full.txt`,
+        `- XML Sitemap: ${site.siteUrl}sitemap.xml`,
+        '',
+        '## Specifications',
+        '- Package / Repo: https://github.com/mkr-infinity/mkr-music',
         '- Official APK Download: https://github.com/mkr-infinity/mkr-music/releases/latest/download/mkr-music-universal.apk',
-        `- Latest Version: ${release.version} (${release.sizeLabel})`,
+        `- Latest Version: ${[release.version || 'latest', release.sizeLabel ? `(${release.sizeLabel} release asset)` : ''].filter(Boolean).join(' ')}`,
+        '- Minimum OS: Android 8.0+ (API 26+)',
+        '- License: GPL-3.0 (Free, no ads, no paid tiers)',
         `- Last Updated: ${LAST_UPDATED}`,
         '',
         '## Key Features',
@@ -631,6 +682,14 @@ function prerenderAndSeoPlugin(
         '',
       ].join('\n');
       fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf8');
+
+      const llmsFullTxt = [
+        llmsTxt,
+        '## Frequently Asked Questions',
+        ...FAQ_ITEMS.flatMap((item) => [`### ${item.question}`, item.answer, '']),
+        ...(rawPrivacyMd ? ['## Privacy Policy', rawPrivacyMd.trim(), ''] : []),
+      ].join('\n');
+      fs.writeFileSync(path.join(distDir, 'llms-full.txt'), llmsFullTxt, 'utf8');
       if (rawPrivacyMd) {
         fs.writeFileSync(path.join(distDir, 'privacy.md'), rawPrivacyMd, 'utf8');
       }
