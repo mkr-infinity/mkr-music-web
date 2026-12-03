@@ -8,10 +8,11 @@ export const Navbar: React.FC = () => {
   const homeBase = getRouteUrl('/');
 
   const navLinks = [
-    { label: 'Record Wall', href: `${homeBase}#features` },
+    { label: 'Features', href: `${homeBase}#features` },
     { label: 'Screens', href: `${homeBase}#screenshots` },
+    { label: 'Changelog', href: getRouteUrl('/changelog/') },
     { label: 'Install', href: getRouteUrl('/install/') },
-    { label: 'FAQ', href: `${homeBase}#faq` },
+    { label: 'About', href: getRouteUrl('/about/') },
   ];
 
   return (

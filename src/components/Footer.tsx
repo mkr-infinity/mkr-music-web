@@ -11,6 +11,7 @@ import { APP_LOGO, getRouteUrl, handleLogoError } from '@/lib/assets';
 import { GithubIcon, InstagramIcon, TelegramIcon } from './BrandIcons';
 
 export const Footer: React.FC = () => {
+  const homeBase = getRouteUrl('/');
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -24,12 +25,15 @@ export const Footer: React.FC = () => {
           
           {/* Brand Info (2 cols) */}
           <div className="lg:col-span-2 flex flex-col items-start">
-            <a href="#" className="flex items-center gap-3 mb-4 group">
+            <a href={homeBase} className="flex items-center gap-3 mb-4 group">
               <div className="w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-anime-green via-anime-yellow to-anime-cream shadow-neo-glow-green overflow-hidden">
                 <img
                   src={APP_LOGO}
                   onError={handleLogoError}
                   alt="MKR Music"
+                  width={40}
+                  height={40}
+                  loading="lazy"
                   className="w-full h-full object-cover rounded-full"
                 />
               </div>
@@ -38,13 +42,13 @@ export const Footer: React.FC = () => {
                   MKR Music
                 </span>
                 <span className="block text-[10px] font-mono text-anime-cream/50">
-                  Android Music Client
+                  Android Music Player
                 </span>
               </div>
             </a>
 
             <p className="text-sm text-anime-cream/65 leading-relaxed max-w-sm mb-6">
-              A free, open-source YouTube Music & local player for Android. Crafted for instantaneous audio streaming, smart caching, and acoustic mastery.
+              A free, open-source music player app for Android. Stream YouTube Music ad-free, import Spotify playlists, and listen offline. Not affiliated with Spotify or YouTube.
             </p>
 
             <div className="flex items-center gap-3">
@@ -94,28 +98,38 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-sm text-anime-cream/70">
               <li>
-                <a href="#features" className="hover:text-anime-cream transition-colors">
-                  Features & UI
+                <a href={`${homeBase}#features`} className="hover:text-anime-cream transition-colors">
+                  Features
                 </a>
               </li>
               <li>
-                <a href="#sound" className="hover:text-anime-cream transition-colors">
-                  10-Band Equalizer
-                </a>
-              </li>
-              <li>
-                <a href="#screenshots" className="hover:text-anime-cream transition-colors">
+                <a href={`${homeBase}#screenshots`} className="hover:text-anime-cream transition-colors">
                   App Screenshots
                 </a>
               </li>
               <li>
-                <a href="#requirements" className="hover:text-anime-cream transition-colors">
-                  Specifications
+                <a href={`${homeBase}#requirements`} className="hover:text-anime-cream transition-colors">
+                  Requirements
                 </a>
               </li>
               <li>
-                <a href="#support" className="hover:text-anime-cream transition-colors">
-                  Support & Backing
+                <a href={`${homeBase}#faq`} className="hover:text-anime-cream transition-colors">
+                  FAQ
+                </a>
+              </li>
+              <li>
+                <a href={getRouteUrl('/changelog/')} className="hover:text-anime-cream transition-colors">
+                  Changelog
+                </a>
+              </li>
+              <li>
+                <a href={getRouteUrl('/about/')} className="hover:text-anime-cream transition-colors">
+                  About
+                </a>
+              </li>
+              <li>
+                <a href={getRouteUrl('/privacy/')} className="hover:text-anime-cream transition-colors">
+                  Privacy
                 </a>
               </li>
             </ul>

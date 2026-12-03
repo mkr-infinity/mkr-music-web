@@ -4,7 +4,7 @@ import { getAssetUrl, handleScreenshotError } from '@/lib/assets';
 
 export interface ScreenshotItem {
   title: string;
-  category: 'tri-engine' | 'playback' | 'discovery' | 'tuning' | 'settings';
+  category: 'streaming' | 'playback' | 'discovery' | 'tuning' | 'settings';
   file: string;
   alt: string;
   description: string;
@@ -12,60 +12,46 @@ export interface ScreenshotItem {
 
 export const SCREENSHOTS: ScreenshotItem[] = [
   {
-    title: 'Playlist Migration',
-    category: 'tri-engine',
+    title: 'Spotify Playlist Import',
+    category: 'streaming',
     file: 'spotify.jpg',
-    alt: 'MKR Music playlist migration screen',
-    description: 'Import playlists and track lists cleanly into your unified music queue.',
+    alt: 'MKR Music Spotify playlist import screen',
+    description: 'Import your Spotify playlists into MKR Music with automatic track matching.',
   },
   {
     title: 'YouTube Music Library Sync',
-    category: 'tri-engine',
+    category: 'streaming',
     file: 'ytsync.jpg',
     alt: 'MKR Music YouTube Music synchronization screen',
     description: 'Synchronize your YouTube Music likes, custom playlists, and listening history in one place.',
-  },
-  {
-    title: 'JioSaavn & YT Music Dual Stream',
-    category: 'tri-engine',
-    file: 'iosavan.jpg',
-    alt: 'MKR Music JioSaavn and YouTube Music dual streaming catalogue',
-    description: 'Listen from JioSaavn regional catalogues and YouTube Music simultaneously in one unified app.',
   },
   {
     title: 'A Home for Every Mood',
     category: 'discovery',
     file: 'home.jpg',
     alt: 'MKR Music home screen with mood filters, quick picks and community playlists',
-    description: 'Dynamic home screen with quick picks, recent rotations, and atmospheric mood filters.',
+    description: 'Dynamic home screen with quick picks, recent rotations, and mood filters.',
   },
   {
     title: 'Find What You Feel',
     category: 'discovery',
     file: 'search.jpg',
     alt: 'MKR Music search screen with instant suggestions and album artwork',
-    description: 'Rapid search with instant song suggestions, trending music, and rich album artwork.',
+    description: 'Fast search with instant song suggestions and album artwork.',
   },
   {
     title: 'The Player, Made Personal',
     category: 'playback',
     file: 'player.jpg',
     alt: 'MKR Music now playing screen with album art and listening controls',
-    description: 'Material 3 playback interface with seamless controls, queue management, and volume normalization.',
+    description: 'Material 3 playback interface with queue management and volume normalization.',
   },
   {
-    title: 'Artwork Takes Over',
+    title: 'Immersive Artwork Player',
     category: 'playback',
     file: 'immersive_player.jpg',
     alt: 'MKR Music immersive player with full-screen artwork',
-    description: 'Full-screen immersive player mode letting high-res cover art fill the entire display.',
-  },
-  {
-    title: 'Canvas Video Player',
-    category: 'playback',
-    file: 'canvas_player.jpg',
-    alt: 'MKR Music canvas player with artwork and playback information',
-    description: 'Ambient canvas loops and animated visual motion synced directly with song playback.',
+    description: 'Full-screen immersive player mode letting high-res cover art fill the display.',
   },
   {
     title: 'Synchronized Lyrics',
@@ -78,49 +64,49 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     title: 'Artist Deep Dive',
     category: 'discovery',
     file: 'artist.jpg',
-    alt: 'MKR Music artist profile with biography and top songs',
-    description: 'Rich artist profiles with discographies, singles, related creators, and biographies.',
+    alt: 'MKR Music artist profile with top songs and albums',
+    description: 'Artist profiles with albums, singles, and related artists.',
   },
   {
     title: 'Hardware Audio Chooser',
     category: 'tuning',
     file: 'audio_output.jpg',
-    alt: 'MKR Music audio output chooser with Bluetooth and audio quality options',
-    description: 'Direct routing to Bluetooth headphones, USB DACs, and system audio engines.',
+    alt: 'MKR Music audio output chooser with Bluetooth and speaker options',
+    description: 'Quick routing to Bluetooth headphones, speakers, and device audio outputs.',
   },
   {
     title: '10-Band Equalizer',
     category: 'tuning',
     file: 'equalizer.jpg',
     alt: 'MKR Music 10-band equalizer interface with presets and bass boost',
-    description: 'Parametric acoustic fine-tuning with 10 decibel sliders and custom sound presets.',
+    description: 'Fine-tune your audio with 10 frequency sliders and built-in sound presets.',
   },
   {
     title: 'Atmosphere & Appearance',
     category: 'settings',
     file: 'appearance.jpg',
     alt: 'MKR Music appearance settings for themes, launcher icons and fonts',
-    description: 'Custom themes, accent colors, launcher icon styles, and display typography.',
+    description: 'Custom themes, accent colors, launcher icon styles, and typography options.',
   },
   {
     title: 'Storage & Cache Control',
     category: 'settings',
     file: 'storage_cache.jpg',
     alt: 'MKR Music storage screen with adjustable song cache timing and limits',
-    description: 'Fine-grained song caching delay (5s–90s) and protective capacity quota controls.',
+    description: 'Adjustable song caching delay (5s–90s) and storage quota controls.',
   },
   {
     title: 'Streamlined Settings',
     category: 'settings',
     file: 'settings.jpg',
     alt: 'MKR Music settings screen with clean categories and direct search',
-    description: 'Organized preference categories with instant keyword search and zero clutter.',
+    description: 'Organized preference categories with instant keyword search.',
   },
 ];
 
 const FILTERS = [
-  { id: 'all', label: 'All Screens (15)' },
-  { id: 'tri-engine', label: 'Streaming & Sync' },
+  { id: 'all', label: `All Screens (${SCREENSHOTS.length})` },
+  { id: 'streaming', label: 'Streaming & Sync' },
   { id: 'playback', label: 'Playback & Lyrics' },
   { id: 'discovery', label: 'Discovery' },
   { id: 'tuning', label: 'Audio & EQ' },
@@ -155,8 +141,8 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ onOpenScre
             Inside the Android App
           </h2>
           <p className="text-base sm:text-lg text-anime-cream/75 leading-relaxed">
-            Captured directly from MKR Music on Android. Tap any screen to open the claymorphism
-            preview popup.
+            Real screenshots captured from MKR Music on Android. Tap any screen to open the
+            claymorphism preview popup.
           </p>
         </div>
 

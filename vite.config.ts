@@ -4,8 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { PAGE_META, FAQ_ITEMS, LAST_UPDATED, CORE_FEATURES, type AppRoute } from './src/lib/seo-data';
+import { FALLBACK_RELEASE, type ReleaseInfo } from './src/lib/release';
+import { parseAndSanitizeChangelog, type ChangelogRelease } from './src/lib/changelog';
 
 const DEFAULT_FALLBACK_URL = 'https://mkr-infinity.github.io/mkr-music-web/';
+const UPSTREAM_CHANGELOG_URL = 'https://raw.githubusercontent.com/mkr-infinity/mkr-music/main/CHANGELOG.md';
+const UPSTREAM_RELEASE_URL = 'https://api.github.com/repos/mkr-infinity/mkr-music/releases/latest';
 
 interface SiteResolution {
   siteUrl: string;
@@ -47,6 +51,56 @@ function resolveSite(): SiteResolution {
   return { siteUrl, origin: parsed.origin, basePath, hostname, isCustomDomain };
 }
 
+async function fetchTextWithTimeout(url: string, timeoutMs = 3500): Promise<string | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'mkr-music-web-build' },
+    });
+    if (!res.ok) return null;
+    return await res.text();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadLatestRelease(): Promise<ReleaseInfo> {
+  const raw = await fetchTextWithTimeout(UPSTREAM_RELEASE_URL);
+  if (!raw) return FALLBACK_RELEASE;
+  try {
+    const data = JSON.parse(raw) as {
+      tag_name?: string;
+      published_at?: string;
+      assets?: Array<{ name?: string; size?: number }>;
+    };
+    const apk = data.assets?.find((a) => a.name?.endsWith('.apk')) ?? data.assets?.[0];
+    const sizeBytes = apk?.size && apk.size > 0 ? apk.size : FALLBACK_RELEASE.sizeBytes;
+    const sizeLabel = `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB`;
+    return {
+      version: data.tag_name || FALLBACK_RELEASE.version,
+      sizeBytes,
+      sizeLabel,
+      publishedAt: (data.published_at || FALLBACK_RELEASE.publishedAt).slice(0, 10),
+    };
+  } catch {
+    return FALLBACK_RELEASE;
+  }
+}
+
+async function loadChangelog(): Promise<ChangelogRelease[]> {
+  const liveMd = await fetchTextWithTimeout(UPSTREAM_CHANGELOG_URL);
+  if (liveMd && liveMd.includes('## ')) {
+    return parseAndSanitizeChangelog(liveMd);
+  }
+  const fallbackPath = path.resolve(__dirname, 'src/data/CHANGELOG.fallback.md');
+  const fallbackMd = fs.existsSync(fallbackPath) ? fs.readFileSync(fallbackPath, 'utf8') : '';
+  return parseAndSanitizeChangelog(fallbackMd);
+}
+
 function escapeHtml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -55,7 +109,7 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function buildRouteHead(route: AppRoute, site: SiteResolution): string {
+function buildRouteHead(route: AppRoute, site: SiteResolution, release: ReleaseInfo): string {
   const meta = PAGE_META[route];
   const canonicalUrl =
     route === '/' ? site.siteUrl : `${site.siteUrl}${route.replace(/^\/+/, '')}`;
@@ -65,9 +119,14 @@ function buildRouteHead(route: AppRoute, site: SiteResolution): string {
   const personSchema = {
     '@type': 'Person',
     '@id': `${site.siteUrl}#developer`,
-    name: 'MKR Infinity',
+    name: 'Mohammad Kaif Raja',
+    alternateName: 'mkr-infinity',
     url: 'https://mkr-infinity.github.io',
-    sameAs: ['https://github.com/mkr-infinity'],
+    sameAs: [
+      'https://github.com/mkr-infinity',
+      'https://www.instagram.com/mkr_infinity',
+      'https://t.me/mkr_infinity',
+    ],
   };
 
   const websiteSchema = {
@@ -84,6 +143,17 @@ function buildRouteHead(route: AppRoute, site: SiteResolution): string {
     name: 'MKR Music',
     operatingSystem: 'Android 8.0+',
     applicationCategory: 'MusicApplication',
+    softwareVersion: release.version,
+    fileSize: release.sizeLabel,
+    image: ogImageUrl,
+    screenshot: [
+      `${site.siteUrl}assets/screenshots/immersive_player.jpg`,
+      `${site.siteUrl}assets/screenshots/home.jpg`,
+      `${site.siteUrl}assets/screenshots/lyrics.jpg`,
+      `${site.siteUrl}assets/screenshots/equalizer.jpg`,
+    ],
+    featureList: CORE_FEATURES,
+    sameAs: ['https://github.com/mkr-infinity/mkr-music'],
     license: 'https://www.gnu.org/licenses/gpl-3.0.html',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -91,7 +161,7 @@ function buildRouteHead(route: AppRoute, site: SiteResolution): string {
     downloadUrl:
       'https://github.com/mkr-infinity/mkr-music/releases/latest/download/mkr-music-universal.apk',
     author: { '@id': `${site.siteUrl}#developer` },
-    dateModified: LAST_UPDATED,
+    dateModified: release.publishedAt || LAST_UPDATED,
   };
 
   const breadcrumbItems = [
@@ -135,6 +205,16 @@ function buildRouteHead(route: AppRoute, site: SiteResolution): string {
     });
   }
 
+  if (route === '/about/') {
+    graph.push({
+      '@type': 'AboutPage',
+      url: canonicalUrl,
+      name: meta.title,
+      about: { '@id': `${site.siteUrl}#app` },
+      mainEntity: { '@id': `${site.siteUrl}#developer` },
+    });
+  }
+
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
   return [
@@ -158,7 +238,12 @@ function buildRouteHead(route: AppRoute, site: SiteResolution): string {
   ].join('\n    ');
 }
 
-function prerenderAndSeoPlugin(site: SiteResolution, isSsr: boolean): Plugin {
+function prerenderAndSeoPlugin(
+  site: SiteResolution,
+  isSsr: boolean,
+  release: ReleaseInfo,
+  changelog: ChangelogRelease[]
+): Plugin {
   return {
     name: 'mkr-prerender-seo',
     async closeBundle() {
@@ -175,6 +260,10 @@ function prerenderAndSeoPlugin(site: SiteResolution, isSsr: boolean): Plugin {
         configFile: false,
         base: site.basePath,
         plugins: [react()],
+        define: {
+          __MKR_RELEASE__: JSON.stringify(release),
+          __MKR_CHANGELOG__: JSON.stringify(changelog),
+        },
         resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
         build: {
           ssr: path.resolve(__dirname, 'src/entry-server.tsx'),
@@ -193,12 +282,15 @@ function prerenderAndSeoPlugin(site: SiteResolution, isSsr: boolean): Plugin {
       const routes: Array<{ route: AppRoute; outFile: string }> = [
         { route: '/', outFile: path.join(distDir, 'index.html') },
         { route: '/install/', outFile: path.join(distDir, 'install', 'index.html') },
+        { route: '/changelog/', outFile: path.join(distDir, 'changelog', 'index.html') },
+        { route: '/about/', outFile: path.join(distDir, 'about', 'index.html') },
+        { route: '/privacy/', outFile: path.join(distDir, 'privacy', 'index.html') },
         { route: '/404/', outFile: path.join(distDir, '404.html') },
       ];
 
       for (const { route, outFile } of routes) {
         const appHtml = render(route);
-        const headHtml = buildRouteHead(route, site);
+        const headHtml = buildRouteHead(route, site, release);
         let pageHtml = template.replace(
           /<!--SEO_HEAD_START-->[\s\S]*?<!--SEO_HEAD_END-->/,
           headHtml
@@ -208,8 +300,7 @@ function prerenderAndSeoPlugin(site: SiteResolution, isSsr: boolean): Plugin {
         fs.writeFileSync(outFile, pageHtml, 'utf8');
       }
 
-      // Generate sitemap.xml, robots.txt, llms.txt, and optional CNAME
-      const indexRoutes: AppRoute[] = ['/', '/install/'];
+      const indexRoutes: AppRoute[] = ['/', '/install/', '/changelog/', '/about/', '/privacy/'];
       const sitemapXml =
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
         `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -223,25 +314,47 @@ function prerenderAndSeoPlugin(site: SiteResolution, isSsr: boolean): Plugin {
         `\n</urlset>\n`;
       fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
-      const robotsTxt = `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}sitemap.xml\n`;
+      const robotsTxt = [
+        'User-agent: Googlebot',
+        'Allow: /',
+        '',
+        'User-agent: Bingbot',
+        'Allow: /',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        '',
+        'User-agent: *',
+        'Allow: /',
+        '',
+        `Sitemap: ${site.siteUrl}sitemap.xml`,
+        '',
+      ].join('\n');
       fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
 
       const llmsTxt = [
         '# MKR Music',
         '',
-        '> Free, open-source Android music player (GPL-3.0) for Android 8.0+. Streams YouTube Music and JioSaavn in one app, imports Spotify playlists, and includes a 10-band equalizer, synced lyrics, and smart offline caching with zero ads.',
+        `> Free, open-source Android music player (${release.version}, ${release.sizeLabel}, GPL-3.0) for Android 8.0+. Streams YouTube Music ad-free, imports Spotify playlists, and supports offline caching, local playlists, synced lyrics, and a 10-band equalizer.`,
         '',
         `- Official Website: ${site.siteUrl}`,
         `- Install Guide: ${site.siteUrl}install/`,
+        `- Changelog: ${site.siteUrl}changelog/`,
+        `- About: ${site.siteUrl}about/`,
+        `- Privacy: ${site.siteUrl}privacy/`,
         '- GitHub Repository: https://github.com/mkr-infinity/mkr-music',
         '- Official APK Download: https://github.com/mkr-infinity/mkr-music/releases/latest/download/mkr-music-universal.apk',
+        `- Latest Version: ${release.version} (${release.sizeLabel})`,
         `- Last Updated: ${LAST_UPDATED}`,
         '',
         '## Key Features',
         ...CORE_FEATURES.map((f) => `- ${f}`),
         '',
         '## Disclaimer',
-        'MKR Music is an independent open-source project and is not affiliated with Spotify, YouTube, or JioSaavn.',
+        'MKR Music is an independent open-source project by Mohammad Kaif Raja (mkr-infinity) and is not affiliated with Spotify or YouTube.',
         '',
       ].join('\n');
       fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf8');
@@ -250,17 +363,27 @@ function prerenderAndSeoPlugin(site: SiteResolution, isSsr: boolean): Plugin {
         fs.writeFileSync(path.join(distDir, 'CNAME'), `${site.hostname}\n`, 'utf8');
       }
 
+      const indexNowKey = (process.env.INDEXNOW_KEY || '').trim();
+      if (indexNowKey) {
+        fs.writeFileSync(path.join(distDir, `${indexNowKey}.txt`), `${indexNowKey}\n`, 'utf8');
+      }
+
       fs.rmSync(ssrOutDir, { recursive: true, force: true });
     },
   };
 }
 
-export default defineConfig(({ isSsrBuild }) => {
+export default defineConfig(async ({ isSsrBuild }) => {
   const site = resolveSite();
+  const [release, changelog] = await Promise.all([loadLatestRelease(), loadChangelog()]);
 
   return {
-    plugins: [react(), prerenderAndSeoPlugin(site, Boolean(isSsrBuild))],
+    plugins: [react(), prerenderAndSeoPlugin(site, Boolean(isSsrBuild), release, changelog)],
     base: site.basePath,
+    define: {
+      __MKR_RELEASE__: JSON.stringify(release),
+      __MKR_CHANGELOG__: JSON.stringify(changelog),
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'),

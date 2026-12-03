@@ -1,9 +1,10 @@
 import React from 'react';
 import { Smartphone, HardDrive, Cpu, Shield, ArrowUpRight, Code2 } from 'lucide-react';
-import { OFFICIAL_LINKS } from '@/lib/release';
+import { OFFICIAL_LINKS, getLatestRelease } from '@/lib/release';
 import { GithubIcon } from './BrandIcons';
 
 export const Requirements: React.FC = () => {
+  const release = getLatestRelease();
   return (
     <section id="requirements" className="py-24 relative overflow-hidden" aria-label="System Requirements & Open Source">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +61,7 @@ export const Requirements: React.FC = () => {
                 500 MB Free
               </h3>
               <p className="text-sm text-anime-cream/70 leading-relaxed">
-                The universal package is lightweight (~35 MB), leaving ample room for high-res song caching and offline tracks.
+                The universal APK ({release.version}) is {release.sizeLabel}, leaving plenty of room for cached and offline tracks.
               </p>
             </div>
             <div className="pt-4 mt-4 border-t border-white/5 text-[11px] font-mono text-anime-yellow">

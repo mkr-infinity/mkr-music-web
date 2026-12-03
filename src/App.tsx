@@ -11,6 +11,9 @@ import { SupportSection } from './components/SupportSection';
 import { StickyDownload } from './components/StickyDownload';
 import { Footer } from './components/Footer';
 import { InstallPage } from './pages/InstallPage';
+import { ChangelogPage } from './pages/ChangelogPage';
+import { AboutPage } from './pages/AboutPage';
+import { PrivacyPage } from './pages/PrivacyPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { normalizeRoute } from './lib/assets';
 import type { AppRoute } from './lib/seo-data';
@@ -42,6 +45,9 @@ export function App({ route }: AppProps) {
           </>
         )}
         {currentRoute === '/install/' && <InstallPage />}
+        {currentRoute === '/changelog/' && <ChangelogPage />}
+        {currentRoute === '/about/' && <AboutPage />}
+        {currentRoute === '/privacy/' && <PrivacyPage />}
         {currentRoute === '/404/' && <NotFoundPage />}
       </main>
 

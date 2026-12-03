@@ -5,7 +5,7 @@ import { CORE_FEATURES, LAST_UPDATED } from '@/lib/seo-data';
 export const WhatIsSection: React.FC = () => {
   return (
     <section id="about" className="px-4 sm:px-6 lg:px-8 py-10" aria-labelledby="what-is-heading">
-      <div className="mx-auto max-w-5xl neo-glass-card p-6 sm:p-8 rounded-3xl space-y-6">
+      <div className="mx-auto max-w-6xl clay-card p-6 sm:p-8 space-y-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <h2 id="what-is-heading" className="text-2xl sm:text-3xl font-extrabold text-anime-cream tracking-tight">
             What is MKR Music?
@@ -16,10 +16,10 @@ export const WhatIsSection: React.FC = () => {
         </div>
 
         <p className="text-base leading-relaxed text-anime-cream/80">
-          <strong className="text-anime-cream">MKR Music</strong> is a free, open-source Android music
-          player (GPL-3.0) for Android 8.0 and newer. It works as a unified YouTube Music client and
-          JioSaavn player in one app, lets you import Spotify playlists without a subscription, and
-          plays ad-free with a 10-band equalizer, synchronized lyrics, and smart offline caching.
+          <strong className="text-anime-cream">MKR Music</strong> is a free, open-source music
+          player app for Android (8.0 and newer). It lets you stream YouTube Music without ads,
+          import your Spotify playlists, download or cache songs for offline listening, and tune
+          your sound with synced lyrics and a 10-band equalizer.
         </p>
 
         <div>
@@ -43,7 +43,7 @@ export const WhatIsSection: React.FC = () => {
           <Info className="h-4 w-4 shrink-0 text-anime-yellow mt-0.5" aria-hidden="true" />
           <span>
             Independent open-source project. MKR Music is not affiliated with, endorsed by, or
-            sponsored by Spotify, YouTube, Google, or JioSaavn.
+            sponsored by Spotify, YouTube, or Google.
           </span>
         </p>
       </div>

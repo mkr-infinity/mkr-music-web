@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Disc3, Eye, HardDrive, Layers, Music2, Radio, Users } from 'lucide-react';
+import { Disc3, Eye, HardDrive, Music2 } from 'lucide-react';
 import { getAssetUrl, handleScreenshotError } from '@/lib/assets';
-import { DiscordIcon, LastfmIcon, YouTubeMusicIcon } from './BrandIcons';
+import { DiscordIcon, LastfmIcon, SpotifyIcon, YouTubeMusicIcon } from './BrandIcons';
 
 interface FeaturesShowcaseProps {
   onOpenScreenshot: (index: number) => void;
@@ -15,7 +15,6 @@ interface RecordFeature {
   description: string;
   file: string;
   shotIndex: number;
-  tone: 'emerald' | 'amber' | 'neutral';
   icon: React.ComponentType<{ size?: number | string; className?: string }>;
 }
 
@@ -24,60 +23,55 @@ const RECORDS: RecordFeature[] = [
     id: 'yt-sync',
     title: 'YouTube Music Sync',
     subtitle: 'Likes, Mixes & Playlists',
-    tag: 'CLOUD SYNC',
+    tag: 'STREAMING',
     description:
-      'Keep your YouTube Music likes, custom playlists, and listening history synced with low-latency playback and zero ads.',
+      'Stream YouTube Music ad-free and optionally sign in to keep your liked songs, mixes, and playlists synced.',
     file: 'ytsync.jpg',
     shotIndex: 1,
-    tone: 'amber',
     icon: YouTubeMusicIcon,
   },
   {
-    id: 'jiosaavn',
-    title: 'JioSaavn Dual Stream',
-    subtitle: 'Regional + Global Search',
-    tag: 'UNIFIED QUEUE',
+    id: 'spotify-import',
+    title: 'Spotify Playlist Import',
+    subtitle: 'Bring Playlists Over',
+    tag: 'IMPORT',
     description:
-      'Search JioSaavn regional catalogues and YouTube Music side by side in one unified search bar and queue.',
-    file: 'iosavan.jpg',
-    shotIndex: 2,
-    tone: 'emerald',
-    icon: Layers,
+      'Import your Spotify playlists or CSV track lists into MKR Music with automatic track matching—no paid subscription needed.',
+    file: 'spotify.jpg',
+    shotIndex: 0,
+    icon: SpotifyIcon,
   },
   {
     id: 'lyrics-canvas',
-    title: 'Canvas & Synced Lyrics',
-    subtitle: 'Live Motion & Verse Seek',
-    tag: 'PLAYBACK',
+    title: 'Synced Lyrics & Artwork',
+    subtitle: 'Word & Line Seeking',
+    tag: 'LYRICS',
     description:
-      'Full-screen Canvas video loops and time-aligned lyrics over softened album artwork—tap any line to jump straight to that verse.',
+      'Read word-by-word or line-synced lyrics over blurred album artwork, switch lyrics providers, and tap any line to jump to that verse.',
     file: 'lyrics.jpg',
-    shotIndex: 8,
-    tone: 'neutral',
+    shotIndex: 6,
     icon: Music2,
   },
   {
-    id: 'smart-cache',
-    title: 'Smart Offline Cache',
-    subtitle: '5s–90s Delay & Quota',
-    tag: 'OFFLINE READY',
+    id: 'offline-local',
+    title: 'Offline Songs & Local Playlists',
+    subtitle: 'Smart Cache & Downloads',
+    tag: 'OFFLINE',
     description:
-      'Cache tracks automatically after a configurable delay (5s to 90s) and cap local storage usage so favorites play anywhere.',
+      'Download songs for offline playback, auto-cache tracks after 5s to 90s, and organize local playlists right on your phone.',
     file: 'storage_cache.jpg',
-    shotIndex: 13,
-    tone: 'emerald',
+    shotIndex: 11,
     icon: HardDrive,
   },
   {
     id: 'discord-rpc',
     title: 'Discord Rich Presence',
-    subtitle: 'Live Track Broadcast',
-    tag: 'SOCIAL',
+    subtitle: 'Live Track Status',
+    tag: 'DISCORD',
     description:
-      'Display your active track title, artist, album art, and playback progress directly on your Discord profile in real time.',
+      'Optionally share what you are listening to—track title, artist, album art, and progress—on your Discord profile.',
     file: 'player.jpg',
-    shotIndex: 5,
-    tone: 'neutral',
+    shotIndex: 4,
     icon: DiscordIcon,
   },
   {
@@ -86,10 +80,9 @@ const RECORDS: RecordFeature[] = [
     subtitle: 'Shared Rooms & Scrobbling',
     tag: 'COMMUNITY',
     description:
-      'Sync playback in Listen Together rooms with friends and scrobble every track automatically to Last.fm.',
+      'Listen in sync with friends in Listen Together rooms and optionally scrobble your plays to Last.fm.',
     file: 'appearance.jpg',
-    shotIndex: 12,
-    tone: 'amber',
+    shotIndex: 10,
     icon: LastfmIcon,
   },
 ];
@@ -111,11 +104,12 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
             className="font-extrabold tracking-tight text-anime-cream"
             style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.2vw, 3rem)' }}
           >
-            The MKR Music Record Wall
+            What can MKR Music do?
           </h2>
           <p className="text-base sm:text-lg text-anime-cream/75 leading-relaxed">
-            Hover any sleeve to lift it off the shelf, or click a record to slide the vinyl out and
-            inspect the feature.
+            MKR Music combines ad-free YouTube Music streaming, Spotify playlist import, offline
+            caching, synced lyrics, and a 10-band equalizer. Hover any sleeve to lift it off the
+            shelf, or click a record to slide the vinyl out.
           </p>
         </div>
 
@@ -165,7 +159,7 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full bg-black/25 px-3.5 py-1.5 font-mono text-xs text-anime-green">
                 <Disc3 size={14} className="animate-spin-slow" aria-hidden="true" />
-                <span>Now Playing Sleeve • {activeRecord.tag}</span>
+                <span>Selected Feature • {activeRecord.tag}</span>
               </div>
 
               <h3

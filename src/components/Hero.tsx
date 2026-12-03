@@ -1,14 +1,16 @@
 import React from 'react';
-import { Download, ArrowRight, Disc3, Zap, Shield, Layers } from 'lucide-react';
-import { OFFICIAL_LINKS } from '@/lib/release';
+import { Download, ArrowRight, Disc3, Shield, HardDrive } from 'lucide-react';
+import { OFFICIAL_LINKS, getLatestRelease } from '@/lib/release';
 import { getAssetUrl, getRouteUrl, handleScreenshotError } from '@/lib/assets';
-import { GithubIcon, YouTubeMusicIcon } from './BrandIcons';
+import { GithubIcon, SpotifyIcon, YouTubeMusicIcon } from './BrandIcons';
 
 interface HeroProps {
   onOpenScreenshot: (index: number) => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
+  const release = getLatestRelease();
+
   return (
     <section
       className="relative px-4 sm:px-6 lg:px-8 overflow-hidden"
@@ -29,20 +31,24 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
             </h1>
 
             <p className="text-base sm:text-lg text-anime-cream/80 max-w-xl leading-relaxed">
-              A fast, ad-free Material Design music player for Android. Sync your YouTube Music
-              library and stream JioSaavn audio in one app with dynamic artwork theming and
-              synchronized lyrics.
+              An ad-free music app for Android. Stream YouTube Music, import your Spotify
+              playlists, save songs for offline listening, and enjoy synced lyrics and a 10-band
+              equalizer.
             </p>
 
             {/* Cookie Clay Chips */}
             <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
               <span className="clay-cookie-chip text-anime-yellow">
                 <YouTubeMusicIcon size={13} />
-                <span>YT Music Sync</span>
+                <span>YouTube Music</span>
+              </span>
+              <span className="clay-cookie-chip text-anime-green">
+                <SpotifyIcon size={13} />
+                <span>Spotify Import</span>
               </span>
               <span className="clay-cookie-chip text-anime-cream">
-                <Layers size={13} className="text-anime-green" />
-                <span>JioSaavn Dual Stream</span>
+                <HardDrive size={13} className="text-anime-green" />
+                <span>Offline Cache</span>
               </span>
               <a
                 href={getRouteUrl('/install/')}
@@ -59,10 +65,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
                 href={OFFICIAL_LINKS.universalApkDownload}
                 download={OFFICIAL_LINKS.universalApkName}
                 className="clay-cookie-btn text-sm sm:text-base"
-                aria-label="Download Universal APK for Android"
+                aria-label={`Download MKR Music ${release.version} Universal APK for Android`}
               >
                 <Download size={19} className="stroke-[2.5]" aria-hidden="true" />
-                <span>Download Universal APK</span>
+                <span>Download APK ({release.version})</span>
               </a>
 
               <a
@@ -80,12 +86,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
             {/* Clay Spec Pill */}
             <div className="clay-card px-4 py-3 flex flex-wrap items-center gap-3 text-xs font-mono text-anime-cream/75">
               <span>
-                Package: <strong className="text-anime-green">{OFFICIAL_LINKS.universalApkName}</strong>
+                APK: <strong className="text-anime-green">{release.version} ({release.sizeLabel})</strong>
               </span>
               <span className="text-white/20">•</span>
               <span className="inline-flex items-center gap-1.5">
                 <Shield size={13} className="text-anime-yellow" />
-                <span>GPL-3.0 Open-Source</span>
+                <span>GPL-3.0 Open Source</span>
               </span>
               <span className="text-white/20">•</span>
               <span>Android 8.0+</span>
@@ -103,14 +109,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
 
                 <button
                   type="button"
-                  onClick={() => onOpenScreenshot(7)}
-                  aria-label="Preview Canvas Player screenshot"
+                  onClick={() => onOpenScreenshot(5)}
+                  aria-label="Preview Immersive Player screenshot"
                   className="relative block w-full rounded-[1.875rem] overflow-hidden cursor-pointer bg-graphite-950 aspect-[9/16]"
                 >
                   <img
-                    src={getAssetUrl('assets/screenshots/canvas_player.jpg')}
-                    onError={(e) => handleScreenshotError(e, 'canvas_player.jpg')}
-                    alt="MKR Music Canvas Player interface on Android"
+                    src={getAssetUrl('assets/screenshots/immersive_player.jpg')}
+                    onError={(e) => handleScreenshotError(e, 'immersive_player.jpg')}
+                    alt="MKR Music Immersive Player interface on Android"
                     width={540}
                     height={1170}
                     fetchPriority="high"
@@ -119,17 +125,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
                     <span className="text-xs font-mono text-anime-cream/90 flex items-center gap-2">
                       <Disc3 size={14} className="text-anime-yellow animate-spin-slow" />
-                      <span>Tap to inspect Canvas Player</span>
+                      <span>Tap to inspect Immersive Player</span>
                     </span>
                   </div>
                 </button>
-              </div>
-
-              <div className="hidden sm:flex clay-emerald px-3.5 py-2.5 items-center gap-2.5 absolute -top-3 -left-6">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-anime-green/20 text-anime-green">
-                  <Zap size={16} />
-                </span>
-                <span className="text-xs font-bold text-anime-cream">0-Buffer Lag</span>
               </div>
             </div>
           </div>
