@@ -75,20 +75,31 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Claymorphism Mobile Menu Popup */}
+        {/* Claymorphism Floating Mobile Sheet */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-3 clay-popup p-4 space-y-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center rounded-2xl px-4 py-3 text-sm font-bold text-anime-cream hover:bg-white/10 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+          <nav
+            aria-label="Mobile navigation"
+            className="md:hidden mt-3 clay-popup p-4 space-y-2 shadow-2xl"
+          >
+            <div className="flex items-center justify-between px-2 pb-2 border-b border-white/10">
+              <span className="text-xs font-mono uppercase tracking-wider text-anime-green">
+                Navigate
+              </span>
+              <span className="text-[11px] font-mono text-anime-cream/55">MKR Music</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="clay-cookie-chip justify-start px-4 py-3 text-sm font-bold text-anime-cream hover:text-anime-green"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </nav>
         )}
       </div>
     </header>

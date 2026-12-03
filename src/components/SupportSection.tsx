@@ -94,7 +94,7 @@ export const SupportSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           
           {/* Card 1: Direct UPI (India) */}
-          <div className="neo-glass-card p-8 sm:p-10 flex flex-col justify-between border-anime-green/30 hover:border-anime-green/50">
+          <div className="clay-emerald p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-6">
                 <div className="w-12 h-12 rounded-2xl bg-anime-green/15 text-anime-green flex items-center justify-center border border-anime-green/30">
@@ -171,7 +171,7 @@ export const SupportSection: React.FC = () => {
           </div>
 
           {/* Card 2: Buy Me a Coffee (International) */}
-          <div className="neo-glass-card p-8 sm:p-10 flex flex-col justify-between border-anime-yellow/30 hover:border-anime-yellow/50 neo-glass-yellow-card">
+          <div className="clay-amber p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-6">
                 <div className="w-12 h-12 rounded-2xl bg-anime-yellow/15 text-anime-yellow flex items-center justify-center border border-anime-yellow/30">
@@ -240,7 +240,7 @@ export const SupportSection: React.FC = () => {
           onClick={() => setShowThankYouModal(false)}
         >
           <div
-            className="relative w-full max-w-md p-6 sm:p-8 rounded-3xl neo-glass-card border border-anime-green/40 shadow-2xl overflow-hidden text-center m-auto"
+            className="relative w-full max-w-md p-6 sm:p-8 clay-popup overflow-hidden text-center m-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -287,7 +287,7 @@ export const SupportSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowThankYouModal(false)}
-              className="w-full py-3.5 px-6 rounded-2xl font-bold text-sm bg-gradient-to-r from-anime-green to-emerald-500 text-graphite-950 shadow-neo-glow-green hover:brightness-110 transition-all cursor-pointer"
+              className="clay-cookie-btn w-full text-sm"
             >
               You're Awesome! Close
             </button>

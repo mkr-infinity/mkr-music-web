@@ -441,3 +441,69 @@ dialog.clay-dialog::backdrop {
     scroll-behavior: auto !important;
   }
 }
+
+/* Material 3 Expressive shape-morphing & wavy motion */
+:root {
+  --m3-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.clay-cookie-chip {
+  border-radius: 0.875rem;
+  transition:
+    border-radius 0.28s var(--m3-spring),
+    transform 0.28s var(--m3-spring),
+    background 0.2s ease;
+}
+
+.clay-cookie-chip:hover,
+.clay-cookie-chip[aria-pressed='true'],
+.clay-cookie-chip[aria-selected='true'] {
+  border-radius: 9999px;
+}
+
+.clay-cookie-btn,
+.liquid-glass-btn {
+  transition:
+    transform 0.3s var(--m3-spring),
+    border-radius 0.3s var(--m3-spring),
+    box-shadow 0.22s ease,
+    filter 0.2s ease;
+}
+
+.clay-cookie-btn:active,
+.liquid-glass-btn:active {
+  border-radius: 1.25rem;
+}
+
+.wavy-track-anim {
+  animation: wavy-slide 3.2s linear infinite;
+}
+
+@keyframes wavy-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* FAQ chevron squircle -> circle morph */
+.m3-faq-chevron {
+  border-radius: 0.75rem;
+  transition:
+    transform 0.32s var(--m3-spring),
+    border-radius 0.32s var(--m3-spring),
+    background-color 0.2s ease;
+}
+
+.m3-faq-item[open] .m3-faq-chevron {
+  border-radius: 9999px;
+}
+
+/* Touch devices: show subtle vinyl peek on active record sleeve */
+@media (hover: none) {
+  .record-sleeve-btn[aria-pressed='false'] .vinyl-disc {
+    transform: translateX(10%);
+  }
+}

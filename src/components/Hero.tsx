@@ -3,6 +3,7 @@ import { Download, ArrowRight, Disc3, Shield, HardDrive } from 'lucide-react';
 import { OFFICIAL_LINKS, getLatestRelease } from '@/lib/release';
 import { getAssetUrl, getRouteUrl, handleScreenshotError } from '@/lib/assets';
 import { GithubIcon, SpotifyIcon, YouTubeMusicIcon } from './BrandIcons';
+import { ExpressiveCookie, WavyDivider, WavySeekbar } from './ExpressiveShapes';
 
 interface HeroProps {
   onOpenScreenshot: (index: number) => void;
@@ -83,8 +84,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
               </a>
             </div>
 
-            {/* Clay Spec Pill */}
+            {/* Clay Spec Pill with M3 Expressive Cookie */}
             <div className="clay-card px-4 py-3 flex flex-wrap items-center gap-3 text-xs font-mono text-anime-cream/75">
+              <ExpressiveCookie className="h-7 w-7 shrink-0 animate-spin-slow">
+                <Disc3 size={13} className="text-graphite-950" aria-hidden="true" />
+              </ExpressiveCookie>
               <span>
                 APK:{' '}
                 <strong className="text-anime-green">
@@ -135,11 +139,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
                     </span>
                   </div>
                 </button>
+
+                <div className="px-2 pt-3 pb-1">
+                  <WavySeekbar />
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <WavyDivider className="mt-12 sm:mt-16" />
     </section>
   );
 };

@@ -55,7 +55,7 @@ export const FaqSection: React.FC = () => {
           {FAQ_ITEMS.map((item, idx) => (
             <details
               key={item.question}
-              className="m3-faq-item neo-glass-card"
+              className="m3-faq-item"
               open={idx === 0}
               onToggle={syncExpandedState}
             >

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Disc3, Eye, HardDrive, Music2 } from 'lucide-react';
 import { getAssetUrl, handleScreenshotError } from '@/lib/assets';
 import { DiscordIcon, LastfmIcon, SpotifyIcon, YouTubeMusicIcon } from './BrandIcons';
+import { WavySeekbar } from './ExpressiveShapes';
 
 interface FeaturesShowcaseProps {
   onOpenScreenshot: (index: number) => void;
@@ -15,6 +16,8 @@ interface RecordFeature {
   description: string;
   file: string;
   shotIndex: number;
+  coverStyle: string;
+  badgeStyle: string;
   icon: React.ComponentType<{ size?: number | string; className?: string }>;
 }
 
@@ -28,6 +31,8 @@ const RECORDS: RecordFeature[] = [
       'Stream YouTube Music ad-free and optionally sign in to keep your liked songs, mixes, and playlists synced.',
     file: 'ytsync.jpg',
     shotIndex: 1,
+    coverStyle: 'linear-gradient(145deg, #2d2015 0%, #17120e 100%)',
+    badgeStyle: 'bg-amber-400/15 text-amber-300',
     icon: YouTubeMusicIcon,
   },
   {
@@ -39,6 +44,8 @@ const RECORDS: RecordFeature[] = [
       'Import your Spotify playlists or CSV track lists into MKR Music with automatic track matching—no paid subscription needed.',
     file: 'spotify.jpg',
     shotIndex: 0,
+    coverStyle: 'linear-gradient(145deg, #142f21 0%, #0d1c14 100%)',
+    badgeStyle: 'bg-emerald-400/15 text-emerald-300',
     icon: SpotifyIcon,
   },
   {
@@ -50,6 +57,8 @@ const RECORDS: RecordFeature[] = [
       'Read word-by-word or line-synced lyrics over blurred album artwork, switch lyrics providers, and tap any line to jump to that verse.',
     file: 'lyrics.jpg',
     shotIndex: 6,
+    coverStyle: 'linear-gradient(145deg, #16292e 0%, #0e181b 100%)',
+    badgeStyle: 'bg-teal-400/15 text-teal-300',
     icon: Music2,
   },
   {
@@ -61,6 +70,8 @@ const RECORDS: RecordFeature[] = [
       'Download songs for offline playback, auto-cache tracks after 5s to 90s, and organize local playlists right on your phone.',
     file: 'storage_cache.jpg',
     shotIndex: 11,
+    coverStyle: 'linear-gradient(145deg, #1d2916 0%, #11180d 100%)',
+    badgeStyle: 'bg-lime-400/15 text-lime-300',
     icon: HardDrive,
   },
   {
@@ -72,6 +83,8 @@ const RECORDS: RecordFeature[] = [
       'Optionally share what you are listening to—track title, artist, album art, and progress—on your Discord profile.',
     file: 'player.jpg',
     shotIndex: 4,
+    coverStyle: 'linear-gradient(145deg, #1f1f2e 0%, #12121b 100%)',
+    badgeStyle: 'bg-indigo-400/15 text-indigo-300',
     icon: DiscordIcon,
   },
   {
@@ -83,6 +96,8 @@ const RECORDS: RecordFeature[] = [
       'Listen in sync with friends in Listen Together rooms and optionally scrobble your plays to Last.fm.',
     file: 'appearance.jpg',
     shotIndex: 10,
+    coverStyle: 'linear-gradient(145deg, #2b1a22 0%, #180f13 100%)',
+    badgeStyle: 'bg-rose-400/15 text-rose-300',
     icon: LastfmIcon,
   },
 ];
@@ -127,9 +142,9 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
                   className="record-sleeve-btn"
                 >
                   <span className="vinyl-disc" aria-hidden="true" />
-                  <span className="record-cover">
+                  <span className="record-cover" style={{ background: rec.coverStyle }}>
                     <span className="flex items-center justify-between gap-2">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-anime-green/15 text-anime-green">
+                      <span className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl ${rec.badgeStyle}`}>
                         <Icon size={20} />
                       </span>
                       <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-anime-cream/85">
@@ -172,6 +187,8 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
               <p className="text-sm sm:text-base text-anime-cream/80 leading-relaxed max-w-xl">
                 {activeRecord.description}
               </p>
+
+              <WavySeekbar className="max-w-md pt-1" />
 
               <div className="pt-2 flex flex-wrap gap-3">
                 <button
