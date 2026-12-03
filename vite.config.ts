@@ -167,7 +167,24 @@ function buildRouteHead(
     '@id': `${site.siteUrl}#website`,
     url: site.siteUrl,
     name: 'MKR Music',
+    alternateName: 'MKR Music App',
+    inLanguage: 'en',
     publisher: { '@id': `${site.siteUrl}#developer` },
+  };
+
+  const orgSchema = {
+    '@type': 'Organization',
+    '@id': `${site.siteUrl}#organization`,
+    name: 'MKR Music',
+    url: site.siteUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.siteUrl}favicon-512x512.png`,
+      width: 512,
+      height: 512,
+    },
+    founder: { '@id': `${site.siteUrl}#developer` },
+    sameAs: ['https://github.com/mkr-infinity/mkr-music'],
   };
 
   const appSchema = {
@@ -224,6 +241,7 @@ function buildRouteHead(
 
   const graph: Record<string, unknown>[] = [
     personSchema,
+    orgSchema,
     websiteSchema,
     appSchema,
     {
@@ -256,19 +274,115 @@ function buildRouteHead(
     });
   }
 
-  if (route === '/changelog/' && versionRelease) {
-    const highlights = versionRelease.sections
-      .flatMap((s) => s.items.map((i) => i.title))
-      .slice(0, 12);
+  if (route === '/install/') {
+    graph.push({
+      '@type': 'HowTo',
+      name: 'How to Install MKR Music APK on Android',
+      description:
+        'Download the official MKR Music Universal APK from GitHub Releases and install it safely on Android 8.0+.',
+      totalTime: 'PT2M',
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Download the Universal APK',
+          text: 'Download mkr-music-universal.apk from the official MKR Music GitHub Releases page.',
+          url: `${site.siteUrl}install/`,
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Allow browser installs',
+          text: 'Open the downloaded APK and allow your browser to install unknown apps when Android prompts.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Confirm installation',
+          text: 'Tap Install and follow any Google Play Protect verification prompt if shown.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 4,
+          name: 'Open MKR Music',
+          text: 'Launch MKR Music, stream YouTube Music ad-free, or import your Spotify playlists.',
+        },
+      ],
+    });
+  }
+
+  if (route === '/features/') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Does MKR Music include ads or subscriptions?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. MKR Music is 100% free, open-source (GPL-3.0), and ad-free with no paid tiers.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can I import Spotify playlists into MKR Music?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. MKR Music lets you import Spotify playlists and CSV track lists with automatic matching.',
+          },
+        },
+      ],
+    });
+  }
+
+  if (route === '/offline-music-player/') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How does offline music caching work in MKR Music?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'You can download songs directly or enable auto-caching after 5 to 90 seconds of playback, plus scan local MP3, FLAC, M4A, OGG, and WAV files.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does MKR Music support synced lyrics offline?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Synchronized lyrics are pre-cached with downloaded tracks so you can read and seek lyrics offline.',
+          },
+        },
+      ],
+    });
+  }
+
+  if (route === '/privacy/') {
+    graph.push({
+      '@type': 'WebPage',
+      url: canonicalUrl,
+      name: meta.title,
+      description,
+      about: { '@id': `${site.siteUrl}#app` },
+      dateModified: LAST_UPDATED,
+    });
+  }
+
+  if (route === '/changelog/') {
+    const highlights = versionRelease
+      ? versionRelease.sections.flatMap((s) => s.items.map((i) => i.title)).slice(0, 12)
+      : CORE_FEATURES.slice(0, 8);
     graph.push({
       '@type': 'TechArticle',
-      headline: title,
+      headline: versionRelease ? title : `MKR Music ${release.version || 'Latest'} Changelog`,
       description,
       url: canonicalUrl,
-      datePublished: versionRelease.date || LAST_UPDATED,
-      dateModified: versionRelease.date || LAST_UPDATED,
+      datePublished: versionRelease?.date || release.publishedAt || LAST_UPDATED,
+      dateModified: versionRelease?.date || release.publishedAt || LAST_UPDATED,
       author: { '@id': `${site.siteUrl}#developer` },
-      publisher: { '@id': `${site.siteUrl}#developer` },
+      publisher: { '@id': `${site.siteUrl}#organization` },
       about: { '@id': `${site.siteUrl}#app` },
       keywords: highlights.join(', '),
     });
@@ -282,9 +396,11 @@ function buildRouteHead(
     `<meta name="robots" content="${robots}" />`,
     `<link rel="canonical" href="${canonicalUrl}" />`,
     `<link rel="icon" href="${site.basePath}favicon.ico" sizes="any" />`,
+    `<link rel="shortcut icon" href="${site.basePath}favicon.ico" />`,
     `<link rel="icon" type="image/png" sizes="48x48" href="${site.basePath}favicon-48x48.png" />`,
     `<link rel="icon" type="image/png" sizes="96x96" href="${site.basePath}favicon-96x96.png" />`,
     `<link rel="icon" type="image/png" sizes="192x192" href="${site.basePath}favicon-192x192.png" />`,
+    `<link rel="icon" type="image/png" sizes="512x512" href="${site.basePath}favicon-512x512.png" />`,
     `<link rel="apple-touch-icon" sizes="180x180" href="${site.basePath}apple-touch-icon.png" />`,
     `<link rel="manifest" href="${site.basePath}site.webmanifest" />`,
     `<meta property="og:site_name" content="MKR Music" />`,
@@ -409,6 +525,24 @@ function prerenderAndSeoPlugin(
 
       const robotsTxt = [
         'User-agent: *',
+        'Allow: /',
+        '',
+        'User-agent: Googlebot',
+        'Allow: /',
+        '',
+        'User-agent: Googlebot-Image',
+        'Allow: /',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: GPTBot',
+        'Allow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        '',
+        'User-agent: ClaudeBot',
         'Allow: /',
         '',
         `Sitemap: ${site.siteUrl}sitemap.xml`,
