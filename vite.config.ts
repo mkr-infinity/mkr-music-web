@@ -121,10 +121,24 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function buildRouteHead(route: AppRoute, site: SiteResolution, release: ReleaseInfo): string {
+function buildRouteHead(
+  route: AppRoute,
+  site: SiteResolution,
+  release: ReleaseInfo,
+  versionRelease?: ChangelogRelease
+): string {
   const meta = PAGE_META[route];
-  const canonicalUrl =
-    route === '/' ? site.siteUrl : `${site.siteUrl}${route.replace(/^\/+/, '')}`;
+  const title = versionRelease
+    ? `MKR Music ${versionRelease.version} Changelog — Release Notes & Fixes`
+    : meta.title;
+  const description = versionRelease
+    ? `What is new in MKR Music ${versionRelease.version}${versionRelease.date ? ` (${versionRelease.date})` : ''} for Android: new features, improvements, and bug fixes.`
+    : meta.description;
+  const canonicalUrl = versionRelease
+    ? `${site.siteUrl}changelog/${versionRelease.slug}/`
+    : route === '/'
+      ? site.siteUrl
+      : `${site.siteUrl}${route.replace(/^\/+/, '')}`;
   const ogImageUrl = `${site.siteUrl}og-image.png`;
   const robots = meta.robots || 'index, follow';
 
@@ -189,6 +203,14 @@ function buildRouteHead(route: AppRoute, site: SiteResolution, release: ReleaseI
       '@type': 'ListItem',
       position: 2,
       name: meta.breadcrumbName,
+      item: `${site.siteUrl}${route.replace(/^\/+/, '')}`,
+    });
+  }
+  if (versionRelease) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: versionRelease.version,
       item: canonicalUrl,
     });
   }
@@ -230,8 +252,8 @@ function buildRouteHead(route: AppRoute, site: SiteResolution, release: ReleaseI
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
   return [
-    `<title>${escapeHtml(meta.title)}</title>`,
-    `<meta name="description" content="${escapeHtml(meta.description)}" />`,
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}" />`,
     `<meta name="robots" content="${robots}" />`,
     `<link rel="canonical" href="${canonicalUrl}" />`,
     `<link rel="icon" href="${site.basePath}favicon.ico" sizes="any" />`,
@@ -243,14 +265,14 @@ function buildRouteHead(route: AppRoute, site: SiteResolution, release: ReleaseI
     `<meta property="og:site_name" content="MKR Music" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:url" content="${canonicalUrl}" />`,
-    `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
     `<meta property="og:image" content="${ogImageUrl}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
-    `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
     `<meta name="twitter:image" content="${ogImageUrl}" />`,
     `<script type="application/ld+json">${jsonLd}</script>`,
   ].join('\n    ');
@@ -295,9 +317,11 @@ function prerenderAndSeoPlugin(
       });
 
       const ssrEntryUrl = `${pathToFileURL(path.join(ssrOutDir, 'entry-server.mjs')).href}?t=${Date.now()}`;
-      const { render } = (await import(ssrEntryUrl)) as { render: (route: AppRoute) => string };
+      const { render } = (await import(ssrEntryUrl)) as {
+        render: (route: AppRoute, versionSlug?: string) => string;
+      };
 
-      const routes: Array<{ route: AppRoute; outFile: string }> = [
+      const routes: Array<{ route: AppRoute; outFile: string; versionRelease?: ChangelogRelease }> = [
         { route: '/', outFile: path.join(distDir, 'index.html') },
         { route: '/install/', outFile: path.join(distDir, 'install', 'index.html') },
         { route: '/features/', outFile: path.join(distDir, 'features', 'index.html') },
@@ -306,14 +330,19 @@ function prerenderAndSeoPlugin(
           outFile: path.join(distDir, 'offline-music-player', 'index.html'),
         },
         { route: '/changelog/', outFile: path.join(distDir, 'changelog', 'index.html') },
+        ...changelog.map((rel) => ({
+          route: '/changelog/' as AppRoute,
+          outFile: path.join(distDir, 'changelog', rel.slug, 'index.html'),
+          versionRelease: rel,
+        })),
         { route: '/about/', outFile: path.join(distDir, 'about', 'index.html') },
         { route: '/privacy/', outFile: path.join(distDir, 'privacy', 'index.html') },
         { route: '/404/', outFile: path.join(distDir, '404.html') },
       ];
 
-      for (const { route, outFile } of routes) {
-        const appHtml = render(route);
-        const headHtml = buildRouteHead(route, site, release);
+      for (const { route, outFile, versionRelease } of routes) {
+        const appHtml = render(route, versionRelease?.slug);
+        const headHtml = buildRouteHead(route, site, release, versionRelease);
         let pageHtml = template.replace(
           /<!--SEO_HEAD_START-->[\s\S]*?<!--SEO_HEAD_END-->/,
           headHtml
@@ -323,24 +352,28 @@ function prerenderAndSeoPlugin(
         fs.writeFileSync(outFile, pageHtml, 'utf8');
       }
 
-      const indexRoutes: AppRoute[] = [
-        '/',
-        '/install/',
-        '/features/',
-        '/offline-music-player/',
-        '/changelog/',
-        '/about/',
-        '/privacy/',
+      const sitemapUrls = [
+        { loc: site.siteUrl, lastmod: LAST_UPDATED, priority: '1.0' },
+        { loc: `${site.siteUrl}install/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        { loc: `${site.siteUrl}features/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        { loc: `${site.siteUrl}offline-music-player/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        { loc: `${site.siteUrl}changelog/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        ...changelog.map((rel) => ({
+          loc: `${site.siteUrl}changelog/${rel.slug}/`,
+          lastmod: rel.date || LAST_UPDATED,
+          priority: '0.7',
+        })),
+        { loc: `${site.siteUrl}about/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        { loc: `${site.siteUrl}privacy/`, lastmod: LAST_UPDATED, priority: '0.8' },
       ];
       const sitemapXml =
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
         `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-        indexRoutes
-          .map((r) => {
-            const loc = r === '/' ? site.siteUrl : `${site.siteUrl}${r.replace(/^\/+/, '')}`;
-            const priority = r === '/' ? '1.0' : '0.8';
-            return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${LAST_UPDATED}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
-          })
+        sitemapUrls
+          .map(
+            (u) =>
+              `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+          )
           .join('\n') +
         `\n</urlset>\n`;
       fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');

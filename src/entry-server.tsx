@@ -3,10 +3,10 @@ import { renderToString } from 'react-dom/server';
 import App from './App';
 import type { AppRoute } from './lib/seo-data';
 
-export function render(route: AppRoute): string {
+export function render(route: AppRoute, versionSlug?: string): string {
   return renderToString(
     <React.StrictMode>
-      <App route={route} />
+      <App route={route} versionSlug={versionSlug} />
     </React.StrictMode>
   );
 }
