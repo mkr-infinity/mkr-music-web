@@ -33,16 +33,16 @@ export const DeveloperSection: React.FC = () => {
 
             {/* Crafter Details */}
             <div className="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left">
-              <h3 className="text-2xl sm:text-4xl font-extrabold text-anime-cream mb-1">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-anime-cream mb-1">
                 Mohammad Kaif Raja
-              </h3>
+              </h2>
 
               <span className="text-sm font-mono text-anime-green font-semibold mb-4 flex items-center gap-1">
                 <span>@mkr-infinity</span>
               </span>
 
               <p className="text-sm text-anime-cream/80 leading-relaxed max-w-xl mb-6">
-                Independent software artisan dedicated to sovereign listening, Android performance engineering, and acoustic precision. Creator and maintainer of MKR Music.
+                Independent Android developer building and maintaining MKR Music as a free, ad-free, open-source music player.
               </p>
 
               {/* Developer Links */}

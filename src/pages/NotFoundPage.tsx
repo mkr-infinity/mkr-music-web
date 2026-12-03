@@ -16,14 +16,14 @@ export const NotFoundPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
         <a
           href={getRouteUrl('/')}
-          className="liquid-glass-btn inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 text-sm"
+          className="clay-cookie-btn text-sm"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Go to MKR Music Home</span>
         </a>
         <a
           href={getRouteUrl('/install/')}
-          className="inline-flex min-h-[48px] items-center rounded-full border border-white/15 bg-white/5 px-5 text-sm font-semibold text-anime-cream hover:bg-white/10"
+          className="clay-cookie-secondary text-sm"
         >
           Install Guide
         </a>

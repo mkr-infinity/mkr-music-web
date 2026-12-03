@@ -26,7 +26,7 @@ export const StickyDownload: React.FC = () => {
 
   return (
     <aside
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 animate-in fade-in slide-in-from-bottom-5 duration-300"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40"
       aria-label="Floating download button"
     >
       <div className="relative inline-block">

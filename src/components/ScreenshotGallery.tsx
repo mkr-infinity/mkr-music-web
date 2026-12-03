@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight, Eye, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { getAssetUrl, handleScreenshotError } from '@/lib/assets';
 
 export interface ScreenshotItem {
@@ -255,7 +255,7 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ onOpenScre
                   zIndex: 20 - absOffset,
                   pointerEvents: isVisible ? 'auto' : 'none',
                   transition:
-                    'transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.36s ease',
+                    'transform 0.48s var(--m3-spring), opacity 0.36s ease',
                   width: 'clamp(12.5rem, 10rem + 8vw, 17rem)',
                 }}
                 className={`absolute clay-card p-2.5 text-left cursor-pointer ${
@@ -292,37 +292,26 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ onOpenScre
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Slide indicators">
+              <div className="flex items-center gap-1" role="group" aria-label="Slide indicators">
                 {filtered.map((item, idx) => (
                   <button
                     key={item.file}
                     type="button"
-                    role="tab"
-                    aria-selected={idx === safeActive}
+                    aria-current={idx === safeActive ? 'true' : undefined}
                     aria-label={`Show ${item.title}`}
                     onClick={() => setActiveSlide(idx)}
-                    style={{
-                      minInlineSize: idx === safeActive ? '1.75rem' : '0.625rem',
-                      minBlockSize: '0.625rem',
-                    }}
-                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === safeActive
-                        ? 'w-7 bg-anime-green'
-                        : 'w-2.5 bg-white/25 hover:bg-white/45'
-                    }`}
-                  />
+                    className="inline-flex items-center justify-center p-1.5 cursor-pointer"
+                  >
+                    <span
+                      className={`block h-2.5 rounded-full transition-all duration-300 ${
+                        idx === safeActive
+                          ? 'w-7 bg-anime-green'
+                          : 'w-2.5 bg-white/25 hover:bg-white/45'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
-
-              <button
-                type="button"
-                onClick={() => onOpenScreenshot(current.originalIndex)}
-                className="clay-cookie-btn text-xs sm:text-sm"
-                style={{ padding: '0.6875rem 1.25rem' }}
-              >
-                <Eye size={15} aria-hidden="true" />
-                <span>Inspect Full</span>
-              </button>
             </div>
           </div>
         )}

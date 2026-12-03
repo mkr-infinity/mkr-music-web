@@ -93,6 +93,15 @@ img, video {
   background: #35423c;
 }
 
+::selection {
+  background: rgba(34, 197, 94, 0.32);
+  color: var(--clay-cream);
+}
+
+:root {
+  caret-color: var(--clay-emerald);
+}
+
 /* =========================================================
    CLAYMORPHISM + MATERIAL 3 EXPRESSIVE SURFACES
    ========================================================= */
@@ -105,7 +114,7 @@ img, video {
     0 1.25rem 2.5rem -0.75rem rgba(0, 0, 0, 0.8),
     inset 0 0.125rem 0.25rem rgba(255, 255, 255, 0.11),
     inset 0 -0.25rem 0.5rem rgba(0, 0, 0, 0.58);
-  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.25s ease;
+  transition: transform 0.25s var(--m3-spring), box-shadow 0.25s ease;
 }
 
 .clay-emerald {
@@ -420,7 +429,7 @@ img, video {
 }
 
 .m3-faq-chevron {
-  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), background-color 0.2s ease;
+  transition: transform 0.28s var(--m3-spring), background-color 0.2s ease;
 }
 
 .m3-faq-item[open] .m3-faq-chevron {
@@ -441,7 +450,7 @@ img, video {
 
 @media (prefers-reduced-motion: no-preference) {
   .m3-faq-item::details-content {
-    transition: block-size 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), content-visibility 0.28s allow-discrete;
+    transition: block-size 0.28s var(--m3-spring), content-visibility 0.28s allow-discrete;
   }
 }
 
@@ -487,11 +496,6 @@ dialog.clay-dialog::backdrop {
 /* Material 3 Expressive shape-morphing & wavy motion (smooth ease-out-quint, zero bounce slop) */
 :root {
   --m3-spring: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.clay-cookie-btn:active,
-.liquid-glass-btn:active {
-  border-radius: 1.25rem;
 }
 
 .wavy-track-anim {
