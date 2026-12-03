@@ -85,6 +85,26 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer:
       'MKR Music is open-source software licensed under the GNU General Public License v3.0 (GPL-3.0).',
   },
+  {
+    question: 'Do I need an account or login to use MKR Music?',
+    answer:
+      'No. You can search, stream, and listen immediately without an account. Signing in is optional and only needed if you want to sync your YouTube Music library.',
+  },
+  {
+    question: 'Does MKR Music support background playback and lock-screen controls?',
+    answer:
+      'Yes. Audio keeps playing with the screen off or while using other apps, with full playback controls on the lock screen, notification shade, and Bluetooth devices.',
+  },
+  {
+    question: 'How do I update MKR Music without losing my playlists?',
+    answer:
+      'Download the newest official APK from GitHub Releases and install it over your existing MKR Music app. You can also save a backup anytime using the built-in Backup & Restore option.',
+  },
+  {
+    question: 'Can I play local audio files stored on my phone?',
+    answer:
+      'Yes. MKR Music supports playing local audio files stored on your Android device alongside online streaming.',
+  },
 ];
 
 export const CORE_FEATURES: string[] = [

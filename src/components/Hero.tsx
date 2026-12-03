@@ -25,7 +25,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
               className="font-extrabold tracking-[-0.03em] text-anime-cream leading-[1.06] mb-6"
               style={{ fontSize: 'clamp(2.25rem, 1.5rem + 3vw, 4.25rem)' }}
             >
-              MKR Music — Your Music Without Limits
+              MKR Music — Free Open-Source Android Music Player
             </h1>
 
             <p className="text-base sm:text-lg text-anime-cream/80 max-w-2xl leading-relaxed mb-8">
