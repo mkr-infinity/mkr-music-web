@@ -234,6 +234,12 @@ function buildRouteHead(route: AppRoute, site: SiteResolution, release: ReleaseI
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="robots" content="${robots}" />`,
     `<link rel="canonical" href="${canonicalUrl}" />`,
+    `<link rel="icon" href="${site.basePath}favicon.ico" sizes="any" />`,
+    `<link rel="icon" type="image/png" sizes="48x48" href="${site.basePath}favicon-48x48.png" />`,
+    `<link rel="icon" type="image/png" sizes="96x96" href="${site.basePath}favicon-96x96.png" />`,
+    `<link rel="icon" type="image/png" sizes="192x192" href="${site.basePath}favicon-192x192.png" />`,
+    `<link rel="apple-touch-icon" sizes="180x180" href="${site.basePath}apple-touch-icon.png" />`,
+    `<link rel="manifest" href="${site.basePath}site.webmanifest" />`,
     `<meta property="og:site_name" content="MKR Music" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:url" content="${canonicalUrl}" />`,
@@ -294,6 +300,11 @@ function prerenderAndSeoPlugin(
       const routes: Array<{ route: AppRoute; outFile: string }> = [
         { route: '/', outFile: path.join(distDir, 'index.html') },
         { route: '/install/', outFile: path.join(distDir, 'install', 'index.html') },
+        { route: '/features/', outFile: path.join(distDir, 'features', 'index.html') },
+        {
+          route: '/offline-music-player/',
+          outFile: path.join(distDir, 'offline-music-player', 'index.html'),
+        },
         { route: '/changelog/', outFile: path.join(distDir, 'changelog', 'index.html') },
         { route: '/about/', outFile: path.join(distDir, 'about', 'index.html') },
         { route: '/privacy/', outFile: path.join(distDir, 'privacy', 'index.html') },
@@ -312,7 +323,15 @@ function prerenderAndSeoPlugin(
         fs.writeFileSync(outFile, pageHtml, 'utf8');
       }
 
-      const indexRoutes: AppRoute[] = ['/', '/install/', '/changelog/', '/about/', '/privacy/'];
+      const indexRoutes: AppRoute[] = [
+        '/',
+        '/install/',
+        '/features/',
+        '/offline-music-player/',
+        '/changelog/',
+        '/about/',
+        '/privacy/',
+      ];
       const sitemapXml =
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
         `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -328,6 +347,9 @@ function prerenderAndSeoPlugin(
 
       const robotsTxt = [
         'User-agent: Googlebot',
+        'Allow: /',
+        '',
+        'User-agent: Google-Extended',
         'Allow: /',
         '',
         'User-agent: Bingbot',
@@ -353,6 +375,8 @@ function prerenderAndSeoPlugin(
         `> Free, open-source Android music player (${release.version}, ${release.sizeLabel}, GPL-3.0) for Android 8.0+. Streams YouTube Music ad-free, imports Spotify playlists, and supports offline caching, local playlists, synced lyrics, and a 10-band equalizer.`,
         '',
         `- Official Website: ${site.siteUrl}`,
+        `- Features Overview: ${site.siteUrl}features/`,
+        `- Offline Player & Lyrics Guide: ${site.siteUrl}offline-music-player/`,
         `- Install Guide: ${site.siteUrl}install/`,
         `- Changelog: ${site.siteUrl}changelog/`,
         `- About: ${site.siteUrl}about/`,

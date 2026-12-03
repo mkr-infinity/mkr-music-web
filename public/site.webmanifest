@@ -1,0 +1,21 @@
+{
+  "name": "MKR Music",
+  "short_name": "MKR Music",
+  "description": "Free, open-source, ad-free Android music player with YouTube Music streaming, Spotify import, offline caching, synced lyrics, and a 10-band equalizer.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080809",
+  "theme_color": "#080809",
+  "icons": [
+    {
+      "src": "./favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

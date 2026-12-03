@@ -1,6 +1,14 @@
 export const LAST_UPDATED = '2026-12-03';
 
-export type AppRoute = '/' | '/install/' | '/changelog/' | '/about/' | '/privacy/' | '/404/';
+export type AppRoute =
+  | '/'
+  | '/install/'
+  | '/features/'
+  | '/offline-music-player/'
+  | '/changelog/'
+  | '/about/'
+  | '/privacy/'
+  | '/404/';
 
 export interface PageMeta {
   route: AppRoute;
@@ -24,6 +32,20 @@ export const PAGE_META: Record<AppRoute, PageMeta> = {
     description:
       'How to safely download and install the official MKR Music offline music player APK on Android 8.0+ and handle Google Play Protect.',
     breadcrumbName: 'Install Guide',
+  },
+  '/features/': {
+    route: '/features/',
+    title: 'MKR Music Features — Free Ad-Free Android Music Player',
+    description:
+      'Explore MKR Music features: ad-free YouTube Music streaming, Spotify playlist import, offline caching, synced lyrics, and a 10-band equalizer.',
+    breadcrumbName: 'Features',
+  },
+  '/offline-music-player/': {
+    route: '/offline-music-player/',
+    title: 'Offline Music Player & Synced Lyrics Guide — MKR Music',
+    description:
+      'Learn how to download songs, set smart offline caching (5s–90s), manage local playlists, and back up your library in MKR Music for Android.',
+    breadcrumbName: 'Offline Player & Lyrics',
   },
   '/changelog/': {
     route: '/changelog/',

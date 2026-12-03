@@ -118,6 +118,16 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
+                <a href={getRouteUrl('/features/')} className="hover:text-anime-cream transition-colors">
+                  All Features
+                </a>
+              </li>
+              <li>
+                <a href={getRouteUrl('/offline-music-player/')} className="hover:text-anime-cream transition-colors">
+                  Offline Player &amp; Lyrics
+                </a>
+              </li>
+              <li>
                 <a href={getRouteUrl('/changelog/')} className="hover:text-anime-cream transition-colors">
                   Changelog
                 </a>

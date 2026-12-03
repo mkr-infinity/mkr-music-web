@@ -26,6 +26,10 @@ export function normalizeRoute(pathname: string): AppRoute {
   const clean = `/${rel.replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/$/, '/');
   if (clean === '/' || clean === '/index.html/') return '/';
   if (clean === '/install/' || clean === '/install/index.html/') return '/install/';
+  if (clean === '/features/' || clean === '/features/index.html/') return '/features/';
+  if (clean === '/offline-music-player/' || clean === '/offline-music-player/index.html/') {
+    return '/offline-music-player/';
+  }
   if (clean === '/changelog/' || clean === '/changelog/index.html/') return '/changelog/';
   if (clean === '/about/' || clean === '/about/index.html/') return '/about/';
   if (clean === '/privacy/' || clean === '/privacy/index.html/') return '/privacy/';

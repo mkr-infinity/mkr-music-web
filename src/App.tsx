@@ -11,6 +11,8 @@ import { SupportSection } from './components/SupportSection';
 import { StickyDownload } from './components/StickyDownload';
 import { Footer } from './components/Footer';
 import { InstallPage } from './pages/InstallPage';
+import { FeaturesPage } from './pages/FeaturesPage';
+import { OfflinePlayerPage } from './pages/OfflinePlayerPage';
 import { ChangelogPage } from './pages/ChangelogPage';
 import { AboutPage } from './pages/AboutPage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -45,6 +47,8 @@ export function App({ route }: AppProps) {
           </>
         )}
         {currentRoute === '/install/' && <InstallPage />}
+        {currentRoute === '/features/' && <FeaturesPage />}
+        {currentRoute === '/offline-music-player/' && <OfflinePlayerPage />}
         {currentRoute === '/changelog/' && <ChangelogPage />}
         {currentRoute === '/about/' && <AboutPage />}
         {currentRoute === '/privacy/' && <PrivacyPage />}
