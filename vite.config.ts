@@ -6,6 +6,7 @@ import { pathToFileURL } from 'url';
 import { PAGE_META, FAQ_ITEMS, LAST_UPDATED, CORE_FEATURES, type AppRoute } from './src/lib/seo-data';
 import { EMPTY_RELEASE, type ReleaseInfo } from './src/lib/release';
 import { parseAndSanitizeChangelog, type ChangelogRelease } from './src/lib/changelog';
+import { parseAndSanitizePrivacy, type PrivacyDocument } from './src/lib/privacy';
 
 const DEFAULT_FALLBACK_URL = 'https://mkr-infinity.github.io/mkr-music-web/';
 const UPSTREAM_CHANGELOG_URL = 'https://raw.githubusercontent.com/mkr-infinity/mkr-music/main/CHANGELOG.md';
@@ -103,14 +104,20 @@ async function loadLatestRelease(changelog: ChangelogRelease[]): Promise<Release
   }
 }
 
-async function loadChangelog(): Promise<ChangelogRelease[]> {
+async function loadChangelog(): Promise<{ releases: ChangelogRelease[]; rawMarkdown: string }> {
   const liveMd = await fetchTextWithTimeout(UPSTREAM_CHANGELOG_URL);
   if (liveMd && liveMd.includes('## ')) {
-    return parseAndSanitizeChangelog(liveMd);
+    return { releases: parseAndSanitizeChangelog(liveMd), rawMarkdown: liveMd };
   }
   const fallbackPath = path.resolve(__dirname, 'src/data/CHANGELOG.fallback.md');
   const fallbackMd = fs.existsSync(fallbackPath) ? fs.readFileSync(fallbackPath, 'utf8') : '';
-  return parseAndSanitizeChangelog(fallbackMd);
+  return { releases: parseAndSanitizeChangelog(fallbackMd), rawMarkdown: fallbackMd };
+}
+
+function loadPrivacy(): { doc: PrivacyDocument; rawMarkdown: string } {
+  const privacyPath = path.resolve(__dirname, 'PRIVACY.md');
+  const rawMarkdown = fs.existsSync(privacyPath) ? fs.readFileSync(privacyPath, 'utf8') : '';
+  return { doc: parseAndSanitizePrivacy(rawMarkdown), rawMarkdown };
 }
 
 function escapeHtml(str: string): string {
@@ -300,7 +307,10 @@ function prerenderAndSeoPlugin(
   site: SiteResolution,
   isSsr: boolean,
   release: ReleaseInfo,
-  changelog: ChangelogRelease[]
+  changelog: ChangelogRelease[],
+  rawChangelogMd: string,
+  privacy: PrivacyDocument,
+  rawPrivacyMd: string
 ): Plugin {
   return {
     name: 'mkr-prerender-seo',
@@ -321,6 +331,7 @@ function prerenderAndSeoPlugin(
         define: {
           __MKR_RELEASE__: JSON.stringify(release),
           __MKR_CHANGELOG__: JSON.stringify(changelog),
+          __MKR_PRIVACY__: JSON.stringify(privacy),
         },
         resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
         build: {
@@ -422,9 +433,11 @@ function prerenderAndSeoPlugin(
         `- Offline Player & Lyrics Guide: ${site.siteUrl}offline-music-player/`,
         `- Install Guide: ${site.siteUrl}install/`,
         `- Changelog: ${site.siteUrl}changelog/`,
+        `- Changelog (Raw Markdown): ${site.siteUrl}changelog.md`,
         ...changelog.map((rel) => `- Changelog ${rel.version}: ${site.siteUrl}changelog/${rel.slug}/`),
         `- About: ${site.siteUrl}about/`,
-        `- Privacy: ${site.siteUrl}privacy/`,
+        `- Privacy Policy: ${site.siteUrl}privacy/`,
+        `- Privacy Policy (Raw Markdown): ${site.siteUrl}privacy.md`,
         '- GitHub Repository: https://github.com/mkr-infinity/mkr-music',
         '- Official APK Download: https://github.com/mkr-infinity/mkr-music/releases/latest/download/mkr-music-universal.apk',
         `- Latest Version: ${release.version} (${release.sizeLabel})`,
@@ -445,6 +458,12 @@ function prerenderAndSeoPlugin(
         '',
       ].join('\n');
       fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf8');
+      if (rawPrivacyMd) {
+        fs.writeFileSync(path.join(distDir, 'privacy.md'), rawPrivacyMd, 'utf8');
+      }
+      if (rawChangelogMd) {
+        fs.writeFileSync(path.join(distDir, 'changelog.md'), rawChangelogMd, 'utf8');
+      }
 
       if (site.isCustomDomain) {
         fs.writeFileSync(path.join(distDir, 'CNAME'), `${site.hostname}\n`, 'utf8');
@@ -462,15 +481,28 @@ function prerenderAndSeoPlugin(
 
 export default defineConfig(async ({ isSsrBuild }) => {
   const site = resolveSite();
-  const changelog = await loadChangelog();
+  const { releases: changelog, rawMarkdown: rawChangelogMd } = await loadChangelog();
+  const { doc: privacy, rawMarkdown: rawPrivacyMd } = loadPrivacy();
   const release = await loadLatestRelease(changelog);
 
   return {
-    plugins: [react(), prerenderAndSeoPlugin(site, Boolean(isSsrBuild), release, changelog)],
+    plugins: [
+      react(),
+      prerenderAndSeoPlugin(
+        site,
+        Boolean(isSsrBuild),
+        release,
+        changelog,
+        rawChangelogMd,
+        privacy,
+        rawPrivacyMd
+      ),
+    ],
     base: site.basePath,
     define: {
       __MKR_RELEASE__: JSON.stringify(release),
       __MKR_CHANGELOG__: JSON.stringify(changelog),
+      __MKR_PRIVACY__: JSON.stringify(privacy),
     },
     resolve: {
       alias: {

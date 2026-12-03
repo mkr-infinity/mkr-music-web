@@ -3,7 +3,7 @@ import { ExternalLink, Globe } from 'lucide-react';
 import { OFFICIAL_LINKS } from '@/lib/release';
 import { getAssetUrl, handleDeveloperAvatarError } from '@/lib/assets';
 import { GithubIcon, InstagramIcon, TelegramIcon } from './BrandIcons';
-import { ExpressiveCookie, WavyCardRibbon } from './ExpressiveShapes';
+import { WavyCardRibbon } from './ExpressiveShapes';
 
 export const DeveloperSection: React.FC = () => {
   return (
@@ -13,39 +13,21 @@ export const DeveloperSection: React.FC = () => {
           <div className="mb-6">
             <WavyCardRibbon tone="amber" />
           </div>
-          
-          {/* Subtle Ambient Radial Glow */}
-          <div
-            className="absolute -top-24 right-0 w-96 h-96 bg-gradient-to-bl from-anime-yellow/15 via-anime-green/10 to-transparent rounded-full blur-3xl pointer-events-none transition-opacity duration-500 group-hover:opacity-100 opacity-60"
-            aria-hidden="true"
-          />
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
             
-            {/* Crafter Picture - With Acoustic Pulse Ring & Official Avatar */}
+            {/* Crafter Picture - Official Avatar */}
             <div className="md:col-span-4 flex justify-center md:justify-start">
-              <div className="relative group/pic">
-                {/* Acoustic Halo Ring */}
-                <div className="absolute -inset-2 rounded-[28px] bg-gradient-to-tr from-anime-green/40 via-anime-yellow/30 to-anime-cream/20 blur-md opacity-70 group-hover/pic:opacity-100 transition-opacity duration-300" />
-                
-                <div className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-3xl p-1 bg-gradient-to-tr from-anime-green via-anime-yellow to-anime-cream shadow-2xl overflow-hidden transition-transform duration-300 group-hover/pic:scale-105">
-                  <img
-                    src="https://avatars.githubusercontent.com/u/125804924?v=4"
-                    onError={handleDeveloperAvatarError}
-                    alt="Mohammad Kaif Raja (mkr-infinity)"
-                    width={112}
-                    height={112}
-                    loading="lazy"
-                    className="w-full h-full object-cover rounded-[22px]"
-                  />
-                </div>
-
-                {/* Floating Expressive Cookie Crafter Badge */}
-                <div className="absolute -bottom-3 -right-3">
-                  <ExpressiveCookie variant="amber" className="h-14 w-14">
-                    <span className="text-[9px] font-mono font-extrabold text-graphite-950">DEV</span>
-                  </ExpressiveCookie>
-                </div>
+              <div className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-3xl p-1 bg-gradient-to-tr from-anime-green via-anime-yellow to-anime-cream shadow-2xl overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]">
+                <img
+                  src="https://avatars.githubusercontent.com/u/125804924?v=4"
+                  onError={handleDeveloperAvatarError}
+                  alt="Mohammad Kaif Raja (mkr-infinity)"
+                  width={112}
+                  height={112}
+                  loading="lazy"
+                  className="w-full h-full object-cover rounded-[22px]"
+                />
               </div>
             </div>
 

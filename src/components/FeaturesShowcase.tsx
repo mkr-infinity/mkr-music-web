@@ -121,33 +121,23 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
       aria-label="MKR Music Features Rack"
     >
       <div className="max-w-6xl mx-auto record-wall-container space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-          <div className="max-w-2xl space-y-2">
-            <h2
-              className="font-extrabold tracking-tight text-anime-cream"
-              style={{ fontSize: 'clamp(1.625rem, 1.2rem + 2vw, 2.625rem)' }}
-            >
-              What can MKR Music do?
-            </h2>
-            <p className="text-sm sm:text-base text-anime-cream/75 leading-relaxed">
-              Pick any spine on the rack below to slide the vinyl out and showcase that feature in
-              the center screen.
-            </p>
-          </div>
-          <span className="font-mono text-xs text-anime-green shrink-0">
-            {activeRecord.num} / 0{RECORDS.length}
-          </span>
+        <div className="max-w-2xl space-y-2">
+          <h2
+            className="font-extrabold tracking-tight text-anime-cream"
+            style={{ fontSize: 'clamp(1.625rem, 1.2rem + 2vw, 2.625rem)' }}
+          >
+            What can MKR Music do?
+          </h2>
+          <p className="text-sm sm:text-base text-anime-cream/75 leading-relaxed">
+            Pick any spine on the rack below to slide the vinyl out and showcase that feature in
+            the center screen.
+          </p>
         </div>
 
         {/* Center Feature Showcase Screen (All-in-one-screen) */}
         <div className="clay-emerald p-5 sm:p-7 fluid-container">
           <div className="fluid-two-col items-center">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full bg-black/30 px-3.5 py-1.5 font-mono text-xs text-anime-green">
-                <Disc3 size={14} className="animate-spin-slow" aria-hidden="true" />
-                <span>Now Showcasing • {activeRecord.tag}</span>
-              </div>
-
               <h3
                 className="font-extrabold text-anime-cream tracking-tight"
                 style={{ fontSize: 'clamp(1.375rem, 1.1rem + 1.2vw, 2rem)' }}
