@@ -65,10 +65,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
                 href={OFFICIAL_LINKS.universalApkDownload}
                 download={OFFICIAL_LINKS.universalApkName}
                 className="clay-cookie-btn text-sm sm:text-base"
-                aria-label={`Download MKR Music ${release.version} Universal APK for Android`}
+                aria-label="Download Universal APK for Android"
               >
                 <Download size={19} className="stroke-[2.5]" aria-hidden="true" />
-                <span>Download APK ({release.version})</span>
+                <span>Download Universal APK</span>
               </a>
 
               <a
@@ -86,7 +86,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
             {/* Clay Spec Pill */}
             <div className="clay-card px-4 py-3 flex flex-wrap items-center gap-3 text-xs font-mono text-anime-cream/75">
               <span>
-                APK: <strong className="text-anime-green">{release.version} ({release.sizeLabel})</strong>
+                APK:{' '}
+                <strong className="text-anime-green">
+                  {OFFICIAL_LINKS.universalApkName}
+                  {release.version || release.sizeLabel
+                    ? ` (${[release.version, release.sizeLabel].filter(Boolean).join(' • ')})`
+                    : ''}
+                </strong>
               </span>
               <span className="text-white/20">•</span>
               <span className="inline-flex items-center gap-1.5">

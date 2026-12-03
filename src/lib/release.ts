@@ -20,11 +20,11 @@ export interface ReleaseInfo {
   publishedAt: string;
 }
 
-export const FALLBACK_RELEASE: ReleaseInfo = {
-  version: 'v2.0.0',
-  sizeBytes: 20773294,
-  sizeLabel: '19.8 MB',
-  publishedAt: '2026-11-25',
+export const EMPTY_RELEASE: ReleaseInfo = {
+  version: '',
+  sizeBytes: 0,
+  sizeLabel: '',
+  publishedAt: '',
 };
 
 declare const __MKR_RELEASE__: ReleaseInfo | undefined;
@@ -33,5 +33,5 @@ export function getLatestRelease(): ReleaseInfo {
   if (typeof __MKR_RELEASE__ !== 'undefined' && __MKR_RELEASE__) {
     return __MKR_RELEASE__;
   }
-  return FALLBACK_RELEASE;
+  return EMPTY_RELEASE;
 }

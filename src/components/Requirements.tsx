@@ -61,7 +61,9 @@ export const Requirements: React.FC = () => {
                 500 MB Free
               </h3>
               <p className="text-sm text-anime-cream/70 leading-relaxed">
-                The universal APK ({release.version}) is {release.sizeLabel}, leaving plenty of room for cached and offline tracks.
+                The universal APK{release.version ? ` (${release.version})` : ''}
+                {release.sizeLabel ? ` is ${release.sizeLabel},` : ''} leaving plenty of room for
+                cached and offline tracks.
               </p>
             </div>
             <div className="pt-4 mt-4 border-t border-white/5 text-[11px] font-mono text-anime-yellow">

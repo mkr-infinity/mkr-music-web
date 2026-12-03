@@ -4,9 +4,9 @@
 
 :root {
   color-scheme: dark;
-  --clay-bg: #101312;
-  --clay-surface: #181d1b;
-  --clay-surface-hi: #202724;
+  --clay-bg: #080809;
+  --clay-surface: #121315;
+  --clay-surface-hi: #191a1d;
   --clay-emerald: #22c55e;
   --clay-emerald-hi: #4ade80;
   --clay-amber: #facc15;
@@ -29,10 +29,9 @@ body {
   margin: 0;
   background-color: var(--clay-bg);
   background-image:
-    radial-gradient(52% 42% at 14% 8%, rgba(34, 197, 94, 0.16) 0%, transparent 70%),
-    radial-gradient(46% 38% at 86% 12%, rgba(250, 204, 21, 0.1) 0%, transparent 70%),
-    radial-gradient(50% 42% at 50% 55%, rgba(20, 184, 166, 0.07) 0%, transparent 72%),
-    radial-gradient(48% 40% at 82% 88%, rgba(34, 197, 94, 0.09) 0%, transparent 70%);
+    radial-gradient(50% 40% at 16% 10%, rgba(34, 197, 94, 0.1) 0%, transparent 70%),
+    radial-gradient(45% 35% at 84% 14%, rgba(250, 204, 21, 0.06) 0%, transparent 70%),
+    linear-gradient(180deg, #080809 0%, #0c0d0e 52%, #080809 100%);
   background-attachment: fixed;
   color: var(--clay-cream);
   font-family: 'Manrope', system-ui, -apple-system, sans-serif;
@@ -91,13 +90,13 @@ img, video {
    ========================================================= */
 .clay-card,
 .neo-glass-card {
-  background: linear-gradient(145deg, #1e2522 0%, #151a18 100%);
+  background: linear-gradient(145deg, #17181b 0%, #101113 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: clamp(1.25rem, 1rem + 1cqi, 1.75rem);
   box-shadow:
-    0 1.25rem 2.5rem -0.75rem rgba(0, 0, 0, 0.72),
-    inset 0 0.125rem 0.25rem rgba(255, 255, 255, 0.13),
-    inset 0 -0.25rem 0.5rem rgba(0, 0, 0, 0.52);
+    0 1.25rem 2.5rem -0.75rem rgba(0, 0, 0, 0.8),
+    inset 0 0.125rem 0.25rem rgba(255, 255, 255, 0.11),
+    inset 0 -0.25rem 0.5rem rgba(0, 0, 0, 0.58);
   transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.25s ease;
 }
 
@@ -152,28 +151,19 @@ img, video {
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  padding: 0.875rem 1.625rem;
+  padding: 0.9375rem 1.75rem;
   border-radius: 9999px;
-  background: linear-gradient(145deg, #4ade80 0%, #16a34a 100%);
-  color: #06130b;
+  background: linear-gradient(145deg, #4ade80 0%, #22c55e 48%, #15803d 100%);
+  color: #05120a;
   font-weight: 800;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   box-shadow:
-    0 0.875rem 1.75rem -0.375rem rgba(34, 197, 94, 0.48),
-    inset 0 0.1875rem 0.25rem rgba(255, 255, 255, 0.6),
-    inset 0 -0.25rem 0.375rem rgba(6, 78, 59, 0.45);
+    0 1rem 2rem -0.375rem rgba(34, 197, 94, 0.46),
+    0 0.25rem 0.5rem rgba(0, 0, 0, 0.5),
+    inset 0 0.1875rem 0.3125rem rgba(255, 255, 255, 0.65),
+    inset 0 -0.25rem 0.375rem rgba(5, 46, 22, 0.48);
   transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15), box-shadow 0.22s ease, filter 0.2s ease;
   cursor: pointer;
-}
-
-.clay-cookie-btn::before,
-.liquid-glass-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0.25rem;
-  border-radius: inherit;
-  border: 1px dashed rgba(255, 255, 255, 0.38);
-  pointer-events: none;
 }
 
 .clay-cookie-btn:hover,
@@ -181,9 +171,10 @@ img, video {
   transform: translateY(-0.125rem) scale(1.02);
   filter: brightness(1.06);
   box-shadow:
-    0 1.25rem 2.25rem -0.375rem rgba(34, 197, 94, 0.62),
-    inset 0 0.1875rem 0.25rem rgba(255, 255, 255, 0.72),
-    inset 0 -0.25rem 0.375rem rgba(6, 78, 59, 0.45);
+    0 1.375rem 2.5rem -0.375rem rgba(34, 197, 94, 0.62),
+    0 0.375rem 0.75rem rgba(0, 0, 0, 0.55),
+    inset 0 0.1875rem 0.3125rem rgba(255, 255, 255, 0.75),
+    inset 0 -0.25rem 0.375rem rgba(5, 46, 22, 0.48);
 }
 
 .clay-cookie-btn:active,

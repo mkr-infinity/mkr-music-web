@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { PAGE_META, FAQ_ITEMS, LAST_UPDATED, CORE_FEATURES, type AppRoute } from './src/lib/seo-data';
-import { FALLBACK_RELEASE, type ReleaseInfo } from './src/lib/release';
+import { EMPTY_RELEASE, type ReleaseInfo } from './src/lib/release';
 import { parseAndSanitizeChangelog, type ChangelogRelease } from './src/lib/changelog';
 
 const DEFAULT_FALLBACK_URL = 'https://mkr-infinity.github.io/mkr-music-web/';
@@ -68,9 +68,17 @@ async function fetchTextWithTimeout(url: string, timeoutMs = 3500): Promise<stri
   }
 }
 
-async function loadLatestRelease(): Promise<ReleaseInfo> {
+async function loadLatestRelease(changelog: ChangelogRelease[]): Promise<ReleaseInfo> {
+  const latestFromChangelog = changelog[0]?.version || '';
+  const latestDateFromChangelog = changelog[0]?.date || '';
   const raw = await fetchTextWithTimeout(UPSTREAM_RELEASE_URL);
-  if (!raw) return FALLBACK_RELEASE;
+  if (!raw) {
+    return {
+      ...EMPTY_RELEASE,
+      version: latestFromChangelog,
+      publishedAt: latestDateFromChangelog,
+    };
+  }
   try {
     const data = JSON.parse(raw) as {
       tag_name?: string;
@@ -78,16 +86,20 @@ async function loadLatestRelease(): Promise<ReleaseInfo> {
       assets?: Array<{ name?: string; size?: number }>;
     };
     const apk = data.assets?.find((a) => a.name?.endsWith('.apk')) ?? data.assets?.[0];
-    const sizeBytes = apk?.size && apk.size > 0 ? apk.size : FALLBACK_RELEASE.sizeBytes;
-    const sizeLabel = `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB`;
+    const sizeBytes = apk?.size && apk.size > 0 ? apk.size : 0;
+    const sizeLabel = sizeBytes > 0 ? `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB` : '';
     return {
-      version: data.tag_name || FALLBACK_RELEASE.version,
+      version: data.tag_name || latestFromChangelog,
       sizeBytes,
       sizeLabel,
-      publishedAt: (data.published_at || FALLBACK_RELEASE.publishedAt).slice(0, 10),
+      publishedAt: (data.published_at || latestDateFromChangelog).slice(0, 10),
     };
   } catch {
-    return FALLBACK_RELEASE;
+    return {
+      ...EMPTY_RELEASE,
+      version: latestFromChangelog,
+      publishedAt: latestDateFromChangelog,
+    };
   }
 }
 
@@ -143,8 +155,8 @@ function buildRouteHead(route: AppRoute, site: SiteResolution, release: ReleaseI
     name: 'MKR Music',
     operatingSystem: 'Android 8.0+',
     applicationCategory: 'MusicApplication',
-    softwareVersion: release.version,
-    fileSize: release.sizeLabel,
+    ...(release.version ? { softwareVersion: release.version } : {}),
+    ...(release.sizeLabel ? { fileSize: release.sizeLabel } : {}),
     image: ogImageUrl,
     screenshot: [
       `${site.siteUrl}assets/screenshots/immersive_player.jpg`,
@@ -375,7 +387,8 @@ function prerenderAndSeoPlugin(
 
 export default defineConfig(async ({ isSsrBuild }) => {
   const site = resolveSite();
-  const [release, changelog] = await Promise.all([loadLatestRelease(), loadChangelog()]);
+  const changelog = await loadChangelog();
+  const release = await loadLatestRelease(changelog);
 
   return {
     plugins: [react(), prerenderAndSeoPlugin(site, Boolean(isSsrBuild), release, changelog)],
