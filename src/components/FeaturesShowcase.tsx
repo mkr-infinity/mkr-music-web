@@ -21,12 +21,11 @@ import {
 } from 'lucide-react';
 import { getAssetUrl, handleScreenshotError, handleDeveloperAvatarError } from '@/lib/assets';
 import {
+  SpotifyIcon,
   DiscordIcon,
   LastfmIcon,
-  SpotifyIcon,
   YouTubeMusicIcon
 } from './BrandIcons';
-import { InteractiveEqualizer } from './InteractiveEqualizer';
 
 interface FeaturesShowcaseProps {
   onOpenScreenshot: (index: number) => void;
@@ -34,23 +33,9 @@ interface FeaturesShowcaseProps {
 
 export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreenshot }) => {
   const [cacheDelay, setCacheDelay] = useState<number>(10);
-  const [activeEngineTab, setActiveEngineTab] = useState<'spotify' | 'yt' | 'jiosaavn'>('spotify');
+  const [activeEngineTab, setActiveEngineTab] = useState<'yt' | 'jiosaavn'>('yt');
 
   const engineTabs = {
-    spotify: {
-      title: 'Import Spotify Playlists',
-      service: 'Spotify Migration',
-      tag: 'ZERO COST',
-      shotIndex: 0,
-      file: 'spotify.jpg',
-      icon: SpotifyIcon,
-      accent: 'green',
-      headline: 'Bring All Your Playlists Over Instantly',
-      description:
-        'Migrate unlimited Spotify playlists, followed artists, and liked tracks in seconds with automated acoustic track matching. Zero subscription required.',
-      metric: 'Instant Sync',
-      badge: 'No API Key Needed',
-    },
     yt: {
       title: 'YouTube Music Account Sync',
       service: 'YT Music Engine',
@@ -122,7 +107,7 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
                 </span>
                 
                 <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-graphite-950/80 border border-white/10">
-                  {(['spotify', 'yt', 'jiosaavn'] as const).map((key) => {
+                  {(['yt', 'jiosaavn'] as const).map((key) => {
                     const tab = engineTabs[key];
                     const Icon = tab.icon;
                     const isActive = activeEngineTab === key;
@@ -610,11 +595,6 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
             </div>
           </div>
 
-        </div>
-
-        {/* 2. STUDIO 10-BAND GRAPHIC EQUALIZER ANCHOR */}
-        <div id="sound" className="mt-16 scroll-mt-28">
-          <InteractiveEqualizer />
         </div>
 
       </div>

@@ -7,7 +7,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { OFFICIAL_LINKS } from '@/lib/release';
-import { APP_LOGO, handleLogoError } from '@/lib/assets';
+import { APP_LOGO, getRouteUrl, handleLogoError } from '@/lib/assets';
 import { GithubIcon, InstagramIcon, TelegramIcon } from './BrandIcons';
 
 export const Footer: React.FC = () => {
@@ -199,6 +199,14 @@ export const Footer: React.FC = () => {
                 >
                   <Download size={13} />
                   <span>Universal APK</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={getRouteUrl('/install/')}
+                  className="hover:text-anime-cream transition-colors"
+                >
+                  Install Guide
                 </a>
               </li>
               <li>
