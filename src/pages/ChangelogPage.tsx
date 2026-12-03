@@ -105,10 +105,7 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ initialVersionSlug
 
       {/* Version Toggle Pills (crawlable SEO links + instant toggle) */}
       {releases.length > 0 && (
-        <nav aria-label="Select release version" className="clay-card p-4 sm:p-5 space-y-3">
-          <p className="text-xs font-mono uppercase tracking-wider text-anime-green">
-            Select version to view changes
-          </p>
+        <nav aria-label="Select release version" className="clay-card p-4 sm:p-5">
           <div className="flex flex-wrap gap-2.5">
             {releases.map((rel) => {
               const isSelected = activeRelease?.slug === rel.slug;
@@ -116,12 +113,14 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ initialVersionSlug
                 <a
                   key={rel.slug}
                   href={getChangelogVersionUrl(rel.slug)}
-                  aria-pressed={isSelected}
+                  aria-current={isSelected ? 'page' : undefined}
                   onClick={(e) => handleSelectVersion(e, rel.slug)}
-                  className="clay-cookie-chip text-xs sm:text-sm font-mono text-anime-cream"
+                  className={`clay-cookie-chip text-xs sm:text-sm font-mono text-anime-cream ${
+                    isSelected ? 'ring-2 ring-anime-green/60' : ''
+                  }`}
                 >
                   <span>{rel.version}</span>
-                  {rel.date && <span className="opacity-65 text-[11px]">({rel.date})</span>}
+                  {rel.date && <span className="opacity-75 text-[11px]">({rel.date})</span>}
                 </a>
               );
             })}

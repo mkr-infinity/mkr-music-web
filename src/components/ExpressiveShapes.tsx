@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface CookieBadgeProps {
   className?: string;
@@ -14,7 +14,10 @@ export const ExpressiveCookie: React.FC<CookieBadgeProps> = ({
   variant = 'emerald',
   children,
 }) => {
-  const gradId = variant === 'amber' ? 'm3-cookie-amber' : 'm3-cookie-emerald';
+  const uid = useId().replace(/:/g, '');
+  const gradId = `${variant === 'amber' ? 'm3-cookie-amber' : 'm3-cookie-emerald'}-${uid}`;
+  const emeraldId = `m3-cookie-emerald-${uid}`;
+  const amberId = `m3-cookie-amber-${uid}`;
   const shadowColor =
     variant === 'amber' ? 'rgba(250,204,21,0.35)' : 'rgba(34,197,94,0.35)';
 
@@ -27,12 +30,12 @@ export const ExpressiveCookie: React.FC<CookieBadgeProps> = ({
         style={{ filter: `drop-shadow(0 0.375rem 0.75rem ${shadowColor})` }}
       >
         <defs>
-          <linearGradient id="m3-cookie-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={emeraldId} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#4ade80" />
             <stop offset="55%" stopColor="#22c55e" />
             <stop offset="100%" stopColor="#15803d" />
           </linearGradient>
-          <linearGradient id="m3-cookie-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={amberId} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#fde047" />
             <stop offset="55%" stopColor="#facc15" />
             <stop offset="100%" stopColor="#ca8a04" />

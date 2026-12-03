@@ -454,7 +454,7 @@ function prerenderAndSeoPlugin(
           : []),
         '',
         '## Disclaimer',
-        'MKR Music is an independent open-source project by Mohammad Kaif Raja (mkr-infinity) and is not affiliated with Spotify or YouTube.',
+        'MKR Music is an independent open-source project by Mohammad Kaif Raja (mkr-infinity) and is not affiliated with Spotify, YouTube, or Google.',
         '',
       ].join('\n');
       fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf8');

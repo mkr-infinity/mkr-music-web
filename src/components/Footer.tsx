@@ -41,14 +41,14 @@ export const Footer: React.FC = () => {
                 <span className="font-extrabold text-xl text-anime-cream group-hover:text-anime-green transition-colors">
                   MKR Music
                 </span>
-                <span className="block text-[10px] font-mono text-anime-cream/50">
+                <span className="block text-[10px] font-mono text-anime-cream/70">
                   Android Music Player
                 </span>
               </div>
             </a>
 
-            <p className="text-sm text-anime-cream/65 leading-relaxed max-w-sm mb-6">
-              A free, open-source music player app for Android. Stream YouTube Music ad-free, import Spotify playlists, and listen offline. Not affiliated with Spotify or YouTube.
+            <p className="text-sm text-anime-cream/75 leading-relaxed max-w-sm mb-6">
+              A free, open-source music player app for Android. Stream YouTube Music ad-free, import Spotify playlists, and listen offline. Not affiliated with Spotify, YouTube, or Google.
             </p>
 
             <div className="flex items-center gap-3">
@@ -93,9 +93,9 @@ export const Footer: React.FC = () => {
 
           {/* Quick Navigation */}
           <div>
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-anime-green mb-4">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-anime-green mb-4">
               Explore
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm text-anime-cream/70">
               <li>
                 <a href={`${homeBase}#features`} className="hover:text-anime-cream transition-colors">
@@ -142,9 +142,9 @@ export const Footer: React.FC = () => {
 
           {/* Developer & Community */}
           <div>
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-anime-yellow mb-4">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-anime-yellow mb-4">
               Community
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm text-anime-cream/70">
               <li>
                 <a
@@ -206,9 +206,9 @@ export const Footer: React.FC = () => {
 
           {/* Downloads & Releases */}
           <div>
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-anime-cream mb-4">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-anime-cream mb-4">
               Downloads
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm text-anime-cream/70">
               <li>
                 <a
@@ -264,13 +264,14 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar without copyright line */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-anime-cream/50">
-          <span>Crafted for listeners who value music sovereignty and acoustic fidelity.</span>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-anime-cream/70">
+          <span>Free, ad-free, and open-source Android music playback.</span>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-graphite-900 border border-white/10 hover:text-anime-cream hover:border-white/30 transition-all font-mono cursor-pointer"
+            className="clay-cookie-secondary text-xs font-mono"
+            style={{ padding: '0.5rem 1rem' }}
           >
             <span>Back to Top</span>
             <ArrowUp size={13} />

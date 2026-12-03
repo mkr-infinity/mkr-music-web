@@ -10,10 +10,8 @@ interface FeaturesShowcaseProps {
 
 interface RecordFeature {
   id: string;
-  num: string;
   title: string;
   shortTitle: string;
-  tag: string;
   description: string;
   file: string;
   shotIndex: number;
@@ -25,10 +23,8 @@ interface RecordFeature {
 const RECORDS: RecordFeature[] = [
   {
     id: 'yt-sync',
-    num: '01',
     title: 'YouTube Music Sync',
     shortTitle: 'YT Music Sync',
-    tag: 'STREAMING',
     description:
       'Stream YouTube Music ad-free and optionally sign in to keep your liked songs, mixes, and playlists synced.',
     file: 'ytsync.jpg',
@@ -39,10 +35,8 @@ const RECORDS: RecordFeature[] = [
   },
   {
     id: 'spotify-import',
-    num: '02',
     title: 'Spotify Playlist Import',
     shortTitle: 'Spotify Import',
-    tag: 'IMPORT',
     description:
       'Import your Spotify playlists or CSV track lists into MKR Music with automatic track matching—no paid subscription needed.',
     file: 'spotify.jpg',
@@ -53,10 +47,8 @@ const RECORDS: RecordFeature[] = [
   },
   {
     id: 'lyrics-canvas',
-    num: '03',
     title: 'Synced Lyrics & Artwork',
     shortTitle: 'Synced Lyrics',
-    tag: 'LYRICS',
     description:
       'Read word-by-word or line-synced lyrics over blurred album artwork, switch lyrics providers, and tap any line to jump to that verse.',
     file: 'lyrics.jpg',
@@ -67,10 +59,8 @@ const RECORDS: RecordFeature[] = [
   },
   {
     id: 'offline-local',
-    num: '04',
     title: 'Offline Songs & Local Playlists',
     shortTitle: 'Offline Cache',
-    tag: 'OFFLINE',
     description:
       'Download songs for offline playback, auto-cache tracks after 5s to 90s, and organize local playlists right on your phone.',
     file: 'storage_cache.jpg',
@@ -81,10 +71,8 @@ const RECORDS: RecordFeature[] = [
   },
   {
     id: 'discord-rpc',
-    num: '05',
     title: 'Discord Rich Presence',
     shortTitle: 'Discord RPC',
-    tag: 'DISCORD',
     description:
       'Optionally share what you are listening to—track title, artist, album art, and progress—on your Discord profile.',
     file: 'player.jpg',
@@ -95,10 +83,8 @@ const RECORDS: RecordFeature[] = [
   },
   {
     id: 'listen-lastfm',
-    num: '06',
     title: 'Listen Together & Last.fm',
     shortTitle: 'Listen & Last.fm',
-    tag: 'COMMUNITY',
     description:
       'Listen in sync with friends in Listen Together rooms and optionally scrobble your plays to Last.fm.',
     file: 'appearance.jpg',
@@ -206,9 +192,6 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
                       <Icon size={16} />
                     </span>
                     <span className="spine-title-vertical">{rec.shortTitle}</span>
-                    <span className="font-mono text-[10px] font-bold text-anime-cream/60">
-                      {rec.num}
-                    </span>
                   </button>
                 </div>
               );
