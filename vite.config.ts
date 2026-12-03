@@ -346,21 +346,6 @@ function prerenderAndSeoPlugin(
       fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
       const robotsTxt = [
-        'User-agent: Googlebot',
-        'Allow: /',
-        '',
-        'User-agent: Google-Extended',
-        'Allow: /',
-        '',
-        'User-agent: Bingbot',
-        'Allow: /',
-        '',
-        'User-agent: OAI-SearchBot',
-        'Allow: /',
-        '',
-        'User-agent: PerplexityBot',
-        'Allow: /',
-        '',
         'User-agent: *',
         'Allow: /',
         '',
