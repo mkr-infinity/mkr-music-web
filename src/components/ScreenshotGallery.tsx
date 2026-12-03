@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, X } from 'lucide-react';
 import { getAssetUrl, handleScreenshotError } from '@/lib/assets';
 
 export interface ScreenshotItem {
@@ -30,7 +30,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     category: 'discovery',
     file: 'home.jpg',
     alt: 'MKR Music home screen with mood filters, quick picks and community playlists',
-    description: 'Dynamic home screen with quick picks, recent rotations, and mood filters.',
+    description: 'Dynamic home screen with quick picks, recent rotations, and atmospheric mood filters.',
   },
   {
     title: 'Find What You Feel',
@@ -119,41 +119,101 @@ interface ScreenshotGalleryProps {
 
 export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ onOpenScreenshot }) => {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['id']>('all');
+  const [activeSlide, setActiveSlide] = useState(0);
+  const pointerStartX = useRef<number | null>(null);
 
   const filtered = SCREENSHOTS.map((item, originalIndex) => ({
     ...item,
     originalIndex,
   })).filter((item) => filter === 'all' || item.category === filter);
 
+  const count = filtered.length;
+  const safeActive = activeSlide < count ? activeSlide : 0;
+  const current = filtered[safeActive];
+
+  const handleFilterChange = (nextFilter: (typeof FILTERS)[number]['id']) => {
+    setFilter(nextFilter);
+    setActiveSlide(0);
+  };
+
+  const prevSlide = () => setActiveSlide((safeActive - 1 + count) % count);
+  const nextSlide = () => setActiveSlide((safeActive + 1) % count);
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    pointerStartX.current = e.clientX;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (pointerStartX.current === null) return;
+    const dx = e.clientX - pointerStartX.current;
+    pointerStartX.current = null;
+    if (dx > 44) prevSlide();
+    else if (dx < -44) nextSlide();
+  };
+
+  // Compute wrapped signed offset (-floor(count/2) .. +floor(count/2)) for smooth left-to-right stage
+  const getOffset = (idx: number) => {
+    let diff = idx - safeActive;
+    if (diff > count / 2) diff -= count;
+    if (diff < -count / 2) diff += count;
+    return diff;
+  };
+
   return (
     <section
       id="screenshots"
-      className="px-4 sm:px-6 lg:px-8 relative"
-      style={{ paddingBlock: 'clamp(3rem, 2.25rem + 3vw, 5.5rem)' }}
-      aria-label="Authentic App Screenshots"
+      className="px-4 sm:px-6 lg:px-8 relative overflow-x-clip"
+      style={{ paddingBlock: 'clamp(2.5rem, 2rem + 2.5vw, 4.5rem)' }}
+      aria-label="Authentic App Screenshots Carousel"
     >
-      <div className="max-w-6xl mx-auto fluid-container">
-        <div className="max-w-2xl mb-8 space-y-3">
-          <h2
-            className="font-extrabold text-anime-cream tracking-tight"
-            style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.2vw, 3rem)' }}
-          >
-            Inside the Android App
-          </h2>
-          <p className="text-base sm:text-lg text-anime-cream/75 leading-relaxed">
-            Real screenshots captured from MKR Music on Android. Tap any screen to open the
-            claymorphism preview popup.
-          </p>
+      <div className="max-w-6xl mx-auto fluid-container space-y-7">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div className="max-w-2xl space-y-2">
+            <h2
+              className="font-extrabold text-anime-cream tracking-tight"
+              style={{ fontSize: 'clamp(1.625rem, 1.2rem + 2vw, 2.625rem)' }}
+            >
+              Inside the Android App
+            </h2>
+            <p className="text-sm sm:text-base text-anime-cream/75 leading-relaxed">
+              Slide left or right to browse real Android screens. Tap the center card to inspect
+              full size.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous screenshot"
+              className="clay-cookie-secondary"
+              style={{ padding: '0.6875rem' }}
+            >
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+            <span className="font-mono text-xs text-anime-cream/75 min-w-[3.75rem] text-center">
+              {safeActive + 1} / {count}
+            </span>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next screenshot"
+              className="clay-cookie-secondary"
+              style={{ padding: '0.6875rem' }}
+            >
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         {/* Cookie Filter Chips */}
-        <div className="flex flex-wrap gap-2.5 mb-8" role="group" aria-label="Filter screenshots">
+        <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter screenshots">
           {FILTERS.map((tab) => (
             <button
               key={tab.id}
               type="button"
               aria-pressed={filter === tab.id}
-              onClick={() => setFilter(tab.id)}
+              onClick={() => handleFilterChange(tab.id)}
               className="clay-cookie-chip text-xs sm:text-sm text-anime-cream/85"
             >
               {tab.label}
@@ -161,32 +221,111 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ onOpenScre
           ))}
         </div>
 
-        {/* Fluid Container Grid */}
-        <div className="fluid-gallery-grid">
-          {filtered.map((item) => (
-            <button
-              key={item.file}
-              type="button"
-              onClick={() => onOpenScreenshot(item.originalIndex)}
-              className="group clay-card p-2.5 text-left hover:-translate-y-1 cursor-pointer"
-            >
-              <div className="overflow-hidden rounded-2xl bg-graphite-950 aspect-[9/19.5]">
-                <img
-                  src={getAssetUrl(`assets/screenshots/${item.file}`)}
-                  onError={(e) => handleScreenshotError(e, item.file)}
-                  alt={item.alt}
-                  width={540}
-                  height={1170}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <p className="px-1.5 pt-3 pb-1 text-sm font-bold text-anime-cream leading-snug">
-                {item.title}
-              </p>
-            </button>
-          ))}
+        {/* Expressive Material Design Center-Focus Sliding Carousel */}
+        <div
+          className="relative mx-auto flex items-center justify-center touch-pan-y select-none"
+          style={{ minBlockSize: 'clamp(22rem, 18rem + 14vw, 31rem)' }}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+        >
+          {filtered.map((item, idx) => {
+            const offset = getOffset(idx);
+            const absOffset = Math.abs(offset);
+            const isCenter = offset === 0;
+            const isVisible = absOffset <= 2;
+
+            const translateX = offset * 68;
+            const scale = isCenter ? 1 : absOffset === 1 ? 0.84 : 0.7;
+            const opacity = isCenter ? 1 : absOffset === 1 ? 0.48 : absOffset === 2 ? 0.16 : 0;
+
+            return (
+              <button
+                key={item.file}
+                type="button"
+                aria-hidden={!isVisible}
+                tabIndex={isVisible ? 0 : -1}
+                aria-label={isCenter ? `Inspect ${item.title}` : `Slide to ${item.title}`}
+                onClick={() => {
+                  if (isCenter) onOpenScreenshot(item.originalIndex);
+                  else setActiveSlide(idx);
+                }}
+                style={{
+                  transform: `translateX(${translateX}%) scale(${scale})`,
+                  opacity,
+                  zIndex: 20 - absOffset,
+                  pointerEvents: isVisible ? 'auto' : 'none',
+                  transition:
+                    'transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.36s ease',
+                  width: 'clamp(12.5rem, 10rem + 8vw, 17rem)',
+                }}
+                className={`absolute clay-card p-2.5 text-left cursor-pointer ${
+                  isCenter
+                    ? 'border-anime-green/60 shadow-[0_1.75rem_3.5rem_-0.75rem_rgba(34,197,94,0.28)]'
+                    : 'hover:opacity-75'
+                }`}
+              >
+                <div className="overflow-hidden rounded-2xl bg-graphite-950 aspect-[9/19.5]">
+                  <img
+                    src={getAssetUrl(`assets/screenshots/${item.file}`)}
+                    onError={(e) => handleScreenshotError(e, item.file)}
+                    alt={item.alt}
+                    width={540}
+                    height={1170}
+                    loading="lazy"
+                    draggable={false}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </button>
+            );
+          })}
         </div>
+
+        {/* Active Slide Caption + M3 Expressive Indicator Pills */}
+        {current && (
+          <div className="clay-emerald p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="space-y-1 max-w-xl">
+              <h3 className="text-lg sm:text-xl font-extrabold text-anime-cream">
+                {current.title}
+              </h3>
+              <p className="text-sm text-anime-cream/80">{current.description}</p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Slide indicators">
+                {filtered.map((item, idx) => (
+                  <button
+                    key={item.file}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === safeActive}
+                    aria-label={`Show ${item.title}`}
+                    onClick={() => setActiveSlide(idx)}
+                    style={{
+                      minInlineSize: idx === safeActive ? '1.75rem' : '0.625rem',
+                      minBlockSize: '0.625rem',
+                    }}
+                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === safeActive
+                        ? 'w-7 bg-anime-green'
+                        : 'w-2.5 bg-white/25 hover:bg-white/45'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onOpenScreenshot(current.originalIndex)}
+                className="clay-cookie-btn text-xs sm:text-sm"
+                style={{ padding: '0.6875rem 1.25rem' }}
+              >
+                <Eye size={15} aria-hidden="true" />
+                <span>Inspect Full</span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -4,28 +4,32 @@ import { Hero } from './components/Hero';
 import { WhatIsSection } from './components/WhatIsSection';
 import { FeaturesShowcase } from './components/FeaturesShowcase';
 import { ScreenshotGallery, ScreenshotLightbox } from './components/ScreenshotGallery';
-import { Requirements } from './components/Requirements';
 import { FaqSection } from './components/FaqSection';
 import { DeveloperSection } from './components/DeveloperSection';
 import { SupportSection } from './components/SupportSection';
 import { StickyDownload } from './components/StickyDownload';
 import { Footer } from './components/Footer';
 import { InstallPage } from './pages/InstallPage';
+import { FeaturesPage } from './pages/FeaturesPage';
+import { OfflinePlayerPage } from './pages/OfflinePlayerPage';
 import { ChangelogPage } from './pages/ChangelogPage';
 import { AboutPage } from './pages/AboutPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { normalizeRoute } from './lib/assets';
+import { resolveRouteFromPath } from './lib/assets';
 import type { AppRoute } from './lib/seo-data';
 
 interface AppProps {
   route?: AppRoute;
+  versionSlug?: string;
 }
 
-export function App({ route }: AppProps) {
+export function App({ route, versionSlug }: AppProps) {
   const [activeScreenshot, setActiveScreenshot] = useState<number | null>(null);
-  const currentRoute: AppRoute =
-    route ?? (typeof window !== 'undefined' ? normalizeRoute(window.location.pathname) : '/');
+  const resolved =
+    typeof window !== 'undefined' ? resolveRouteFromPath(window.location.pathname) : { route: '/' as AppRoute };
+  const currentRoute: AppRoute = route ?? resolved.route;
+  const activeVersionSlug = versionSlug ?? resolved.versionSlug;
 
   return (
     <div id="top" className="relative min-h-[100dvh] flex flex-col">
@@ -38,14 +42,15 @@ export function App({ route }: AppProps) {
             <WhatIsSection />
             <FeaturesShowcase onOpenScreenshot={setActiveScreenshot} />
             <ScreenshotGallery onOpenScreenshot={setActiveScreenshot} />
-            <Requirements />
             <FaqSection />
             <DeveloperSection />
             <SupportSection />
           </>
         )}
         {currentRoute === '/install/' && <InstallPage />}
-        {currentRoute === '/changelog/' && <ChangelogPage />}
+        {currentRoute === '/features/' && <FeaturesPage />}
+        {currentRoute === '/offline-music-player/' && <OfflinePlayerPage />}
+        {currentRoute === '/changelog/' && <ChangelogPage initialVersionSlug={activeVersionSlug} />}
         {currentRoute === '/about/' && <AboutPage />}
         {currentRoute === '/privacy/' && <PrivacyPage />}
         {currentRoute === '/404/' && <NotFoundPage />}

@@ -17,19 +17,35 @@ export function getRouteUrl(route: AppRoute): string {
   return `${base}${route.replace(/^\/+/, '')}`;
 }
 
-export function normalizeRoute(pathname: string): AppRoute {
+export function getChangelogVersionUrl(slug: string): string {
+  return `${getBasePath()}changelog/${slug}/`;
+}
+
+export function resolveRouteFromPath(pathname: string): { route: AppRoute; versionSlug?: string } {
   const base = getBasePath();
   let rel = pathname;
   if (base !== '/' && base !== './' && rel.startsWith(base.slice(0, -1))) {
     rel = rel.slice(base.length - 1);
   }
   const clean = `/${rel.replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/$/, '/');
-  if (clean === '/' || clean === '/index.html/') return '/';
-  if (clean === '/install/' || clean === '/install/index.html/') return '/install/';
-  if (clean === '/changelog/' || clean === '/changelog/index.html/') return '/changelog/';
-  if (clean === '/about/' || clean === '/about/index.html/') return '/about/';
-  if (clean === '/privacy/' || clean === '/privacy/index.html/') return '/privacy/';
-  return '/404/';
+  if (clean === '/' || clean === '/index.html/') return { route: '/' };
+  if (clean === '/install/' || clean === '/install/index.html/') return { route: '/install/' };
+  if (clean === '/features/' || clean === '/features/index.html/') return { route: '/features/' };
+  if (clean === '/offline-music-player/' || clean === '/offline-music-player/index.html/') {
+    return { route: '/offline-music-player/' };
+  }
+  if (clean === '/changelog/' || clean === '/changelog/index.html/') return { route: '/changelog/' };
+  const changelogVer = clean.match(/^\/changelog\/([^/]+)\/(?:index\.html\/)?$/);
+  if (changelogVer) {
+    return { route: '/changelog/', versionSlug: changelogVer[1] };
+  }
+  if (clean === '/about/' || clean === '/about/index.html/') return { route: '/about/' };
+  if (clean === '/privacy/' || clean === '/privacy/index.html/') return { route: '/privacy/' };
+  return { route: '/404/' };
+}
+
+export function normalizeRoute(pathname: string): AppRoute {
+  return resolveRouteFromPath(pathname).route;
 }
 
 export const APP_LOGO = getAssetUrl('favicon.jpg');

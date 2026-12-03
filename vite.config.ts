@@ -121,10 +121,24 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function buildRouteHead(route: AppRoute, site: SiteResolution, release: ReleaseInfo): string {
+function buildRouteHead(
+  route: AppRoute,
+  site: SiteResolution,
+  release: ReleaseInfo,
+  versionRelease?: ChangelogRelease
+): string {
   const meta = PAGE_META[route];
-  const canonicalUrl =
-    route === '/' ? site.siteUrl : `${site.siteUrl}${route.replace(/^\/+/, '')}`;
+  const title = versionRelease
+    ? `MKR Music ${versionRelease.version} Changelog — Release Notes & Fixes`
+    : meta.title;
+  const description = versionRelease
+    ? `What is new in MKR Music ${versionRelease.version}${versionRelease.date ? ` (${versionRelease.date})` : ''} for Android: new features, improvements, and bug fixes.`
+    : meta.description;
+  const canonicalUrl = versionRelease
+    ? `${site.siteUrl}changelog/${versionRelease.slug}/`
+    : route === '/'
+      ? site.siteUrl
+      : `${site.siteUrl}${route.replace(/^\/+/, '')}`;
   const ogImageUrl = `${site.siteUrl}og-image.png`;
   const robots = meta.robots || 'index, follow';
 
@@ -189,6 +203,14 @@ function buildRouteHead(route: AppRoute, site: SiteResolution, release: ReleaseI
       '@type': 'ListItem',
       position: 2,
       name: meta.breadcrumbName,
+      item: `${site.siteUrl}${route.replace(/^\/+/, '')}`,
+    });
+  }
+  if (versionRelease) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: versionRelease.version,
       item: canonicalUrl,
     });
   }
@@ -227,24 +249,48 @@ function buildRouteHead(route: AppRoute, site: SiteResolution, release: ReleaseI
     });
   }
 
+  if (route === '/changelog/' && versionRelease) {
+    const highlights = versionRelease.sections
+      .flatMap((s) => s.items.map((i) => i.title))
+      .slice(0, 12);
+    graph.push({
+      '@type': 'TechArticle',
+      headline: title,
+      description,
+      url: canonicalUrl,
+      datePublished: versionRelease.date || LAST_UPDATED,
+      dateModified: versionRelease.date || LAST_UPDATED,
+      author: { '@id': `${site.siteUrl}#developer` },
+      publisher: { '@id': `${site.siteUrl}#developer` },
+      about: { '@id': `${site.siteUrl}#app` },
+      keywords: highlights.join(', '),
+    });
+  }
+
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
   return [
-    `<title>${escapeHtml(meta.title)}</title>`,
-    `<meta name="description" content="${escapeHtml(meta.description)}" />`,
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}" />`,
     `<meta name="robots" content="${robots}" />`,
     `<link rel="canonical" href="${canonicalUrl}" />`,
+    `<link rel="icon" href="${site.basePath}favicon.ico" sizes="any" />`,
+    `<link rel="icon" type="image/png" sizes="48x48" href="${site.basePath}favicon-48x48.png" />`,
+    `<link rel="icon" type="image/png" sizes="96x96" href="${site.basePath}favicon-96x96.png" />`,
+    `<link rel="icon" type="image/png" sizes="192x192" href="${site.basePath}favicon-192x192.png" />`,
+    `<link rel="apple-touch-icon" sizes="180x180" href="${site.basePath}apple-touch-icon.png" />`,
+    `<link rel="manifest" href="${site.basePath}site.webmanifest" />`,
     `<meta property="og:site_name" content="MKR Music" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:url" content="${canonicalUrl}" />`,
-    `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
     `<meta property="og:image" content="${ogImageUrl}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
-    `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
     `<meta name="twitter:image" content="${ogImageUrl}" />`,
     `<script type="application/ld+json">${jsonLd}</script>`,
   ].join('\n    ');
@@ -289,20 +335,32 @@ function prerenderAndSeoPlugin(
       });
 
       const ssrEntryUrl = `${pathToFileURL(path.join(ssrOutDir, 'entry-server.mjs')).href}?t=${Date.now()}`;
-      const { render } = (await import(ssrEntryUrl)) as { render: (route: AppRoute) => string };
+      const { render } = (await import(ssrEntryUrl)) as {
+        render: (route: AppRoute, versionSlug?: string) => string;
+      };
 
-      const routes: Array<{ route: AppRoute; outFile: string }> = [
+      const routes: Array<{ route: AppRoute; outFile: string; versionRelease?: ChangelogRelease }> = [
         { route: '/', outFile: path.join(distDir, 'index.html') },
         { route: '/install/', outFile: path.join(distDir, 'install', 'index.html') },
+        { route: '/features/', outFile: path.join(distDir, 'features', 'index.html') },
+        {
+          route: '/offline-music-player/',
+          outFile: path.join(distDir, 'offline-music-player', 'index.html'),
+        },
         { route: '/changelog/', outFile: path.join(distDir, 'changelog', 'index.html') },
+        ...changelog.map((rel) => ({
+          route: '/changelog/' as AppRoute,
+          outFile: path.join(distDir, 'changelog', rel.slug, 'index.html'),
+          versionRelease: rel,
+        })),
         { route: '/about/', outFile: path.join(distDir, 'about', 'index.html') },
         { route: '/privacy/', outFile: path.join(distDir, 'privacy', 'index.html') },
         { route: '/404/', outFile: path.join(distDir, '404.html') },
       ];
 
-      for (const { route, outFile } of routes) {
-        const appHtml = render(route);
-        const headHtml = buildRouteHead(route, site, release);
+      for (const { route, outFile, versionRelease } of routes) {
+        const appHtml = render(route, versionRelease?.slug);
+        const headHtml = buildRouteHead(route, site, release, versionRelease);
         let pageHtml = template.replace(
           /<!--SEO_HEAD_START-->[\s\S]*?<!--SEO_HEAD_END-->/,
           headHtml
@@ -312,33 +370,33 @@ function prerenderAndSeoPlugin(
         fs.writeFileSync(outFile, pageHtml, 'utf8');
       }
 
-      const indexRoutes: AppRoute[] = ['/', '/install/', '/changelog/', '/about/', '/privacy/'];
+      const sitemapUrls = [
+        { loc: site.siteUrl, lastmod: LAST_UPDATED, priority: '1.0' },
+        { loc: `${site.siteUrl}install/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        { loc: `${site.siteUrl}features/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        { loc: `${site.siteUrl}offline-music-player/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        { loc: `${site.siteUrl}changelog/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        ...changelog.map((rel) => ({
+          loc: `${site.siteUrl}changelog/${rel.slug}/`,
+          lastmod: rel.date || LAST_UPDATED,
+          priority: '0.7',
+        })),
+        { loc: `${site.siteUrl}about/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        { loc: `${site.siteUrl}privacy/`, lastmod: LAST_UPDATED, priority: '0.8' },
+      ];
       const sitemapXml =
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
         `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-        indexRoutes
-          .map((r) => {
-            const loc = r === '/' ? site.siteUrl : `${site.siteUrl}${r.replace(/^\/+/, '')}`;
-            const priority = r === '/' ? '1.0' : '0.8';
-            return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${LAST_UPDATED}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
-          })
+        sitemapUrls
+          .map(
+            (u) =>
+              `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+          )
           .join('\n') +
         `\n</urlset>\n`;
       fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
       const robotsTxt = [
-        'User-agent: Googlebot',
-        'Allow: /',
-        '',
-        'User-agent: Bingbot',
-        'Allow: /',
-        '',
-        'User-agent: OAI-SearchBot',
-        'Allow: /',
-        '',
-        'User-agent: PerplexityBot',
-        'Allow: /',
-        '',
         'User-agent: *',
         'Allow: /',
         '',
@@ -347,14 +405,24 @@ function prerenderAndSeoPlugin(
       ].join('\n');
       fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
 
+      const latestRel = changelog[0];
+      const latestHighlights = latestRel
+        ? latestRel.sections
+            .flatMap((s) => s.items.map((i) => `- [${s.kind}] ${i.title}${i.detail ? `: ${i.detail}` : ''}`))
+            .slice(0, 12)
+        : [];
+
       const llmsTxt = [
         '# MKR Music',
         '',
         `> Free, open-source Android music player (${release.version}, ${release.sizeLabel}, GPL-3.0) for Android 8.0+. Streams YouTube Music ad-free, imports Spotify playlists, and supports offline caching, local playlists, synced lyrics, and a 10-band equalizer.`,
         '',
         `- Official Website: ${site.siteUrl}`,
+        `- Features Overview: ${site.siteUrl}features/`,
+        `- Offline Player & Lyrics Guide: ${site.siteUrl}offline-music-player/`,
         `- Install Guide: ${site.siteUrl}install/`,
         `- Changelog: ${site.siteUrl}changelog/`,
+        ...changelog.map((rel) => `- Changelog ${rel.version}: ${site.siteUrl}changelog/${rel.slug}/`),
         `- About: ${site.siteUrl}about/`,
         `- Privacy: ${site.siteUrl}privacy/`,
         '- GitHub Repository: https://github.com/mkr-infinity/mkr-music',
@@ -364,6 +432,13 @@ function prerenderAndSeoPlugin(
         '',
         '## Key Features',
         ...CORE_FEATURES.map((f) => `- ${f}`),
+        ...(latestRel
+          ? [
+              '',
+              `## Latest Release Highlights (${latestRel.version}${latestRel.date ? ` - ${latestRel.date}` : ''})`,
+              ...latestHighlights,
+            ]
+          : []),
         '',
         '## Disclaimer',
         'MKR Music is an independent open-source project by Mohammad Kaif Raja (mkr-infinity) and is not affiliated with Spotify or YouTube.',

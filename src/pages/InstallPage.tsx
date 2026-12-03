@@ -32,7 +32,7 @@ export const InstallPage: React.FC = () => {
           <a
             href={OFFICIAL_LINKS.universalApkDownload}
             download={OFFICIAL_LINKS.universalApkName}
-            className="liquid-glass-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm sm:text-base"
+            className="clay-cookie-btn text-sm sm:text-base"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download Official MKR Music APK</span>
@@ -46,7 +46,7 @@ export const InstallPage: React.FC = () => {
         </h2>
 
         <ol className="space-y-4">
-          <li className="neo-glass-card rounded-2xl p-5 sm:p-6 flex gap-4">
+          <li className="clay-card p-5 sm:p-6 flex gap-4">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-anime-green/15 text-anime-green">
               <Download className="h-5 w-5" aria-hidden="true" />
             </span>
@@ -70,7 +70,7 @@ export const InstallPage: React.FC = () => {
             </div>
           </li>
 
-          <li className="neo-glass-card rounded-2xl p-5 sm:p-6 flex gap-4">
+          <li className="clay-card p-5 sm:p-6 flex gap-4">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-anime-green/15 text-anime-green">
               <Settings className="h-5 w-5" aria-hidden="true" />
             </span>
@@ -86,7 +86,7 @@ export const InstallPage: React.FC = () => {
             </div>
           </li>
 
-          <li className="neo-glass-card rounded-2xl p-5 sm:p-6 flex gap-4">
+          <li className="clay-card p-5 sm:p-6 flex gap-4">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-anime-green/15 text-anime-green">
               <ShieldAlert className="h-5 w-5" aria-hidden="true" />
             </span>
@@ -104,7 +104,7 @@ export const InstallPage: React.FC = () => {
         </ol>
       </section>
 
-      <section className="neo-glass-card rounded-2xl p-5 sm:p-6 space-y-3" aria-labelledby="verify-heading">
+      <section className="clay-emerald p-5 sm:p-6 space-y-3" aria-labelledby="verify-heading">
         <div className="flex items-center gap-2 text-anime-green">
           <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           <h2 id="verify-heading" className="text-lg font-bold text-anime-cream">
@@ -137,7 +137,7 @@ export const InstallPage: React.FC = () => {
       <nav aria-label="Related guides" className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
         <a
           href={getRouteUrl('/')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 text-sm font-semibold text-anime-cream hover:bg-white/10"
+          className="clay-cookie-secondary text-sm"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to MKR Music Home</span>

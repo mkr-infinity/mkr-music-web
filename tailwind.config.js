@@ -45,8 +45,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Manrope', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Poppins', 'system-ui', 'sans-serif'],
         mono: ['DM Mono', 'JetBrains Mono', 'monospace'],
       },
       boxShadow: {
