@@ -103,7 +103,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
-                    <span className="text-xs font-mono text-anime-cream/90 flex items-center gap-2">
+                    <span className="text-xs font-medium text-anime-cream/90 flex items-center gap-2">
                       <Disc3 size={14} className="text-anime-yellow animate-spin-slow" />
                       <span>Tap to inspect Immersive Player</span>
                     </span>

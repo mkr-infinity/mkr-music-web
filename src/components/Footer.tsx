@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
                 <span className="font-extrabold text-xl text-anime-cream group-hover:text-anime-green transition-colors">
                   MKR Music
                 </span>
-                <span className="block text-[10px] font-mono text-anime-cream/70">
+                <span className="block text-[11px] font-medium text-anime-cream/70">
                   Android Music Player
                 </span>
               </div>
@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
                 href={OFFICIAL_LINKS.androidRepo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-graphite-900 border border-white/10 text-anime-cream hover:text-anime-green hover:border-anime-green/40 transition-all"
+                className="min-h-[var(--target-size)] min-w-[var(--target-size)] inline-flex items-center justify-center p-2.5 rounded-xl bg-graphite-900 border border-white/10 text-anime-cream hover:text-anime-green hover:border-anime-green/40 transition-all"
                 aria-label="GitHub Repository"
               >
                 <GithubIcon size={18} />
@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
                 href={OFFICIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-graphite-900 border border-white/10 text-anime-cream hover:text-anime-yellow hover:border-anime-yellow/40 transition-all"
+                className="min-h-[var(--target-size)] min-w-[var(--target-size)] inline-flex items-center justify-center p-2.5 rounded-xl bg-graphite-900 border border-white/10 text-anime-cream hover:text-anime-yellow hover:border-anime-yellow/40 transition-all"
                 aria-label="Instagram Profile"
               >
                 <InstagramIcon size={18} />
@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
                 href={OFFICIAL_LINKS.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-graphite-900 border border-white/10 text-anime-cream hover:text-anime-green hover:border-anime-green/40 transition-all"
+                className="min-h-[var(--target-size)] min-w-[var(--target-size)] inline-flex items-center justify-center p-2.5 rounded-xl bg-graphite-900 border border-white/10 text-anime-cream hover:text-anime-green hover:border-anime-green/40 transition-all"
                 aria-label="Telegram Channel"
               >
                 <TelegramIcon size={18} />
@@ -83,7 +83,7 @@ export const Footer: React.FC = () => {
                 href={OFFICIAL_LINKS.devWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-graphite-900 border border-white/10 text-anime-cream hover:text-anime-cream hover:border-white/40 transition-all"
+                className="min-h-[var(--target-size)] min-w-[var(--target-size)] inline-flex items-center justify-center p-2.5 rounded-xl bg-graphite-900 border border-white/10 text-anime-cream hover:text-anime-cream hover:border-white/40 transition-all"
                 aria-label="Developer Website"
               >
                 <Globe size={18} />
@@ -93,7 +93,7 @@ export const Footer: React.FC = () => {
 
           {/* Quick Navigation */}
           <div>
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-anime-green mb-4">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-anime-green mb-4">
               Explore
             </h2>
             <ul className="space-y-2.5 text-sm text-anime-cream/70">
@@ -142,7 +142,7 @@ export const Footer: React.FC = () => {
 
           {/* Developer & Community */}
           <div>
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-anime-yellow mb-4">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-anime-yellow mb-4">
               Community
             </h2>
             <ul className="space-y-2.5 text-sm text-anime-cream/70">
@@ -206,7 +206,7 @@ export const Footer: React.FC = () => {
 
           {/* Downloads & Releases */}
           <div>
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-anime-cream mb-4">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-anime-cream mb-4">
               Downloads
             </h2>
             <ul className="space-y-2.5 text-sm text-anime-cream/70">
@@ -270,7 +270,7 @@ export const Footer: React.FC = () => {
           <button
             type="button"
             onClick={scrollToTop}
-            className="clay-cookie-secondary text-xs font-mono"
+            className="clay-cookie-secondary text-xs font-semibold"
             style={{ padding: '0.5rem 1rem' }}
           >
             <span>Back to Top</span>

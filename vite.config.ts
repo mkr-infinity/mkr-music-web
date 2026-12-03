@@ -167,17 +167,41 @@ function buildRouteHead(
     '@id': `${site.siteUrl}#website`,
     url: site.siteUrl,
     name: 'MKR Music',
-    publisher: { '@id': `${site.siteUrl}#developer` },
+    alternateName: ['MKR Music App', 'mkr-music'],
+    description: PAGE_META['/'].description,
+    about: { '@id': `${site.siteUrl}#app` },
+    inLanguage: 'en',
+    publisher: { '@id': `${site.siteUrl}#organization` },
+  };
+
+  const orgSchema = {
+    '@type': 'Organization',
+    '@id': `${site.siteUrl}#organization`,
+    name: 'MKR Music',
+    url: site.siteUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.siteUrl}favicon-512x512.png`,
+      width: 512,
+      height: 512,
+    },
+    founder: { '@id': `${site.siteUrl}#developer` },
+    sameAs: ['https://github.com/mkr-infinity/mkr-music'],
   };
 
   const appSchema = {
     '@type': 'SoftwareApplication',
     '@id': `${site.siteUrl}#app`,
     name: 'MKR Music',
+    alternateName: 'mkr-music',
+    description: PAGE_META['/'].description,
     operatingSystem: 'Android 8.0+',
+    softwareRequirements: 'Android 8.0 or higher',
     applicationCategory: 'MusicApplication',
     ...(release.version ? { softwareVersion: release.version } : {}),
     ...(release.sizeLabel ? { fileSize: release.sizeLabel } : {}),
+    keywords:
+      'MKR Music, mkr-music, MKR Music APK, free open-source Android music player, YouTube Music player Android, Spotify playlist import, offline music player synced lyrics',
     image: ogImageUrl,
     screenshot: [
       `${site.siteUrl}assets/screenshots/immersive_player.jpg`,
@@ -191,9 +215,12 @@ function buildRouteHead(
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     url: site.siteUrl,
+    installUrl: `${site.siteUrl}install/`,
+    releaseNotes: `${site.siteUrl}changelog/`,
     downloadUrl:
       'https://github.com/mkr-infinity/mkr-music/releases/latest/download/mkr-music-universal.apk',
     author: { '@id': `${site.siteUrl}#developer` },
+    datePublished: '2025-01-01',
     dateModified: release.publishedAt || LAST_UPDATED,
   };
 
@@ -224,6 +251,7 @@ function buildRouteHead(
 
   const graph: Record<string, unknown>[] = [
     personSchema,
+    orgSchema,
     websiteSchema,
     appSchema,
     {
@@ -256,49 +284,175 @@ function buildRouteHead(
     });
   }
 
-  if (route === '/changelog/' && versionRelease) {
-    const highlights = versionRelease.sections
-      .flatMap((s) => s.items.map((i) => i.title))
-      .slice(0, 12);
+  if (route === '/install/') {
+    graph.push({
+      '@type': 'HowTo',
+      name: 'How to Install MKR Music APK on Android',
+      description:
+        'Download the official MKR Music Universal APK from GitHub Releases and install it safely on Android 8.0+.',
+      totalTime: 'PT2M',
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Download the Universal APK',
+          text: 'Download mkr-music-universal.apk from the official MKR Music GitHub Releases page.',
+          url: `${site.siteUrl}install/`,
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Allow browser installs',
+          text: 'Open the downloaded APK and allow your browser to install unknown apps when Android prompts.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Confirm installation',
+          text: 'Tap Install and follow any Google Play Protect verification prompt if shown.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 4,
+          name: 'Open MKR Music',
+          text: 'Launch MKR Music, stream YouTube Music ad-free, or import your Spotify playlists.',
+        },
+      ],
+    });
+  }
+
+  if (route === '/features/') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Does MKR Music include ads or subscriptions?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. MKR Music is 100% free, open-source (GPL-3.0), and ad-free with no paid tiers.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can I import Spotify playlists into MKR Music?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. MKR Music lets you import Spotify playlists and CSV track lists with automatic matching.',
+          },
+        },
+      ],
+    });
+  }
+
+  if (route === '/offline-music-player/') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How does offline music caching work in MKR Music?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'You can download songs directly or enable auto-caching after 5 to 90 seconds of playback, plus scan local MP3, FLAC, M4A, OGG, and WAV files.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does MKR Music support synced lyrics offline?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Synchronized lyrics are pre-cached with downloaded tracks so you can read and seek lyrics offline.',
+          },
+        },
+      ],
+    });
+  }
+
+  if (route === '/privacy/') {
+    graph.push({
+      '@type': 'WebPage',
+      url: canonicalUrl,
+      name: meta.title,
+      description,
+      about: { '@id': `${site.siteUrl}#app` },
+      dateModified: LAST_UPDATED,
+    });
+  }
+
+  if (route === '/changelog/') {
+    const highlights = versionRelease
+      ? versionRelease.sections.flatMap((s) => s.items.map((i) => i.title)).slice(0, 12)
+      : CORE_FEATURES.slice(0, 8);
     graph.push({
       '@type': 'TechArticle',
-      headline: title,
+      headline: versionRelease ? title : `MKR Music ${release.version || 'Latest'} Changelog`,
       description,
       url: canonicalUrl,
-      datePublished: versionRelease.date || LAST_UPDATED,
-      dateModified: versionRelease.date || LAST_UPDATED,
+      datePublished: versionRelease?.date || release.publishedAt || LAST_UPDATED,
+      dateModified: versionRelease?.date || release.publishedAt || LAST_UPDATED,
       author: { '@id': `${site.siteUrl}#developer` },
-      publisher: { '@id': `${site.siteUrl}#developer` },
+      publisher: { '@id': `${site.siteUrl}#organization` },
       about: { '@id': `${site.siteUrl}#app` },
       keywords: highlights.join(', '),
     });
   }
 
+  if (route !== '/404/' && route !== '/privacy/') {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${site.siteUrl}#website` },
+      about: { '@id': `${site.siteUrl}#app` },
+      primaryImageOfPage: ogImageUrl,
+      dateModified: versionRelease?.date || release.publishedAt || LAST_UPDATED,
+    });
+  }
+
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  const robotsContent =
+    route === '/404/'
+      ? robots
+      : `${robots}, max-image-preview:large, max-snippet:-1, max-video-preview:-1`;
+  const ogType = route === '/changelog/' ? 'article' : 'website';
+  const keywords =
+    'MKR Music, mkr-music, MKR Music APK, free open-source Android music player, ad-free YouTube Music player Android, Spotify playlist import, offline music player synced lyrics';
 
   return [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
-    `<meta name="robots" content="${robots}" />`,
+    `<meta name="keywords" content="${escapeHtml(keywords)}" />`,
+    `<meta name="author" content="Mohammad Kaif Raja" />`,
+    `<meta name="robots" content="${robotsContent}" />`,
     `<link rel="canonical" href="${canonicalUrl}" />`,
     `<link rel="icon" href="${site.basePath}favicon.ico" sizes="any" />`,
+    `<link rel="shortcut icon" href="${site.basePath}favicon.ico" />`,
     `<link rel="icon" type="image/png" sizes="48x48" href="${site.basePath}favicon-48x48.png" />`,
     `<link rel="icon" type="image/png" sizes="96x96" href="${site.basePath}favicon-96x96.png" />`,
     `<link rel="icon" type="image/png" sizes="192x192" href="${site.basePath}favicon-192x192.png" />`,
+    `<link rel="icon" type="image/png" sizes="512x512" href="${site.basePath}favicon-512x512.png" />`,
     `<link rel="apple-touch-icon" sizes="180x180" href="${site.basePath}apple-touch-icon.png" />`,
     `<link rel="manifest" href="${site.basePath}site.webmanifest" />`,
+    `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:site_name" content="MKR Music" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${ogType}" />`,
     `<meta property="og:url" content="${canonicalUrl}" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
     `<meta property="og:image" content="${ogImageUrl}" />`,
+    `<meta property="og:image:type" content="image/png" />`,
+    `<meta property="og:image:alt" content="MKR Music — Free Open-Source Android Music Player" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
     `<meta name="twitter:image" content="${ogImageUrl}" />`,
+    `<meta name="twitter:image:alt" content="MKR Music — Free Open-Source Android Music Player" />`,
     `<script type="application/ld+json">${jsonLd}</script>`,
   ].join('\n    ');
 }
@@ -381,27 +535,43 @@ function prerenderAndSeoPlugin(
         fs.writeFileSync(outFile, pageHtml, 'utf8');
       }
 
+      const latestDate = release.publishedAt || LAST_UPDATED;
       const sitemapUrls = [
-        { loc: site.siteUrl, lastmod: LAST_UPDATED, priority: '1.0' },
-        { loc: `${site.siteUrl}install/`, lastmod: LAST_UPDATED, priority: '0.8' },
-        { loc: `${site.siteUrl}features/`, lastmod: LAST_UPDATED, priority: '0.8' },
-        { loc: `${site.siteUrl}offline-music-player/`, lastmod: LAST_UPDATED, priority: '0.8' },
-        { loc: `${site.siteUrl}changelog/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        {
+          loc: site.siteUrl,
+          lastmod: latestDate,
+          priority: '1.0',
+          images: [
+            `${site.siteUrl}og-image.png`,
+            `${site.siteUrl}assets/screenshots/immersive_player.jpg`,
+            `${site.siteUrl}assets/screenshots/home.jpg`,
+            `${site.siteUrl}assets/screenshots/lyrics.jpg`,
+          ],
+        },
+        { loc: `${site.siteUrl}install/`, lastmod: latestDate, priority: '0.8', images: [] as string[] },
+        { loc: `${site.siteUrl}features/`, lastmod: latestDate, priority: '0.8', images: [] as string[] },
+        { loc: `${site.siteUrl}offline-music-player/`, lastmod: latestDate, priority: '0.8', images: [] as string[] },
+        { loc: `${site.siteUrl}changelog/`, lastmod: latestDate, priority: '0.8', images: [] as string[] },
         ...changelog.map((rel) => ({
           loc: `${site.siteUrl}changelog/${rel.slug}/`,
-          lastmod: rel.date || LAST_UPDATED,
+          lastmod: rel.date || latestDate,
           priority: '0.7',
+          images: [] as string[],
         })),
-        { loc: `${site.siteUrl}about/`, lastmod: LAST_UPDATED, priority: '0.8' },
-        { loc: `${site.siteUrl}privacy/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        { loc: `${site.siteUrl}about/`, lastmod: LAST_UPDATED, priority: '0.8', images: [] as string[] },
+        { loc: `${site.siteUrl}privacy/`, lastmod: LAST_UPDATED, priority: '0.8', images: [] as string[] },
       ];
       const sitemapXml =
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
-        `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+        `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
         sitemapUrls
           .map(
             (u) =>
-              `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+              `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${u.priority}</priority>${
+                u.images.length
+                  ? '\n' + u.images.map((img) => `    <image:image><image:loc>${img}</image:loc></image:image>`).join('\n')
+                  : ''
+              }\n  </url>`
           )
           .join('\n') +
         `\n</urlset>\n`;
@@ -411,6 +581,9 @@ function prerenderAndSeoPlugin(
         'User-agent: *',
         'Allow: /',
         '',
+        ...['Googlebot', 'Googlebot-Image', 'Bingbot', 'msnbot', 'DuckDuckBot', 'YandexBot', 'Applebot', 'Applebot-Extended', 'OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'Google-Extended'].flatMap(
+          (ua) => [`User-agent: ${ua}`, 'Allow: /', '']
+        ),
         `Sitemap: ${site.siteUrl}sitemap.xml`,
         '',
       ].join('\n');

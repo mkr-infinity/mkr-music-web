@@ -63,10 +63,12 @@ export function parseAndSanitizeChangelog(markdown: string): ChangelogRelease[] 
       continue;
     }
 
-    const sectionMatch = line.match(/^###\s+(Added|Changed|Fixed|Removed)\b/i);
+    const sectionMatch = line.match(/^###\s+(?:(Added|Changed|Fixed|Removed)\b|(.+))/i);
     if (sectionMatch && currentRelease) {
       const rawKind = sectionMatch[1];
-      const kind = (rawKind.charAt(0).toUpperCase() + rawKind.slice(1).toLowerCase()) as ChangelogSectionKind;
+      const kind = rawKind
+        ? ((rawKind.charAt(0).toUpperCase() + rawKind.slice(1).toLowerCase()) as ChangelogSectionKind)
+        : 'Added';
       currentSection = { kind, items: [] };
       currentRelease.sections.push(currentSection);
       continue;

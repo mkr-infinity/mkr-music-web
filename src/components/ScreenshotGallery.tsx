@@ -291,8 +291,8 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ onOpenScre
               <p className="text-sm text-anime-cream/80">{current.description}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className="flex items-center gap-1" role="group" aria-label="Slide indicators">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Slide indicators">
                 {filtered.map((item, idx) => (
                   <button
                     key={item.file}
@@ -367,12 +367,12 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
         if (e.target === dialogRef.current) onClose();
       }}
       aria-label={current ? current.title : 'Screenshot preview'}
-      className="clay-dialog clay-popup m-auto max-h-[92dvh] w-[min(94dvw,46rem)] p-5 sm:p-6 text-anime-cream"
+      className="clay-dialog clay-popup m-auto max-h-[92dvh] overflow-y-auto overscroll-contain w-[min(94dvw,46rem)] p-4 sm:p-6 text-anime-cream"
     >
       {current && activeIndex !== null && (
         <div className="flex flex-col gap-4">
-          <div className="flex items-start justify-between gap-4">
-            <div>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
               <h3 className="text-lg sm:text-xl font-extrabold text-anime-cream">
                 {current.title}
               </h3>
@@ -402,27 +402,27 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-1">
+          <div className="flex items-center justify-between gap-2 pt-1">
             <button
               type="button"
               onClick={() => onChange((activeIndex - 1 + SCREENSHOTS.length) % SCREENSHOTS.length)}
-              className="clay-cookie-secondary text-sm"
-              style={{ padding: '0.625rem 1.25rem' }}
+              className="clay-cookie-secondary text-xs sm:text-sm"
+              style={{ padding: '0.625rem 0.9375rem' }}
             >
-              <ArrowLeft size={16} aria-hidden="true" />
+              <ArrowLeft size={15} aria-hidden="true" />
               <span>Previous</span>
             </button>
-            <span className="font-mono text-xs text-anime-cream/70">
+            <span className="font-mono text-xs text-anime-cream/70 whitespace-nowrap">
               {activeIndex + 1} / {SCREENSHOTS.length}
             </span>
             <button
               type="button"
               onClick={() => onChange((activeIndex + 1) % SCREENSHOTS.length)}
-              className="clay-cookie-secondary text-sm"
-              style={{ padding: '0.625rem 1.25rem' }}
+              className="clay-cookie-secondary text-xs sm:text-sm"
+              style={{ padding: '0.625rem 0.9375rem' }}
             >
               <span>Next</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowRight size={15} aria-hidden="true" />
             </button>
           </div>
         </div>

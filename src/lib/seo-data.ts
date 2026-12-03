@@ -21,9 +21,9 @@ export interface PageMeta {
 export const PAGE_META: Record<AppRoute, PageMeta> = {
   '/': {
     route: '/',
-    title: 'MKR Music — Free Open-Source Android Music Player (APK)',
+    title: 'MKR Music — Free Open-Source Android Music Player APK',
     description:
-      'Free, ad-free Android music player with YouTube Music streaming, Spotify playlist import, offline caching, synced lyrics, and a 10-band equalizer.',
+      'MKR Music (mkr-music) is a free, open-source, ad-free YouTube Music player for Android 8.0+ with Spotify playlist import, offline caching, synced lyrics, and a 10-band equalizer.',
     breadcrumbName: 'Home',
   },
   '/install/': {
