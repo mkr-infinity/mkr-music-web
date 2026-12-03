@@ -7,6 +7,7 @@ import { ScreenshotGallery, ScreenshotLightbox } from './components/ScreenshotGa
 import { FaqSection } from './components/FaqSection';
 import { DeveloperSection } from './components/DeveloperSection';
 import { SupportSection } from './components/SupportSection';
+import { StickyDownload } from './components/StickyDownload';
 import { Footer } from './components/Footer';
 import { InstallPage } from './pages/InstallPage';
 import { FeaturesPage } from './pages/FeaturesPage';
@@ -56,6 +57,8 @@ export function App({ route, versionSlug }: AppProps) {
       </main>
 
       <Footer />
+
+      <StickyDownload />
 
       {currentRoute === '/' && (
         <ScreenshotLightbox
