@@ -193,7 +193,6 @@ function prerenderAndSeoPlugin(site: SiteResolution, isSsr: boolean): Plugin {
       const routes: Array<{ route: AppRoute; outFile: string }> = [
         { route: '/', outFile: path.join(distDir, 'index.html') },
         { route: '/install/', outFile: path.join(distDir, 'install', 'index.html') },
-        { route: '/spotify-import/', outFile: path.join(distDir, 'spotify-import', 'index.html') },
         { route: '/404/', outFile: path.join(distDir, '404.html') },
       ];
 
@@ -210,7 +209,7 @@ function prerenderAndSeoPlugin(site: SiteResolution, isSsr: boolean): Plugin {
       }
 
       // Generate sitemap.xml, robots.txt, llms.txt, and optional CNAME
-      const indexRoutes: AppRoute[] = ['/', '/install/', '/spotify-import/'];
+      const indexRoutes: AppRoute[] = ['/', '/install/'];
       const sitemapXml =
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
         `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -234,7 +233,6 @@ function prerenderAndSeoPlugin(site: SiteResolution, isSsr: boolean): Plugin {
         '',
         `- Official Website: ${site.siteUrl}`,
         `- Install Guide: ${site.siteUrl}install/`,
-        `- Spotify Import Guide: ${site.siteUrl}spotify-import/`,
         '- GitHub Repository: https://github.com/mkr-infinity/mkr-music',
         '- Official APK Download: https://github.com/mkr-infinity/mkr-music/releases/latest/download/mkr-music-universal.apk',
         `- Last Updated: ${LAST_UPDATED}`,

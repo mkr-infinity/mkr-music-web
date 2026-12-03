@@ -29,6 +29,9 @@ export const DeveloperSection: React.FC = () => {
                     src="https://avatars.githubusercontent.com/u/125804924?v=4"
                     onError={handleDeveloperAvatarError}
                     alt="Mohammad Kaif Raja (mkr-infinity)"
+                    width={112}
+                    height={112}
+                    loading="lazy"
                     className="w-full h-full object-cover rounded-[22px]"
                   />
                 </div>

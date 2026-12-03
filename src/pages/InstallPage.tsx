@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Download, Settings, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Download, Settings, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { OFFICIAL_LINKS } from '@/lib/release';
 import { getRouteUrl } from '@/lib/assets';
 import { LAST_UPDATED } from '@/lib/seo-data';
@@ -141,13 +141,6 @@ export const InstallPage: React.FC = () => {
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to MKR Music Home</span>
-        </a>
-        <a
-          href={getRouteUrl('/spotify-import/')}
-          className="liquid-glass-btn inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-sm"
-        >
-          <span>Next: Import Spotify Playlists</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </nav>
     </article>

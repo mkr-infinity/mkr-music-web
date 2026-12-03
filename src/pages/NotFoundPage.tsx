@@ -27,12 +27,6 @@ export const NotFoundPage: React.FC = () => {
         >
           Install Guide
         </a>
-        <a
-          href={getRouteUrl('/spotify-import/')}
-          className="inline-flex min-h-[48px] items-center rounded-full border border-white/15 bg-white/5 px-5 text-sm font-semibold text-anime-cream hover:bg-white/10"
-        >
-          Spotify Import Guide
-        </a>
       </div>
       <div className="pt-2">
         <a

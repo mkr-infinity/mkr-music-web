@@ -190,6 +190,8 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ onOpenScre
                   src={getAssetUrl(`assets/screenshots/${item.file}`)}
                   onError={(e) => handleScreenshotError(e, item.file)}
                   alt={item.alt}
+                  width={540}
+                  height={1170}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />

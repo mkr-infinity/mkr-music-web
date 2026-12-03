@@ -1,6 +1,6 @@
 export const LAST_UPDATED = '2026-12-03';
 
-export type AppRoute = '/' | '/install/' | '/spotify-import/' | '/404/';
+export type AppRoute = '/' | '/install/' | '/404/';
 
 export interface PageMeta {
   route: AppRoute;
@@ -24,13 +24,6 @@ export const PAGE_META: Record<AppRoute, PageMeta> = {
     description:
       'How to safely download and install the official MKR Music APK on Android 8.0+, allow unknown apps, and handle the Google Play Protect prompt.',
     breadcrumbName: 'Install Guide',
-  },
-  '/spotify-import/': {
-    route: '/spotify-import/',
-    title: 'Import Spotify Playlists into MKR Music — Step-by-Step Guide',
-    description:
-      'Migrate your Spotify playlists, liked tracks, and artists into MKR Music on Android with automatic acoustic track matching and no subscription.',
-    breadcrumbName: 'Spotify Import Guide',
   },
   '/404/': {
     route: '/404/',

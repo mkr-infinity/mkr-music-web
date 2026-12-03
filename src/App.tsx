@@ -10,9 +10,7 @@ import { WhatIsSection } from './components/WhatIsSection';
 import { FaqSection } from './components/FaqSection';
 import { StickyDownload } from './components/StickyDownload';
 import { Footer } from './components/Footer';
-import { InteractiveBackground } from './components/InteractiveBackground';
 import { InstallPage } from './pages/InstallPage';
-import { SpotifyImportPage } from './pages/SpotifyImportPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { normalizeRoute } from './lib/assets';
 import type { AppRoute } from './lib/seo-data';
@@ -106,8 +104,6 @@ export function App({ route }: AppProps) {
 
   return (
     <div id="top" className="relative min-h-screen flex flex-col">
-      <InteractiveBackground />
-
       <Navbar />
 
       <main className="flex-1">
@@ -124,7 +120,6 @@ export function App({ route }: AppProps) {
           </>
         )}
         {currentRoute === '/install/' && <InstallPage />}
-        {currentRoute === '/spotify-import/' && <SpotifyImportPage />}
         {currentRoute === '/404/' && <NotFoundPage />}
       </main>
 

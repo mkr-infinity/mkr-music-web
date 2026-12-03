@@ -23,7 +23,7 @@ Keep this file concise, structured, and updated whenever durable preferences, wo
 - **Tooling:** Use `pnpm` (`pnpm run build` for production).
 - **Preview refresh:** Delete `dist` and `dist-ssr`, run fresh `pnpm run build`, then start preview.
 - **URL & SEO:** Read `siteUrl` from `site.config.json` (`SITE_URL` env overrides; invalid/missing -> `https://mkr-infinity.github.io/mkr-music-web/`). Derive Vite `base`, canonical URLs, OG/Twitter tags, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt`, and `CNAME` (custom domain only) at build time.
-- **Pre-rendering:** Pre-render `/`, `/install/`, `/spotify-import/`, and `404.html` to static HTML via React `renderToString` + `hydrateRoot`.
+- **Pre-rendering:** Pre-render `/`, `/install/`, and `404.html` to static HTML via React `renderToString` + `hydrateRoot`.
 - **Factual Rules:** Verify claims against `mkr-infinity/mkr-music` (Android 8.0+, GPL-3.0, free/ad-free); no fake ratings/downloads; state non-affiliation with Spotify, YouTube, or JioSaavn.
 - **Visual & Responsive:**
   - Material 3 Expressive direction; no anime backgrounds.

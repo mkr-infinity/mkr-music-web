@@ -211,14 +211,6 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href={getRouteUrl('/spotify-import/')}
-                  className="hover:text-anime-cream transition-colors"
-                >
-                  Spotify Import Guide
-                </a>
-              </li>
-              <li>
-                <a
                   href={OFFICIAL_LINKS.latestRelease}
                   target="_blank"
                   rel="noopener noreferrer"
