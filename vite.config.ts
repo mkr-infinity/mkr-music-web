@@ -249,6 +249,24 @@ function buildRouteHead(
     });
   }
 
+  if (route === '/changelog/' && versionRelease) {
+    const highlights = versionRelease.sections
+      .flatMap((s) => s.items.map((i) => i.title))
+      .slice(0, 12);
+    graph.push({
+      '@type': 'TechArticle',
+      headline: title,
+      description,
+      url: canonicalUrl,
+      datePublished: versionRelease.date || LAST_UPDATED,
+      dateModified: versionRelease.date || LAST_UPDATED,
+      author: { '@id': `${site.siteUrl}#developer` },
+      publisher: { '@id': `${site.siteUrl}#developer` },
+      about: { '@id': `${site.siteUrl}#app` },
+      keywords: highlights.join(', '),
+    });
+  }
+
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
   return [
@@ -387,6 +405,13 @@ function prerenderAndSeoPlugin(
       ].join('\n');
       fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
 
+      const latestRel = changelog[0];
+      const latestHighlights = latestRel
+        ? latestRel.sections
+            .flatMap((s) => s.items.map((i) => `- [${s.kind}] ${i.title}${i.detail ? `: ${i.detail}` : ''}`))
+            .slice(0, 12)
+        : [];
+
       const llmsTxt = [
         '# MKR Music',
         '',
@@ -397,6 +422,7 @@ function prerenderAndSeoPlugin(
         `- Offline Player & Lyrics Guide: ${site.siteUrl}offline-music-player/`,
         `- Install Guide: ${site.siteUrl}install/`,
         `- Changelog: ${site.siteUrl}changelog/`,
+        ...changelog.map((rel) => `- Changelog ${rel.version}: ${site.siteUrl}changelog/${rel.slug}/`),
         `- About: ${site.siteUrl}about/`,
         `- Privacy: ${site.siteUrl}privacy/`,
         '- GitHub Repository: https://github.com/mkr-infinity/mkr-music',
@@ -406,6 +432,13 @@ function prerenderAndSeoPlugin(
         '',
         '## Key Features',
         ...CORE_FEATURES.map((f) => `- ${f}`),
+        ...(latestRel
+          ? [
+              '',
+              `## Latest Release Highlights (${latestRel.version}${latestRel.date ? ` - ${latestRel.date}` : ''})`,
+              ...latestHighlights,
+            ]
+          : []),
         '',
         '## Disclaimer',
         'MKR Music is an independent open-source project by Mohammad Kaif Raja (mkr-infinity) and is not affiliated with Spotify or YouTube.',

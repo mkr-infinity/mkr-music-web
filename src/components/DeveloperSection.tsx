@@ -59,24 +59,6 @@ export const DeveloperSection: React.FC = () => {
                 <span>@mkr-infinity</span>
               </span>
 
-              {/* Roles Badges */}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-5">
-                {[
-                  'Crafter of MKR Music',
-                  'Vibe Coder',
-                  'Problem Solver',
-                  'Tech Enthusiast',
-                ].map((badge) => (
-                  <span
-                    key={badge}
-                    className="clay-cookie-chip text-xs font-mono text-anime-cream/85"
-                    style={{ padding: '0.375rem 0.875rem' }}
-                  >
-                    {badge}
-                  </span>
-                ))}
-              </div>
-
               <p className="text-sm text-anime-cream/80 leading-relaxed max-w-xl mb-6">
                 Independent software artisan dedicated to sovereign listening, Android performance engineering, and acoustic precision. Creator and maintainer of MKR Music.
               </p>
@@ -99,7 +81,8 @@ export const DeveloperSection: React.FC = () => {
                   href={OFFICIAL_LINKS.devWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-graphite-900/90 hover:bg-graphite-800 text-anime-cream border border-white/12 hover:border-anime-yellow/50 text-xs font-semibold shadow-md transition-all hover:scale-105"
+                  className="clay-cookie-secondary text-xs"
+                  style={{ padding: '0.625rem 1.125rem' }}
                 >
                   <Globe size={14} className="text-anime-yellow" />
                   <span>Personal Website</span>
@@ -110,7 +93,8 @@ export const DeveloperSection: React.FC = () => {
                   href={OFFICIAL_LINKS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-graphite-900/90 hover:bg-graphite-800 text-anime-cream border border-white/12 hover:border-anime-yellow/50 text-xs font-semibold shadow-md transition-all hover:scale-105"
+                  className="clay-cookie-secondary text-xs"
+                  style={{ padding: '0.625rem 1.125rem' }}
                 >
                   <InstagramIcon size={14} />
                   <span>Instagram</span>
@@ -120,7 +104,8 @@ export const DeveloperSection: React.FC = () => {
                   href={OFFICIAL_LINKS.telegram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-graphite-900/90 hover:bg-graphite-800 text-anime-cream border border-white/12 hover:border-anime-green/50 text-xs font-semibold shadow-md transition-all hover:scale-105"
+                  className="clay-cookie-secondary text-xs"
+                  style={{ padding: '0.625rem 1.125rem' }}
                 >
                   <TelegramIcon size={14} />
                   <span>Telegram</span>
