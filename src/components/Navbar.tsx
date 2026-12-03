@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Download, Menu, X, ExternalLink, Music, Disc, Sliders, Smartphone, Heart } from 'lucide-react';
 import { OFFICIAL_LINKS } from '@/lib/release';
-import { APP_LOGO, handleLogoError } from '@/lib/assets';
+import { APP_LOGO, getRouteUrl, handleLogoError } from '@/lib/assets';
 import { GithubIcon } from './BrandIcons';
 
 export const Navbar: React.FC = () => {
@@ -45,12 +45,13 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const homeBase = getRouteUrl('/');
   const navLinks = [
-    { label: 'Features', href: '#features', icon: Music },
-    { label: 'Studio DSP', href: '#sound', icon: Sliders },
-    { label: 'Screens', href: '#screenshots', icon: Smartphone },
-    { label: 'Requirements', href: '#requirements', icon: Disc },
-    { label: 'Support & UPI', href: '#support', icon: Heart },
+    { label: 'Features', href: `${homeBase}#features`, icon: Music },
+    { label: 'Screens', href: `${homeBase}#screenshots`, icon: Smartphone },
+    { label: 'Requirements', href: `${homeBase}#requirements`, icon: Disc },
+    { label: 'Install', href: getRouteUrl('/install/'), icon: Sliders },
+    { label: 'Support & UPI', href: `${homeBase}#support`, icon: Heart },
   ];
 
   return (
@@ -69,7 +70,7 @@ export const Navbar: React.FC = () => {
         >
           {/* Brand Logo & Name */}
           <a
-            href="#top"
+            href={homeBase}
             className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-anime-green rounded-full"
           >
             <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full p-0.5 bg-gradient-to-tr from-anime-green via-anime-yellow to-anime-cream shadow-neo-glow-green transition-transform duration-300 group-hover:scale-105 overflow-hidden">

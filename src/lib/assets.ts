@@ -1,22 +1,37 @@
 import React from 'react';
+import type { AppRoute } from './seo-data';
 
-/**
- * Reliable asset path resolution across GitHub Pages subpaths, Vercel, Netlify, and Local Preview
- */
+export function getBasePath(): string {
+  const base = import.meta.env.BASE_URL || './';
+  return base.endsWith('/') ? base : `${base}/`;
+}
+
 export function getAssetUrl(path: string): string {
   const clean = path.replace(/^\/+/, '');
-  const base = import.meta.env.BASE_URL || './';
-  if (base.endsWith('/')) {
-    return `${base}${clean}`;
+  return `${getBasePath()}${clean}`;
+}
+
+export function getRouteUrl(route: AppRoute): string {
+  const base = getBasePath();
+  if (route === '/') return base;
+  return `${base}${route.replace(/^\/+/, '')}`;
+}
+
+export function normalizeRoute(pathname: string): AppRoute {
+  const base = getBasePath();
+  let rel = pathname;
+  if (base !== '/' && base !== './' && rel.startsWith(base.slice(0, -1))) {
+    rel = rel.slice(base.length - 1);
   }
-  return `${base}/${clean}`;
+  const clean = `/${rel.replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/$/, '/');
+  if (clean === '/' || clean === '/index.html/') return '/';
+  if (clean === '/install/' || clean === '/install/index.html/') return '/install/';
+  if (clean === '/spotify-import/' || clean === '/spotify-import/index.html/') return '/spotify-import/';
+  return '/404/';
 }
 
 export const APP_LOGO = getAssetUrl('favicon.jpg');
 
-/**
- * Bulletproof fallback for the main app logo
- */
 export function handleLogoError(e: React.SyntheticEvent<HTMLImageElement, Event>) {
   const target = e.currentTarget;
   const attempt = Number(target.getAttribute('data-error-attempt') || 0);
@@ -32,9 +47,6 @@ export function handleLogoError(e: React.SyntheticEvent<HTMLImageElement, Event>
   }
 }
 
-/**
- * Bulletproof fallback for screenshot previews
- */
 export function handleScreenshotError(
   e: React.SyntheticEvent<HTMLImageElement, Event>,
   filename: string
@@ -50,9 +62,6 @@ export function handleScreenshotError(
   }
 }
 
-/**
- * Bulletproof fallback for developer profile avatar
- */
 export function handleDeveloperAvatarError(e: React.SyntheticEvent<HTMLImageElement, Event>) {
   const target = e.currentTarget;
   const attempt = Number(target.getAttribute('data-error-attempt') || 0);
@@ -100,5 +109,3 @@ export function handleVinlandBgError(e: React.SyntheticEvent<HTMLImageElement, E
 }
 
 export const handleSoloLevelingBgError = handleVinlandBgError;
-
-

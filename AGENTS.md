@@ -7,24 +7,26 @@ Keep this file concise, structured, and updated whenever durable preferences, wo
 - **Read first:** Consult `AGENTS.md` at the start of every task.
 - **Branching:** Never work on `main`. Create a short, descriptive branch per task (e.g. `fix-player-controls`).
 - **Pull first:** Run `git pull --ff-only` (or pull from remote base branch) before editing; resolve blockers first.
-- **Commits & pushes:** Local commits on the task branch are allowed. Push only when explicitly requested for that specific push; prior approval never carries over.
-- **No assumptions:** Ask focused questions using the `ask_question` popup (so custom answers are always possible) and wait before acting on unresolved decisions.
+- **Commits & pushes:** Always commit changes locally on the task branch. Push only when explicitly requested for that specific push; prior approval never carries over.
+- **No assumptions & strict scope:** Never do anything the user did not ask for. Ask focused questions using the `ask_question` popup (so custom answers are always possible) and wait before acting on unresolved decisions.
 - **Approvals:** Wait for explicit approval when required. If 3 minutes pass with no reply and no authorized work remains, stop and re-ask.
 - **Verification:** Inspect actual changes, run checks, and report only verified results; note any unverified or incomplete items.
 
 ## Skills
 
 - Prefer installed custom skills over built-in ones; ask if unclear.
-- **Default stack:** Always use `ponytail` (minimal changes) and `impeccable` (UI/UX & responsiveness).
+- **Default stack:** Always use `ponytail` (minimal changes), `impeccable` (UI/UX & responsiveness), and `modern-web-guidance` (modern HTML/CSS/JS best practices).
 - **Disabled:** Never use `ui-ux-pro-max`.
 
 ## MKR Music Showcase
 
 - **Tooling:** Use `pnpm` (`pnpm run build` for production).
 - **Preview refresh:** Delete `dist` and `dist-ssr`, run fresh `pnpm run build`, then start preview.
-- **URL & SEO:** Read official URL from `site.config.json` (blank/missing -> GitHub Pages fallback); derive canonical URLs, structured data, sitemap, and crawler files from it.
+- **URL & SEO:** Read `siteUrl` from `site.config.json` (`SITE_URL` env overrides; invalid/missing -> `https://mkr-infinity.github.io/mkr-music-web/`). Derive Vite `base`, canonical URLs, OG/Twitter tags, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt`, and `CNAME` (custom domain only) at build time.
+- **Pre-rendering:** Pre-render `/`, `/install/`, `/spotify-import/`, and `404.html` to static HTML via React `renderToString` + `hydrateRoot`.
+- **Factual Rules:** Verify claims against `mkr-infinity/mkr-music` (Android 8.0+, GPL-3.0, free/ad-free); no fake ratings/downloads; state non-affiliation with Spotify, YouTube, or JioSaavn.
 - **Visual & Responsive:**
-  - Material 3 Expressive direction; anime artwork off by default (optional setting).
+  - Material 3 Expressive direction; no anime backgrounds.
   - Immersive = easy to adjust across all devices and works cleanly on all screen sizes.
 - **Content & Structure:**
   - App-first: lead with real Canvas Player screenshot + plain-language Android benefits.
