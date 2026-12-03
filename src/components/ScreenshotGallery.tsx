@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
-import { Eye, ArrowLeft, ArrowRight, X, Smartphone, Layers, Radio, Music, Sliders } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { getAssetUrl, handleScreenshotError } from '@/lib/assets';
 
 export interface ScreenshotItem {
@@ -13,25 +12,25 @@ export interface ScreenshotItem {
 
 export const SCREENSHOTS: ScreenshotItem[] = [
   {
-    title: 'Import Spotify Playlists',
+    title: 'Playlist Migration',
     category: 'tri-engine',
     file: 'spotify.jpg',
-    alt: 'MKR Music Spotify playlist import screen',
-    description: 'Effortlessly import, sync, and stream your favorite Spotify playlists without any subscription barriers.',
+    alt: 'MKR Music playlist migration screen',
+    description: 'Import playlists and track lists cleanly into your unified music queue.',
   },
   {
     title: 'YouTube Music Library Sync',
     category: 'tri-engine',
     file: 'ytsync.jpg',
     alt: 'MKR Music YouTube Music synchronization screen',
-    description: 'Synchronize your YouTube Music likes, custom playlists, and listening history directly in one place.',
+    description: 'Synchronize your YouTube Music likes, custom playlists, and listening history in one place.',
   },
   {
-    title: 'JioSaavn & YT Music Tri-Engine',
+    title: 'JioSaavn & YT Music Dual Stream',
     category: 'tri-engine',
     file: 'iosavan.jpg',
     alt: 'MKR Music JioSaavn and YouTube Music dual streaming catalogue',
-    description: 'Listen from JioSaavn regional catalogues and YouTube Music simultaneously in one unified music app.',
+    description: 'Listen from JioSaavn regional catalogues and YouTube Music simultaneously in one unified app.',
   },
   {
     title: 'A Home for Every Mood',
@@ -73,7 +72,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     category: 'playback',
     file: 'lyrics.jpg',
     alt: 'MKR Music synchronized lyrics displayed over softened artwork',
-    description: 'Time-aligned karaoke lyrics with instant verse seeking and ambient glow background.',
+    description: 'Time-aligned lyrics with instant verse seeking and ambient glow background.',
   },
   {
     title: 'Artist Deep Dive',
@@ -90,7 +89,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     description: 'Direct routing to Bluetooth headphones, USB DACs, and system audio engines.',
   },
   {
-    title: 'Studio 10-Band Equalizer',
+    title: '10-Band Equalizer',
     category: 'tuning',
     file: 'equalizer.jpg',
     alt: 'MKR Music 10-band equalizer interface with presets and bass boost',
@@ -101,7 +100,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     category: 'settings',
     file: 'appearance.jpg',
     alt: 'MKR Music appearance settings for themes, launcher icons and fonts',
-    description: 'Custom anime themes, accent colors, launcher icon styles, and display typography.',
+    description: 'Custom themes, accent colors, launcher icon styles, and display typography.',
   },
   {
     title: 'Storage & Cache Control',
@@ -115,77 +114,77 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     category: 'settings',
     file: 'settings.jpg',
     alt: 'MKR Music settings screen with clean categories and direct search',
-    description: 'Organized preference categories with granular instant keyword search and zero clutter.',
+    description: 'Organized preference categories with instant keyword search and zero clutter.',
   },
 ];
+
+const FILTERS = [
+  { id: 'all', label: 'All Screens (15)' },
+  { id: 'tri-engine', label: 'Streaming & Sync' },
+  { id: 'playback', label: 'Playback & Lyrics' },
+  { id: 'discovery', label: 'Discovery' },
+  { id: 'tuning', label: 'Audio & EQ' },
+  { id: 'settings', label: 'Storage & Settings' },
+] as const;
 
 interface ScreenshotGalleryProps {
   onOpenScreenshot: (index: number) => void;
 }
 
 export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ onOpenScreenshot }) => {
-  const [filter, setFilter] = useState<'all' | 'tri-engine' | 'playback' | 'discovery' | 'tuning' | 'settings'>('all');
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]['id']>('all');
 
-  const filteredScreenshots = SCREENSHOTS.map((item, originalIndex) => ({
+  const filtered = SCREENSHOTS.map((item, originalIndex) => ({
     ...item,
     originalIndex,
   })).filter((item) => filter === 'all' || item.category === filter);
 
   return (
-    <section id="screenshots" className="py-24 md:py-32 relative overflow-hidden" aria-label="Authentic App Screenshots">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-graphite-900/90 border border-white/10 text-xs font-mono text-anime-yellow mb-4">
-            <Smartphone size={13} />
-            <span>Actual Application Interface</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-anime-cream tracking-tight mb-6">
-            A Glimpse Inside <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-anime-yellow via-anime-cream to-anime-green">
-              Your New Listening Haven.
-            </span>
+    <section
+      id="screenshots"
+      className="px-4 sm:px-6 lg:px-8 relative"
+      style={{ paddingBlock: 'clamp(3rem, 2.25rem + 3vw, 5.5rem)' }}
+      aria-label="Authentic App Screenshots"
+    >
+      <div className="max-w-6xl mx-auto fluid-container">
+        <div className="max-w-2xl mb-8 space-y-3">
+          <h2
+            className="font-extrabold text-anime-cream tracking-tight"
+            style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.2vw, 3rem)' }}
+          >
+            Inside the Android App
           </h2>
-          <p className="text-base sm:text-lg text-anime-cream/70 leading-relaxed">
-            Captured directly from the live Android application. Click any screenshot to open the uncropped full-resolution lightbox.
+          <p className="text-base sm:text-lg text-anime-cream/75 leading-relaxed">
+            Captured directly from MKR Music on Android. Tap any screen to open the claymorphism
+            preview popup.
           </p>
         </div>
 
-        {/* Filter Chips */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {[
-            { id: 'all', label: 'All Screens (15)' },
-            { id: 'tri-engine', label: 'Spotify, JioSaavn & YT' },
-            { id: 'playback', label: 'Playback & Lyrics' },
-            { id: 'discovery', label: 'Home & Discovery' },
-            { id: 'tuning', label: 'Sound & Equalizer' },
-            { id: 'settings', label: 'Storage & Appearance' },
-          ].map((tab) => (
+        {/* Cookie Filter Chips */}
+        <div className="flex flex-wrap gap-2.5 mb-8" role="group" aria-label="Filter screenshots">
+          {FILTERS.map((tab) => (
             <button
               key={tab.id}
               type="button"
-              onClick={() => setFilter(tab.id as typeof filter)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                filter === tab.id
-                  ? 'bg-anime-green text-graphite-950 font-bold shadow-neo-glow-green scale-105'
-                  : 'bg-graphite-900/80 text-anime-cream/70 hover:text-anime-cream hover:bg-graphite-800 border border-white/5'
-              }`}
+              aria-pressed={filter === tab.id}
+              onClick={() => setFilter(tab.id)}
+              className="clay-cookie-chip text-xs sm:text-sm text-anime-cream/85"
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        {/* Screenshots Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
-          {filteredScreenshots.map((item) => (
-            <div
+        {/* Fluid Container Grid */}
+        <div className="fluid-gallery-grid">
+          {filtered.map((item) => (
+            <button
               key={item.file}
+              type="button"
               onClick={() => onOpenScreenshot(item.originalIndex)}
-              className="neo-glass-card rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 flex flex-col cursor-pointer group hover:-translate-y-2 hover:shadow-[0_24px_48px_-10px_rgba(0,0,0,0.95),0_0_24px_-4px_rgba(34,197,94,0.3)] transition-all duration-300"
+              className="group clay-card p-2.5 text-left hover:-translate-y-1 cursor-pointer"
             >
-              <div className="relative aspect-[9/16] rounded-xl sm:rounded-2xl overflow-hidden bg-graphite-950 mb-3">
+              <div className="overflow-hidden rounded-2xl bg-graphite-950 aspect-[9/19.5]">
                 <img
                   src={getAssetUrl(`assets/screenshots/${item.file}`)}
                   onError={(e) => handleScreenshotError(e, item.file)}
@@ -193,24 +192,13 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ onOpenScre
                   width={540}
                   height={1170}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-graphite-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-xs">
-                  <div className="p-3 rounded-full bg-anime-green text-graphite-950 shadow-neo-glow-green transform scale-90 group-hover:scale-100 transition-transform">
-                    <Eye size={20} />
-                  </div>
-                </div>
               </div>
-
-              <div className="px-1.5 pb-1">
-                <h3 className="text-xs sm:text-sm font-bold text-anime-cream group-hover:text-anime-green transition-colors truncate">
-                  {item.title}
-                </h3>
-                <p className="text-[11px] text-anime-cream/60 line-clamp-1 mt-0.5">
-                  {item.description}
-                </p>
-              </div>
-            </div>
+              <p className="px-1.5 pt-3 pb-1 text-sm font-bold text-anime-cream leading-snug">
+                {item.title}
+              </p>
+            </button>
           ))}
         </div>
       </div>
@@ -229,101 +217,102 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
   onClose,
   onChange,
 }) => {
-  if (activeIndex === null) return null;
-  const current = SCREENSHOTS[activeIndex];
-
-  const handlePrev = () => {
-    onChange((activeIndex - 1 + SCREENSHOTS.length) % SCREENSHOTS.length);
-  };
-
-  const handleNext = () => {
-    onChange((activeIndex + 1) % SCREENSHOTS.length);
-  };
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowLeft') handlePrev();
-      if (e.key === 'ArrowRight') handleNext();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (activeIndex !== null && !dialog.open) {
+      dialog.showModal();
+    } else if (activeIndex === null && dialog.open) {
+      dialog.close();
+    }
   }, [activeIndex]);
 
-  if (typeof document === 'undefined') return null;
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        onChange((activeIndex - 1 + SCREENSHOTS.length) % SCREENSHOTS.length);
+      } else if (e.key === 'ArrowRight') {
+        onChange((activeIndex + 1) % SCREENSHOTS.length);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeIndex, onChange]);
 
-  return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Screenshot viewer: ${current.title}`}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-graphite-950/90 backdrop-blur-2xl animate-in fade-in duration-200"
-      onClick={onClose}
+  const current = activeIndex !== null ? SCREENSHOTS[activeIndex] : null;
+
+  return (
+    <dialog
+      ref={dialogRef}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) onClose();
+      }}
+      aria-label={current ? current.title : 'Screenshot preview'}
+      className="clay-dialog clay-popup m-auto max-h-[92dvh] w-[min(94dvw,46rem)] p-5 sm:p-6 text-anime-cream"
     >
-      <div
-        className="relative max-w-4xl w-full neo-glass-card p-3.5 sm:p-6 rounded-3xl border border-white/20 shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[95vh] m-auto overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Top Bar */}
-        <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-2 flex-shrink-0">
-          <div>
-            <span className="text-[10px] font-mono text-anime-green uppercase tracking-wider block mb-0.5">
-              MKR Music Screenshot
-            </span>
-            <h2 className="text-sm sm:text-lg font-bold text-anime-cream">
-              {current.title}
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-xl bg-graphite-900 hover:bg-white/10 text-anime-cream transition-colors cursor-pointer"
-            aria-label="Close screenshot viewer"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        {/* Center Image Container - Fully visible with object-contain */}
-        <div className="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden my-auto py-1">
-          <img
-            src={getAssetUrl(`assets/screenshots/${current.file}`)}
-            onError={(e) => handleScreenshotError(e, current.file)}
-            alt={current.alt}
-            className="max-h-[64vh] sm:max-h-[72vh] w-auto max-w-full object-contain rounded-xl shadow-2xl mx-auto block"
-          />
-        </div>
-
-        {/* Bottom Details & Navigation */}
-        <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs flex-shrink-0">
-          <p className="text-anime-cream/70 text-center sm:text-left text-[11px] sm:text-xs">
-            {current.description}
-          </p>
-
-          <div className="flex items-center gap-2 flex-shrink-0">
+      {current && activeIndex !== null && (
+        <div className="flex flex-col gap-4">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h3 className="text-lg sm:text-xl font-extrabold text-anime-cream">
+                {current.title}
+              </h3>
+              <p className="mt-1 text-sm text-anime-cream/75">{current.description}</p>
+            </div>
             <button
               type="button"
-              onClick={handlePrev}
-              className="px-3 py-1.5 rounded-xl bg-graphite-900 hover:bg-graphite-800 text-anime-cream flex items-center gap-1 border border-white/10 cursor-pointer text-xs"
+              onClick={onClose}
+              aria-label="Close screenshot popup"
+              className="clay-cookie-secondary shrink-0"
+              style={{ padding: '0.625rem' }}
             >
-              <ArrowLeft size={13} />
-              <span>Prev</span>
+              <X size={18} aria-hidden="true" />
             </button>
-            <span className="font-mono text-anime-cream/50 px-2 text-xs">
+          </div>
+
+          <div className="flex justify-center">
+            <div className="max-h-[60dvh] overflow-hidden rounded-2xl bg-graphite-950 border border-white/10 aspect-[9/19.5]">
+              <img
+                src={getAssetUrl(`assets/screenshots/${current.file}`)}
+                onError={(e) => handleScreenshotError(e, current.file)}
+                alt={current.alt}
+                width={540}
+                height={1170}
+                className="w-full h-full object-contain"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() => onChange((activeIndex - 1 + SCREENSHOTS.length) % SCREENSHOTS.length)}
+              className="clay-cookie-secondary text-sm"
+              style={{ padding: '0.625rem 1.25rem' }}
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+              <span>Previous</span>
+            </button>
+            <span className="font-mono text-xs text-anime-cream/70">
               {activeIndex + 1} / {SCREENSHOTS.length}
             </span>
             <button
               type="button"
-              onClick={handleNext}
-              className="px-3 py-1.5 rounded-xl bg-graphite-900 hover:bg-graphite-800 text-anime-cream flex items-center gap-1 border border-white/10 cursor-pointer text-xs"
+              onClick={() => onChange((activeIndex + 1) % SCREENSHOTS.length)}
+              className="clay-cookie-secondary text-sm"
+              style={{ padding: '0.625rem 1.25rem' }}
             >
               <span>Next</span>
-              <ArrowRight size={13} />
+              <ArrowRight size={16} aria-hidden="true" />
             </button>
           </div>
         </div>
-      </div>
-    </div>,
-    document.body
+      )}
+    </dialog>
   );
 };

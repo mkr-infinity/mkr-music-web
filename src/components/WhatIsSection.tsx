@@ -39,7 +39,7 @@ export const WhatIsSection: React.FC = () => {
           </ul>
         </div>
 
-        <p className="flex items-start gap-2.5 rounded-xl bg-graphite-900/70 border border-anime-yellow/25 px-4 py-3 text-xs sm:text-sm text-anime-cream/75">
+        <p className="flex items-start gap-2.5 clay-amber px-4 py-3 text-xs sm:text-sm text-anime-cream/85">
           <Info className="h-4 w-4 shrink-0 text-anime-yellow mt-0.5" aria-hidden="true" />
           <span>
             Independent open-source project. MKR Music is not affiliated with, endorsed by, or

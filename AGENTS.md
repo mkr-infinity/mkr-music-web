@@ -26,7 +26,8 @@ Keep this file concise, structured, and updated whenever durable preferences, wo
 - **Pre-rendering:** Pre-render `/`, `/install/`, and `404.html` to static HTML via React `renderToString` + `hydrateRoot`.
 - **Factual Rules:** Verify claims against `mkr-infinity/mkr-music` (Android 8.0+, GPL-3.0, free/ad-free); no fake ratings/downloads; state non-affiliation with Spotify, YouTube, or JioSaavn.
 - **Visual & Responsive:**
-  - Material 3 Expressive direction; no anime backgrounds.
+  - Claymorphism + Material 3 Expressive direction (cookie-style clay buttons, claymorphic popups, Record Wall features shelf); no anime backgrounds.
+  - Use `rem` + `clamp()` and `@container` queries instead of generic `@media` width breakpoints; use `rem` for button padding.
   - Immersive = easy to adjust across all devices and works cleanly on all screen sizes.
 - **Content & Structure:**
   - App-first: lead with real Canvas Player screenshot + plain-language Android benefits.
