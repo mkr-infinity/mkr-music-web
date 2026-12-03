@@ -34,7 +34,8 @@ body {
     linear-gradient(180deg, #080809 0%, #0c0d0e 52%, #080809 100%);
   background-attachment: fixed;
   color: var(--clay-cream);
-  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
@@ -240,108 +241,121 @@ img, video {
 }
 
 /* =========================================================
-   RECORD WALL SHELF + SLIDING VINYL DISC
+   ALL-IN-ONE-SCREEN SPINE RACK (BOOK/RECORD BACKS)
    ========================================================= */
 .record-wall-container {
   container-type: inline-size;
 }
 
-.record-shelf-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
-  gap: clamp(1rem, 0.75rem + 1.5cqi, 1.75rem);
-}
-
-.record-item {
+.spine-rack-wrap {
   position: relative;
-  padding-bottom: 0.75rem;
-}
-
-.record-shelf-ledge {
-  position: absolute;
-  inset-inline: -0.375rem;
-  bottom: 0;
-  height: 0.625rem;
-  border-radius: 9999px;
-  background: linear-gradient(180deg, #2a332f 0%, #151a18 100%);
+  padding: 1.25rem 1rem 1rem;
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, #16181b 0%, #0e0f11 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
-    0 0.5rem 1rem rgba(0, 0, 0, 0.75),
-    inset 0 0.0625rem 0.125rem rgba(255, 255, 255, 0.16);
+    0 1.25rem 2.5rem -0.75rem rgba(0, 0, 0, 0.8),
+    inset 0 0.125rem 0.25rem rgba(255, 255, 255, 0.09);
 }
 
-.record-sleeve-btn {
+.spine-rack-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(4.75rem, 1fr));
+  gap: clamp(0.5rem, 0.375rem + 0.75cqi, 0.875rem);
+  overflow-x: auto;
+  padding-top: 1.75rem;
+  padding-bottom: 0.75rem;
+  scrollbar-width: thin;
+}
+
+.spine-book-btn {
   position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  text-align: left;
-  padding: 0;
-  background: transparent;
-  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  block-size: clamp(10.5rem, 9.25rem + 2.5cqi, 12.75rem);
+  inline-size: 100%;
+  padding: 0.75rem 0.375rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 0.75rem 1.5rem -0.375rem rgba(0, 0, 0, 0.8),
+    inset 0 0.125rem 0.25rem rgba(255, 255, 255, 0.16),
+    inset 0 -0.25rem 0.375rem rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.32s var(--m3-spring),
+    border-color 0.22s ease,
+    box-shadow 0.25s ease;
   cursor: pointer;
-  overflow: visible;
+  isolation: isolate;
 }
 
-.vinyl-disc {
+.spine-vinyl-peek {
   position: absolute;
-  top: 6%;
-  right: 4%;
-  width: 86%;
-  height: 86%;
+  top: -0.5rem;
+  left: 50%;
+  width: 3rem;
+  height: 3rem;
+  transform: translateX(-50%) translateY(0.75rem) scale(0.75);
   border-radius: 9999px;
   background:
-    radial-gradient(circle at center, #22c55e 0%, #22c55e 16%, #111413 17%, #111413 21%, #1b201e 22%, #0c0e0d 45%, #1c2220 46%, #0b0d0c 72%, #1a201e 73%, #090b0a 100%);
-  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.8);
-  transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-  z-index: 1;
+    radial-gradient(circle at center, #4ade80 0%, #22c55e 22%, #111413 24%, #111413 32%, #1e2421 34%, #090b0a 100%);
+  box-shadow: 0 0.375rem 0.875rem rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  z-index: -1;
+  transition:
+    transform 0.36s var(--m3-spring),
+    opacity 0.22s ease;
   pointer-events: none;
 }
 
-.vinyl-disc::after {
-  content: '';
-  position: absolute;
-  inset: 46%;
-  border-radius: 9999px;
-  background: #0b0d0c;
+.spine-book-btn:hover,
+.spine-book-btn:focus-visible {
+  transform: translateY(-0.75rem) rotate(-1.5deg);
+  border-color: rgba(74, 222, 128, 0.5);
 }
 
-.record-cover {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  padding: 1.125rem;
-  border-radius: 1.25rem;
-  background: linear-gradient(145deg, #212925 0%, #151a18 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+.spine-book-btn:hover .spine-vinyl-peek {
+  opacity: 0.75;
+  transform: translateX(-50%) translateY(-0.375rem) scale(0.9);
+}
+
+.spine-book-btn[aria-pressed='true'] {
+  transform: translateY(-1.125rem);
+  border-color: rgba(74, 222, 128, 0.85);
   box-shadow:
-    0 1rem 2rem -0.5rem rgba(0, 0, 0, 0.78),
-    inset 0 0.125rem 0.25rem rgba(255, 255, 255, 0.15),
-    inset 0 -0.25rem 0.5rem rgba(0, 0, 0, 0.55);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15), border-color 0.25s ease;
+    0 1.25rem 2.25rem -0.375rem rgba(34, 197, 94, 0.36),
+    inset 0 0.125rem 0.25rem rgba(255, 255, 255, 0.24),
+    inset 0 -0.25rem 0.375rem rgba(0, 0, 0, 0.55);
 }
 
-/* Hover lifts the record off the shelf */
-.record-sleeve-btn:hover .record-cover,
-.record-sleeve-btn:focus-visible .record-cover {
-  transform: translateY(-0.75rem) rotate(-1.5deg) scale(1.02);
-  border-color: rgba(74, 222, 128, 0.45);
+.spine-book-btn[aria-pressed='true'] .spine-vinyl-peek {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-1.25rem) scale(1.05) rotate(24deg);
 }
 
-.record-sleeve-btn:hover .vinyl-disc {
-  transform: translateY(-0.75rem) translateX(12%);
+.spine-title-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--clay-cream);
+  max-block-size: 6.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* Clicking slides the vinyl disc out of the cover */
-.record-sleeve-btn[aria-pressed='true'] .record-cover {
-  transform: translateY(-0.875rem) translateX(-8%);
-  border-color: rgba(74, 222, 128, 0.75);
-}
-
-.record-sleeve-btn[aria-pressed='true'] .vinyl-disc {
-  transform: translateY(-0.875rem) translateX(36%) rotate(32deg);
+.spine-rack-ledge {
+  height: 0.625rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #2a2e33 0%, #141619 100%);
+  box-shadow:
+    0 0.5rem 1rem rgba(0, 0, 0, 0.75),
+    inset 0 0.0625rem 0.125rem rgba(255, 255, 255, 0.16);
 }
 
 /* Click-to-expand FAQ accordion in Claymorphism */

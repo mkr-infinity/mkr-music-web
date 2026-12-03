@@ -10,13 +10,14 @@ interface FeaturesShowcaseProps {
 
 interface RecordFeature {
   id: string;
+  num: string;
   title: string;
-  subtitle: string;
+  shortTitle: string;
   tag: string;
   description: string;
   file: string;
   shotIndex: number;
-  coverStyle: string;
+  spineStyle: string;
   badgeStyle: string;
   icon: React.ComponentType<{ size?: number | string; className?: string }>;
 }
@@ -24,79 +25,85 @@ interface RecordFeature {
 const RECORDS: RecordFeature[] = [
   {
     id: 'yt-sync',
+    num: '01',
     title: 'YouTube Music Sync',
-    subtitle: 'Likes, Mixes & Playlists',
+    shortTitle: 'YT Music Sync',
     tag: 'STREAMING',
     description:
       'Stream YouTube Music ad-free and optionally sign in to keep your liked songs, mixes, and playlists synced.',
     file: 'ytsync.jpg',
     shotIndex: 1,
-    coverStyle: 'linear-gradient(145deg, #2d2015 0%, #17120e 100%)',
+    spineStyle: 'linear-gradient(160deg, #2d2015 0%, #17120e 100%)',
     badgeStyle: 'bg-amber-400/15 text-amber-300',
     icon: YouTubeMusicIcon,
   },
   {
     id: 'spotify-import',
+    num: '02',
     title: 'Spotify Playlist Import',
-    subtitle: 'Bring Playlists Over',
+    shortTitle: 'Spotify Import',
     tag: 'IMPORT',
     description:
       'Import your Spotify playlists or CSV track lists into MKR Music with automatic track matching—no paid subscription needed.',
     file: 'spotify.jpg',
     shotIndex: 0,
-    coverStyle: 'linear-gradient(145deg, #142f21 0%, #0d1c14 100%)',
+    spineStyle: 'linear-gradient(160deg, #142f21 0%, #0d1c14 100%)',
     badgeStyle: 'bg-emerald-400/15 text-emerald-300',
     icon: SpotifyIcon,
   },
   {
     id: 'lyrics-canvas',
+    num: '03',
     title: 'Synced Lyrics & Artwork',
-    subtitle: 'Word & Line Seeking',
+    shortTitle: 'Synced Lyrics',
     tag: 'LYRICS',
     description:
       'Read word-by-word or line-synced lyrics over blurred album artwork, switch lyrics providers, and tap any line to jump to that verse.',
     file: 'lyrics.jpg',
     shotIndex: 6,
-    coverStyle: 'linear-gradient(145deg, #16292e 0%, #0e181b 100%)',
+    spineStyle: 'linear-gradient(160deg, #16292e 0%, #0e181b 100%)',
     badgeStyle: 'bg-teal-400/15 text-teal-300',
     icon: Music2,
   },
   {
     id: 'offline-local',
+    num: '04',
     title: 'Offline Songs & Local Playlists',
-    subtitle: 'Smart Cache & Downloads',
+    shortTitle: 'Offline Cache',
     tag: 'OFFLINE',
     description:
       'Download songs for offline playback, auto-cache tracks after 5s to 90s, and organize local playlists right on your phone.',
     file: 'storage_cache.jpg',
     shotIndex: 11,
-    coverStyle: 'linear-gradient(145deg, #1d2916 0%, #11180d 100%)',
+    spineStyle: 'linear-gradient(160deg, #1d2916 0%, #11180d 100%)',
     badgeStyle: 'bg-lime-400/15 text-lime-300',
     icon: HardDrive,
   },
   {
     id: 'discord-rpc',
+    num: '05',
     title: 'Discord Rich Presence',
-    subtitle: 'Live Track Status',
+    shortTitle: 'Discord RPC',
     tag: 'DISCORD',
     description:
       'Optionally share what you are listening to—track title, artist, album art, and progress—on your Discord profile.',
     file: 'player.jpg',
     shotIndex: 4,
-    coverStyle: 'linear-gradient(145deg, #1f1f2e 0%, #12121b 100%)',
+    spineStyle: 'linear-gradient(160deg, #1f1f2e 0%, #12121b 100%)',
     badgeStyle: 'bg-indigo-400/15 text-indigo-300',
     icon: DiscordIcon,
   },
   {
     id: 'listen-lastfm',
+    num: '06',
     title: 'Listen Together & Last.fm',
-    subtitle: 'Shared Rooms & Scrobbling',
+    shortTitle: 'Listen & Last.fm',
     tag: 'COMMUNITY',
     description:
       'Listen in sync with friends in Listen Together rooms and optionally scrobble your plays to Last.fm.',
     file: 'appearance.jpg',
     shotIndex: 10,
-    coverStyle: 'linear-gradient(145deg, #2b1a22 0%, #180f13 100%)',
+    spineStyle: 'linear-gradient(160deg, #2b1a22 0%, #180f13 100%)',
     badgeStyle: 'bg-rose-400/15 text-rose-300',
     icon: LastfmIcon,
   },
@@ -110,71 +117,35 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
     <section
       id="features"
       className="px-4 sm:px-6 lg:px-8 relative"
-      style={{ paddingBlock: 'clamp(3rem, 2.25rem + 3vw, 5.5rem)' }}
-      aria-label="MKR Music Record Wall Features"
+      style={{ paddingBlock: 'clamp(2.5rem, 2rem + 2.5vw, 4.5rem)' }}
+      aria-label="MKR Music Features Rack"
     >
-      <div className="max-w-6xl mx-auto record-wall-container space-y-10">
-        <div className="max-w-2xl space-y-3">
-          <h2
-            className="font-extrabold tracking-tight text-anime-cream"
-            style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.2vw, 3rem)' }}
-          >
-            What can MKR Music do?
-          </h2>
-          <p className="text-base sm:text-lg text-anime-cream/75 leading-relaxed">
-            MKR Music combines ad-free YouTube Music streaming, Spotify playlist import, offline
-            caching, synced lyrics, and a 10-band equalizer. Hover any sleeve to lift it off the
-            shelf, or click a record to slide the vinyl out.
-          </p>
+      <div className="max-w-6xl mx-auto record-wall-container space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div className="max-w-2xl space-y-2">
+            <h2
+              className="font-extrabold tracking-tight text-anime-cream"
+              style={{ fontSize: 'clamp(1.625rem, 1.2rem + 2vw, 2.625rem)' }}
+            >
+              What can MKR Music do?
+            </h2>
+            <p className="text-sm sm:text-base text-anime-cream/75 leading-relaxed">
+              Pick any spine on the rack below to slide the vinyl out and showcase that feature in
+              the center screen.
+            </p>
+          </div>
+          <span className="font-mono text-xs text-anime-green shrink-0">
+            {activeRecord.num} / 0{RECORDS.length}
+          </span>
         </div>
 
-        {/* Record Wall Shelf */}
-        <div className="record-shelf-grid" role="list" aria-label="Feature records">
-          {RECORDS.map((rec) => {
-            const Icon = rec.icon;
-            const isSelected = rec.id === activeId;
-            return (
-              <div key={rec.id} className="record-item" role="listitem">
-                <button
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => setActiveId(rec.id)}
-                  className="record-sleeve-btn"
-                >
-                  <span className="vinyl-disc" aria-hidden="true" />
-                  <span className="record-cover" style={{ background: rec.coverStyle }}>
-                    <span className="flex items-center justify-between gap-2">
-                      <span className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl ${rec.badgeStyle}`}>
-                        <Icon size={20} />
-                      </span>
-                      <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-anime-cream/85">
-                        {rec.tag}
-                      </span>
-                    </span>
-
-                    <span className="space-y-1">
-                      <span className="block text-base sm:text-lg font-extrabold text-anime-cream leading-snug">
-                        {rec.title}
-                      </span>
-                      <span className="block text-xs text-anime-cream/65">
-                        {rec.subtitle}
-                      </span>
-                    </span>
-                  </span>
-                </button>
-                <div className="record-shelf-ledge" aria-hidden="true" />
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Selected Record Inspection Panel */}
-        <div className="clay-emerald p-6 sm:p-8 fluid-container">
+        {/* Center Feature Showcase Screen (All-in-one-screen) */}
+        <div className="clay-emerald p-5 sm:p-7 fluid-container">
           <div className="fluid-two-col items-center">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full bg-black/25 px-3.5 py-1.5 font-mono text-xs text-anime-green">
+              <div className="inline-flex items-center gap-2 rounded-full bg-black/30 px-3.5 py-1.5 font-mono text-xs text-anime-green">
                 <Disc3 size={14} className="animate-spin-slow" aria-hidden="true" />
-                <span>Selected Feature • {activeRecord.tag}</span>
+                <span>Now Showcasing • {activeRecord.tag}</span>
               </div>
 
               <h3
@@ -190,7 +161,7 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
 
               <WavySeekbar className="max-w-md pt-1" />
 
-              <div className="pt-2 flex flex-wrap gap-3">
+              <div className="pt-1 flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={() => onOpenScreenshot(activeRecord.shotIndex)}
@@ -207,7 +178,7 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
                 type="button"
                 onClick={() => onOpenScreenshot(activeRecord.shotIndex)}
                 aria-label={`Open ${activeRecord.title} screenshot`}
-                className="clay-card p-2.5 max-w-[14.5rem] w-full cursor-pointer hover:-translate-y-1 transition-transform"
+                className="clay-card p-2 max-w-[12.5rem] w-full cursor-pointer hover:-translate-y-1 transition-transform"
               >
                 <div className="overflow-hidden rounded-2xl bg-graphite-950 aspect-[9/19.5]">
                   <img
@@ -223,6 +194,37 @@ export const FeaturesShowcase: React.FC<FeaturesShowcaseProps> = ({ onOpenScreen
               </button>
             </div>
           </div>
+        </div>
+
+        {/* Book-Spine / Record-Spine Rack Underneath */}
+        <div className="spine-rack-wrap">
+          <div className="spine-rack-grid" role="list" aria-label="Feature spines on rack">
+            {RECORDS.map((rec) => {
+              const Icon = rec.icon;
+              const isSelected = rec.id === activeId;
+              return (
+                <div key={rec.id} role="listitem">
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setActiveId(rec.id)}
+                    className="spine-book-btn"
+                    style={{ background: rec.spineStyle }}
+                  >
+                    <span className="spine-vinyl-peek" aria-hidden="true" />
+                    <span className={`inline-flex h-8 w-8 items-center justify-center rounded-xl shrink-0 ${rec.badgeStyle}`}>
+                      <Icon size={16} />
+                    </span>
+                    <span className="spine-title-vertical">{rec.shortTitle}</span>
+                    <span className="font-mono text-[10px] font-bold text-anime-cream/60">
+                      {rec.num}
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          <div className="spine-rack-ledge" aria-hidden="true" />
         </div>
       </div>
     </section>
