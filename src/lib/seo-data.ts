@@ -23,7 +23,7 @@ export const PAGE_META: Record<AppRoute, PageMeta> = {
     route: '/',
     title: 'MKR Music — Free Open-Source Android Music Player APK',
     description:
-      'MKR Music (mkr-music) is a free, open-source, ad-free YouTube Music player for Android 8.0+ with Spotify playlist import, offline caching, synced lyrics, and a 10-band equalizer.',
+      'MKR Music (mkr-music) is a free, open-source, ad-free YouTube Music player for Android 8.0+ with Spotify import, offline caching, synced lyrics & EQ.',
     breadcrumbName: 'Home',
   },
   '/install/': {
@@ -49,21 +49,21 @@ export const PAGE_META: Record<AppRoute, PageMeta> = {
   },
   '/changelog/': {
     route: '/changelog/',
-    title: 'MKR Music Changelog & Release History',
+    title: 'MKR Music Changelog & Android APK Release History',
     description:
       'Latest MKR Music Android app updates, new features, improvements, and bug fixes synced directly from the official GitHub repository.',
     breadcrumbName: 'Changelog',
   },
   '/about/': {
     route: '/about/',
-    title: 'About MKR Music & Developer Mohammad Kaif Raja',
+    title: 'About MKR Music & Android Developer Mohammad Kaif Raja',
     description:
-      'Learn about MKR Music, an open-source GPL-3.0 music player for Android created by Mohammad Kaif Raja (mkr-infinity).',
+      'Learn about MKR Music, an independent free and open-source (GPL-3.0) Android music player built by Mohammad Kaif Raja (mkr-infinity).',
     breadcrumbName: 'About',
   },
   '/privacy/': {
     route: '/privacy/',
-    title: 'Privacy & Data Practices — MKR Music',
+    title: 'MKR Music Privacy Policy — Local Storage & Permissions',
     description:
       'Verified facts on what data MKR Music and this website store or send, including optional third-party services like YouTube Music, Last.fm, and Discord.',
     breadcrumbName: 'Privacy',
