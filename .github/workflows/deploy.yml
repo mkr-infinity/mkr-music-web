@@ -4,8 +4,8 @@ on:
   push:
     branches:
       - main
-  schedule:
-    - cron: '0 3 * * *'
+  repository_dispatch:
+    types: [mkr-music-updated]
   workflow_dispatch:
 
 permissions:

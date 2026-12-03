@@ -12,6 +12,7 @@ import {
   CreditCard
 } from 'lucide-react';
 import { OFFICIAL_LINKS } from '@/lib/release';
+import { ExpressiveCookie, WavyCardRibbon } from './ExpressiveShapes';
 
 export const SupportSection: React.FC = () => {
   const [copied, setCopied] = useState<boolean>(false);
@@ -95,6 +96,9 @@ export const SupportSection: React.FC = () => {
           
           {/* Card 1: Direct UPI (India) */}
           <div className="clay-emerald p-8 sm:p-10 flex flex-col justify-between">
+            <div className="mb-4">
+              <WavyCardRibbon tone="emerald" />
+            </div>
             <div>
               <div className="flex items-center justify-between mb-6">
                 <div className="w-12 h-12 rounded-2xl bg-anime-green/15 text-anime-green flex items-center justify-center border border-anime-green/30">
@@ -172,6 +176,9 @@ export const SupportSection: React.FC = () => {
 
           {/* Card 2: Buy Me a Coffee (International) */}
           <div className="clay-amber p-8 sm:p-10 flex flex-col justify-between">
+            <div className="mb-4">
+              <WavyCardRibbon tone="amber" />
+            </div>
             <div>
               <div className="flex items-center justify-between mb-6">
                 <div className="w-12 h-12 rounded-2xl bg-anime-yellow/15 text-anime-yellow flex items-center justify-center border border-anime-yellow/30">
@@ -255,10 +262,9 @@ export const SupportSection: React.FC = () => {
 
             {/* Appreciation Icon */}
             <div className="relative mx-auto w-16 h-16 mb-5 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-anime-green to-anime-yellow blur-lg opacity-40" />
-              <div className="relative w-full h-full rounded-2xl bg-graphite-950 border border-anime-green/40 flex items-center justify-center shadow-lg">
-                <HeartHandshake size={32} className="text-anime-green" />
-              </div>
+              <ExpressiveCookie className="h-14 w-14">
+                <HeartHandshake size={24} className="text-graphite-950" />
+              </ExpressiveCookie>
             </div>
 
             {/* Gratitude Message */}

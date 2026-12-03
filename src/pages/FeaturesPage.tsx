@@ -1,12 +1,12 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Download, HardDrive, Music2, Sliders, Sparkles, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download, HardDrive, Music2, Radio, Sliders, Users } from 'lucide-react';
 import { OFFICIAL_LINKS } from '@/lib/release';
 import { getRouteUrl } from '@/lib/assets';
 import { LAST_UPDATED } from '@/lib/seo-data';
 
 const FEATURE_BLOCKS = [
   {
-    icon: Sparkles,
+    icon: Radio,
     heading: 'How does ad-free streaming work in MKR Music?',
     answer:
       'MKR Music streams songs from YouTube Music with zero banner or audio ads. You can search and play immediately without signing in, or optionally connect your account to sync likes and playlists.',

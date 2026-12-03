@@ -108,11 +108,6 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href={`${homeBase}#requirements`} className="hover:text-anime-cream transition-colors">
-                  Requirements
-                </a>
-              </li>
-              <li>
                 <a href={`${homeBase}#faq`} className="hover:text-anime-cream transition-colors">
                   FAQ
                 </a>

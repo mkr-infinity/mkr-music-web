@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, Calendar, Download, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowLeft, Calendar, Download, ExternalLink } from 'lucide-react';
 import { getChangelogReleases, type ChangelogSectionKind } from '@/lib/changelog';
 import { OFFICIAL_LINKS } from '@/lib/release';
 import { getChangelogVersionUrl, getRouteUrl, resolveRouteFromPath } from '@/lib/assets';
@@ -106,9 +106,8 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ initialVersionSlug
       {/* Version Toggle Pills (crawlable SEO links + instant toggle) */}
       {releases.length > 0 && (
         <nav aria-label="Select release version" className="clay-card p-4 sm:p-5 space-y-3">
-          <p className="text-xs font-mono uppercase tracking-wider text-anime-green flex items-center gap-2">
-            <Sparkles size={13} aria-hidden="true" />
-            <span>Select version to view changes</span>
+          <p className="text-xs font-mono uppercase tracking-wider text-anime-green">
+            Select version to view changes
           </p>
           <div className="flex flex-wrap gap-2.5">
             {releases.map((rel) => {

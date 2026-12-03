@@ -3,12 +3,16 @@ import { ExternalLink, Globe } from 'lucide-react';
 import { OFFICIAL_LINKS } from '@/lib/release';
 import { getAssetUrl, handleDeveloperAvatarError } from '@/lib/assets';
 import { GithubIcon, InstagramIcon, TelegramIcon } from './BrandIcons';
+import { ExpressiveCookie, WavyCardRibbon } from './ExpressiveShapes';
 
 export const DeveloperSection: React.FC = () => {
   return (
     <section className="py-20 relative overflow-hidden" aria-label="About the Crafter">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="clay-amber p-8 sm:p-12 relative overflow-hidden group">
+          <div className="mb-6">
+            <WavyCardRibbon tone="amber" />
+          </div>
           
           {/* Subtle Ambient Radial Glow */}
           <div
@@ -36,20 +40,17 @@ export const DeveloperSection: React.FC = () => {
                   />
                 </div>
 
-                {/* Floating Alive Crafter Badge */}
-                <div className="absolute -bottom-2.5 -right-2 px-3 py-1 rounded-full bg-graphite-950/95 border border-anime-green/50 text-[10px] font-mono text-anime-green font-bold shadow-xl flex items-center gap-1.5 backdrop-blur-md">
-                  <span className="w-1.5 h-1.5 rounded-full bg-anime-green" />
-                  <span>CRAFTER</span>
+                {/* Floating Expressive Cookie Crafter Badge */}
+                <div className="absolute -bottom-3 -right-3">
+                  <ExpressiveCookie variant="amber" className="h-14 w-14">
+                    <span className="text-[9px] font-mono font-extrabold text-graphite-950">DEV</span>
+                  </ExpressiveCookie>
                 </div>
               </div>
             </div>
 
             {/* Crafter Details */}
             <div className="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-graphite-900/90 border border-anime-yellow/30 text-[11px] font-mono text-anime-yellow mb-3">
-                <span>◈ Lead Architect & Maintainer</span>
-              </div>
-
               <h3 className="text-2xl sm:text-4xl font-extrabold text-anime-cream mb-1">
                 Mohammad Kaif Raja
               </h3>
@@ -68,7 +69,8 @@ export const DeveloperSection: React.FC = () => {
                 ].map((badge) => (
                   <span
                     key={badge}
-                    className="px-3 py-1 rounded-full bg-graphite-900/90 border border-white/10 text-xs font-mono text-anime-cream/80 hover:border-anime-yellow/40 transition-colors"
+                    className="clay-cookie-chip text-xs font-mono text-anime-cream/85"
+                    style={{ padding: '0.375rem 0.875rem' }}
                   >
                     {badge}
                   </span>
@@ -85,7 +87,8 @@ export const DeveloperSection: React.FC = () => {
                   href={OFFICIAL_LINKS.devGitHub}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-graphite-900/90 hover:bg-graphite-800 text-anime-cream border border-white/12 hover:border-anime-green/50 text-xs font-semibold shadow-md transition-all hover:scale-105"
+                  className="clay-cookie-secondary text-xs"
+                  style={{ padding: '0.625rem 1.125rem' }}
                 >
                   <GithubIcon size={15} />
                   <span>GitHub Profile</span>

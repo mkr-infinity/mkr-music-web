@@ -4,7 +4,6 @@ import { Hero } from './components/Hero';
 import { WhatIsSection } from './components/WhatIsSection';
 import { FeaturesShowcase } from './components/FeaturesShowcase';
 import { ScreenshotGallery, ScreenshotLightbox } from './components/ScreenshotGallery';
-import { Requirements } from './components/Requirements';
 import { FaqSection } from './components/FaqSection';
 import { DeveloperSection } from './components/DeveloperSection';
 import { SupportSection } from './components/SupportSection';
@@ -43,7 +42,6 @@ export function App({ route, versionSlug }: AppProps) {
             <WhatIsSection />
             <FeaturesShowcase onOpenScreenshot={setActiveScreenshot} />
             <ScreenshotGallery onOpenScreenshot={setActiveScreenshot} />
-            <Requirements />
             <FaqSection />
             <DeveloperSection />
             <SupportSection />
