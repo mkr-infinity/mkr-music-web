@@ -1,7 +1,9 @@
 import React from 'react';
-import { ArrowLeft, Database, FileText, Globe, Lock, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Database, ExternalLink, FileText, Globe, Lock, ShieldCheck } from 'lucide-react';
 import { getBasePath, getRouteUrl } from '@/lib/assets';
 import { getPrivacyDocument } from '@/lib/privacy';
+import { OFFICIAL_LINKS } from '@/lib/release';
+import { GithubIcon, InstagramIcon, TelegramIcon } from '@/components/BrandIcons';
 
 const SECTION_ICONS = [ShieldCheck, Database, Lock, FileText, Globe];
 
@@ -32,16 +34,15 @@ export const PrivacyPage: React.FC = () => {
             {doc.intro}
           </p>
         )}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-anime-cream/70">
           {doc.lastUpdated && (
-            <span className="inline-flex rounded-full bg-graphite-900/90 border border-anime-green/30 px-3 py-1 font-mono text-xs text-anime-green">
-              Last Updated: <time dateTime={doc.lastUpdated}>{doc.lastUpdated}</time>
+            <span>
+              Last Updated: <time dateTime={doc.lastUpdated} className="text-anime-green">{doc.lastUpdated}</time>
             </span>
           )}
           <a
             href={`${getBasePath()}privacy.md`}
-            className="clay-cookie-chip text-xs font-mono text-anime-cream/85"
-            style={{ padding: '0.375rem 0.875rem' }}
+            className="inline-flex items-center gap-1.5 text-anime-cream/85 hover:text-anime-green underline underline-offset-4 transition-colors"
           >
             <FileText size={13} aria-hidden="true" />
             <span>View Raw PRIVACY.md</span>
@@ -49,28 +50,13 @@ export const PrivacyPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Section Quick Links */}
-      {doc.sections.length > 0 && (
-        <nav aria-label="Privacy policy sections" className="clay-card p-4 sm:p-5">
-          <div className="flex flex-wrap gap-2">
-            {doc.sections.map((sec) => (
-              <a
-                key={sec.id}
-                href={`#${sec.id}`}
-                className="clay-cookie-chip text-xs font-semibold text-anime-cream/85"
-              >
-                {sec.title}
-              </a>
-            ))}
-          </div>
-        </nav>
-      )}
-
       {/* Structured Sections from PRIVACY.md */}
       <div className="space-y-6">
         {doc.sections.map((sec, idx) => {
           const Icon = SECTION_ICONS[idx % SECTION_ICONS.length];
           const cardClass = idx === 0 ? 'clay-emerald' : 'clay-card';
+          const isContactSection = /community|contact/i.test(sec.title);
+
           return (
             <section
               key={sec.id}
@@ -93,18 +79,75 @@ export const PrivacyPage: React.FC = () => {
                 </p>
               ))}
 
-              {sec.bullets.length > 0 && (
-                <ul className="space-y-2.5">
-                  {sec.bullets.map((b, i) => (
-                    <li
-                      key={i}
-                      className="rounded-2xl bg-black/25 border border-white/5 px-4 py-3 text-sm sm:text-base text-anime-cream/85 leading-relaxed"
+              {isContactSection ? (
+                <div className="space-y-4 pt-1">
+                  <p className="text-sm sm:text-base text-anime-cream/85">
+                    Maintained by <strong className="text-anime-cream">Mohammad Kaif Raja</strong>{' '}
+                    (<span className="font-mono text-anime-green">@mkr-infinity</span>). Reach out
+                    or inspect the project using the official channels below:
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <a
+                      href={OFFICIAL_LINKS.issues}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="clay-cookie-btn text-xs sm:text-sm"
+                      style={{ padding: '0.75rem 1.375rem' }}
                     >
-                      {b.label && <strong className="text-anime-cream">{b.label}: </strong>}
-                      <span>{b.text}</span>
-                    </li>
-                  ))}
-                </ul>
+                      <GithubIcon size={16} />
+                      <span>GitHub Issues</span>
+                      <ExternalLink size={13} aria-hidden="true" />
+                    </a>
+                    <a
+                      href={OFFICIAL_LINKS.telegram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="clay-cookie-secondary text-xs sm:text-sm"
+                      style={{ padding: '0.75rem 1.25rem' }}
+                    >
+                      <TelegramIcon size={15} />
+                      <span>Telegram</span>
+                    </a>
+                    <a
+                      href={OFFICIAL_LINKS.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="clay-cookie-secondary text-xs sm:text-sm"
+                      style={{ padding: '0.75rem 1.25rem' }}
+                    >
+                      <InstagramIcon size={15} />
+                      <span>Instagram</span>
+                    </a>
+                    <a
+                      href={OFFICIAL_LINKS.devWebsite}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="clay-cookie-secondary text-xs sm:text-sm"
+                      style={{ padding: '0.75rem 1.25rem' }}
+                    >
+                      <Globe size={15} className="text-anime-yellow" aria-hidden="true" />
+                      <span>Developer Website</span>
+                    </a>
+                  </div>
+                  <p className="text-xs text-anime-cream/65 pt-1">
+                    MKR Music is an independent open-source project and is not affiliated with
+                    Spotify, YouTube, or Google.
+                  </p>
+                </div>
+              ) : (
+                sec.bullets.length > 0 && (
+                  <ul className="space-y-2.5">
+                    {sec.bullets.map((b, i) => (
+                      <li
+                        key={i}
+                        className="rounded-2xl bg-black/25 border border-white/5 px-4 py-3 text-sm sm:text-base text-anime-cream/85 leading-relaxed"
+                      >
+                        {b.label && <strong className="text-anime-cream">{b.label}: </strong>}
+                        <span>{b.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )
               )}
 
               {sec.subsections.map((sub) => (

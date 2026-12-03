@@ -49,8 +49,6 @@ MKR Music only requests Android permissions needed for audio playback, Bluetooth
 | --- | --- |
 | **Internet & Network State** | Streams music, fetches lyrics, and checks for new releases when online. |
 | **Notifications** | Shows media playback controls on your lock screen and notification shade, plus APK download progress. |
-| **Background Playback & Wake Lock** | Keeps music playing smoothly when your screen is off or while using other apps. |
-| **Bluetooth & Audio Settings** | Routes audio to Bluetooth headphones/speakers and powers the built-in equalizer. |
 | **Install Packages (Optional)** | Lets you install official APK updates downloaded from GitHub Releases inside Settings. |
 | **Storage (Older Android Versions)** | Supports saving offline cache and local backups on Android 12 and earlier. |
 

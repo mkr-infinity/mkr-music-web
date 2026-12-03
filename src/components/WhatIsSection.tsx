@@ -1,19 +1,14 @@
 import React from 'react';
 import { Check, Info } from 'lucide-react';
-import { CORE_FEATURES, LAST_UPDATED } from '@/lib/seo-data';
+import { CORE_FEATURES } from '@/lib/seo-data';
 
 export const WhatIsSection: React.FC = () => {
   return (
     <section id="about" className="px-4 sm:px-6 lg:px-8 py-10" aria-labelledby="what-is-heading">
       <div className="mx-auto max-w-6xl clay-card p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <h2 id="what-is-heading" className="text-2xl sm:text-3xl font-extrabold text-anime-cream tracking-tight">
-            What is MKR Music?
-          </h2>
-          <span className="inline-flex self-start rounded-full bg-graphite-900/90 border border-anime-green/30 px-3 py-1 font-mono text-xs text-anime-green">
-            Last updated: <time dateTime={LAST_UPDATED}>{LAST_UPDATED}</time>
-          </span>
-        </div>
+        <h2 id="what-is-heading" className="text-2xl sm:text-3xl font-extrabold text-anime-cream tracking-tight">
+          What is MKR Music?
+        </h2>
 
         <p className="text-base leading-relaxed text-anime-cream/80">
           <strong className="text-anime-cream">MKR Music</strong> is a free, open-source music
@@ -22,11 +17,7 @@ export const WhatIsSection: React.FC = () => {
           your sound with synced lyrics and a 10-band equalizer.
         </p>
 
-        <div>
-          <h3 className="text-xs font-mono uppercase tracking-wider text-anime-yellow mb-3">
-            Key features
-          </h3>
-          <ul className="grid gap-2.5 sm:grid-cols-2">
+        <ul className="grid gap-2.5 sm:grid-cols-2">
             {CORE_FEATURES.map((feature) => (
               <li
                 key={feature}
@@ -37,8 +28,6 @@ export const WhatIsSection: React.FC = () => {
               </li>
             ))}
           </ul>
-        </div>
-
         <p className="flex items-start gap-2.5 clay-amber px-4 py-3 text-xs sm:text-sm text-anime-cream/85">
           <Info className="h-4 w-4 shrink-0 text-anime-yellow mt-0.5" aria-hidden="true" />
           <span>

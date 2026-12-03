@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { OFFICIAL_LINKS } from '@/lib/release';
 import { APP_LOGO, getRouteUrl, handleLogoError } from '@/lib/assets';
+import { ExpressiveCookie } from './ExpressiveShapes';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -21,42 +22,50 @@ export const Navbar: React.FC = () => {
       style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' }}
     >
       <div className="w-full max-w-5xl pointer-events-auto">
-        <div className="clay-navbar flex items-center justify-between gap-3 px-3.5 sm:px-5 py-2">
-          <a
-            href={homeBase}
-            className="flex items-center gap-2.5 group rounded-full pr-2"
-          >
-            <img
-              src={APP_LOGO}
-              onError={handleLogoError}
-              alt="MKR Music logo"
-              width={36}
-              height={36}
-              className="w-9 h-9 rounded-full object-cover border border-anime-green/40"
-            />
-            <span className="font-extrabold text-sm sm:text-base tracking-tight text-anime-cream group-hover:text-anime-green transition-colors">
-              MKR Music
-            </span>
-          </a>
+        {/* Split Expressive Navigation: Left Clay Dock + Detached Cookie APK Action */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="clay-navbar flex items-center gap-3 px-3 sm:px-4 py-1.5 flex-1 md:flex-initial">
+            <a
+              href={homeBase}
+              className="flex items-center gap-2.5 group rounded-full pr-1"
+            >
+              <ExpressiveCookie className="h-9 w-9 shrink-0">
+                <img
+                  src={APP_LOGO}
+                  onError={handleLogoError}
+                  alt="MKR Music logo"
+                  width={26}
+                  height={26}
+                  className="w-6 h-6 rounded-full object-cover"
+                />
+              </ExpressiveCookie>
+              <span className="font-extrabold text-sm sm:text-base tracking-tight text-anime-cream group-hover:text-anime-green transition-colors">
+                MKR Music
+              </span>
+            </a>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-1.5">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="clay-cookie-chip text-xs sm:text-sm font-semibold text-anime-cream/85 hover:text-anime-cream"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+            <span className="hidden md:inline-block h-4 w-px bg-white/15" aria-hidden="true" />
 
-          <div className="flex items-center gap-2">
+            <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="clay-cookie-chip text-xs font-semibold text-anime-cream/85 hover:text-anime-cream"
+                  style={{ padding: '0.4375rem 0.875rem' }}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href={OFFICIAL_LINKS.universalApkDownload}
               download={OFFICIAL_LINKS.universalApkName}
               className="clay-cookie-btn text-xs sm:text-sm"
-              style={{ padding: '0.625rem 1.25rem' }}
+              style={{ padding: '0.6875rem 1.25rem' }}
             >
               <Download size={15} aria-hidden="true" />
               <span>Get APK</span>
@@ -68,7 +77,7 @@ export const Navbar: React.FC = () => {
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
               className="md:hidden clay-cookie-secondary"
-              style={{ padding: '0.625rem' }}
+              style={{ padding: '0.6875rem' }}
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>

@@ -1,9 +1,9 @@
 import React from 'react';
-import { Download, ArrowRight, Disc3, Shield, HardDrive } from 'lucide-react';
+import { Download, ArrowRight, Disc3 } from 'lucide-react';
 import { OFFICIAL_LINKS, getLatestRelease } from '@/lib/release';
-import { getAssetUrl, getRouteUrl, handleScreenshotError } from '@/lib/assets';
-import { GithubIcon, SpotifyIcon, YouTubeMusicIcon } from './BrandIcons';
-import { ExpressiveCookie, WavyDivider, WavySeekbar } from './ExpressiveShapes';
+import { getAssetUrl, handleScreenshotError } from '@/lib/assets';
+import { GithubIcon } from './BrandIcons';
+import { WavyDivider, WavySeekbar } from './ExpressiveShapes';
 
 interface HeroProps {
   onOpenScreenshot: (index: number) => void;
@@ -37,29 +37,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
               equalizer.
             </p>
 
-            {/* Cookie Clay Chips */}
-            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-              <span className="clay-cookie-chip text-anime-yellow">
-                <YouTubeMusicIcon size={13} />
-                <span>YouTube Music</span>
-              </span>
-              <span className="clay-cookie-chip text-anime-green">
-                <SpotifyIcon size={13} />
-                <span>Spotify Import</span>
-              </span>
-              <span className="clay-cookie-chip text-anime-cream">
-                <HardDrive size={13} className="text-anime-green" />
-                <span>Offline Cache</span>
-              </span>
-              <a
-                href={getRouteUrl('/install/')}
-                className="clay-cookie-chip text-anime-green hover:text-anime-cream"
-              >
-                <span>Install Guide</span>
-                <ArrowRight size={12} />
-              </a>
-            </div>
-
             {/* Cookie Clay Action Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <a
@@ -84,11 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
               </a>
             </div>
 
-            {/* Clay Spec Pill with M3 Expressive Cookie */}
-            <div className="clay-card px-4 py-3 flex flex-wrap items-center gap-3 text-xs font-mono text-anime-cream/75">
-              <ExpressiveCookie className="h-7 w-7 shrink-0 animate-spin-slow">
-                <Disc3 size={13} className="text-graphite-950" aria-hidden="true" />
-              </ExpressiveCookie>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-anime-cream/65">
               <span>
                 APK:{' '}
                 <strong className="text-anime-green">
@@ -98,14 +71,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenScreenshot }) => {
                     : ''}
                 </strong>
               </span>
-              <span className="text-white/20">•</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Shield size={13} className="text-anime-yellow" />
-                <span>GPL-3.0 Open Source</span>
-              </span>
-              <span className="text-white/20">•</span>
+              <span aria-hidden="true" className="text-white/25">•</span>
+              <span>GPL-3.0 Open Source</span>
+              <span aria-hidden="true" className="text-white/25">•</span>
               <span>Android 8.0+</span>
-            </div>
+            </p>
           </div>
 
           {/* Right Column: Clay Phone Showcase */}
