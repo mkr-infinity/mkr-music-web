@@ -13,6 +13,7 @@
   --clay-cream: #fbf8ee;
   --clay-muted: #c8d0ca;
   --target-size: 1.5rem;
+  --m3-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (pointer: coarse) {
@@ -28,23 +29,58 @@ html {
 body {
   margin: 0;
   background-color: var(--clay-bg);
-  background-image:
-    repeating-radial-gradient(
-      circle at 92% 8%,
-      rgba(255, 255, 255, 0.022) 0,
-      rgba(255, 255, 255, 0.022) 1px,
-      transparent 1px,
-      transparent 14px
-    ),
-    radial-gradient(48% 36% at 88% 10%, rgba(34, 197, 94, 0.11) 0%, transparent 68%),
-    radial-gradient(38% 32% at 10% 24%, rgba(250, 204, 21, 0.05) 0%, transparent 70%),
-    linear-gradient(180deg, #080809 0%, #0d0e10 52%, #080809 100%);
-  background-attachment: fixed;
+  background-image: linear-gradient(180deg, #080809 0%, #0d0e10 52%, #080809 100%);
   color: var(--clay-cream);
   font-family: 'Poppins', system-ui, -apple-system, sans-serif;
   line-height: 1.65;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Living vinyl-groove circles + rotating acoustic sheen (GPU-composited across all devices) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -45vmax;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.028) 0,
+      rgba(255, 255, 255, 0.028) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg,
+      rgba(34, 197, 94, 0.085) 55deg,
+      transparent 125deg,
+      rgba(250, 204, 21, 0.045) 225deg,
+      transparent 295deg
+    );
+  transform-origin: 50% 50%;
+  animation: vinyl-backdrop-spin 56s linear infinite;
+  will-change: transform;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(52% 40% at 86% 12%, rgba(34, 197, 94, 0.12) 0%, transparent 68%),
+    radial-gradient(42% 34% at 12% 82%, rgba(250, 204, 21, 0.06) 0%, transparent 70%);
+  animation: vinyl-backdrop-breathe 9s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -494,9 +530,6 @@ dialog.clay-dialog::backdrop {
 }
 
 /* Material 3 Expressive shape-morphing & wavy motion (smooth ease-out-quint, zero bounce slop) */
-:root {
-  --m3-spring: cubic-bezier(0.22, 1, 0.36, 1);
-}
 
 .wavy-track-anim {
   animation: wavy-slide 3.2s linear infinite;
@@ -542,6 +575,30 @@ dialog.clay-dialog::backdrop {
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes vinyl-backdrop-spin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.03);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes vinyl-backdrop-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
   }
 }
 

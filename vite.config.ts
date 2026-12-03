@@ -167,9 +167,11 @@ function buildRouteHead(
     '@id': `${site.siteUrl}#website`,
     url: site.siteUrl,
     name: 'MKR Music',
-    alternateName: 'MKR Music App',
+    alternateName: ['MKR Music App', 'mkr-music'],
+    description: PAGE_META['/'].description,
+    about: { '@id': `${site.siteUrl}#app` },
     inLanguage: 'en',
-    publisher: { '@id': `${site.siteUrl}#developer` },
+    publisher: { '@id': `${site.siteUrl}#organization` },
   };
 
   const orgSchema = {
@@ -191,10 +193,15 @@ function buildRouteHead(
     '@type': 'SoftwareApplication',
     '@id': `${site.siteUrl}#app`,
     name: 'MKR Music',
+    alternateName: 'mkr-music',
+    description: PAGE_META['/'].description,
     operatingSystem: 'Android 8.0+',
+    softwareRequirements: 'Android 8.0 or higher',
     applicationCategory: 'MusicApplication',
     ...(release.version ? { softwareVersion: release.version } : {}),
     ...(release.sizeLabel ? { fileSize: release.sizeLabel } : {}),
+    keywords:
+      'MKR Music, mkr-music, MKR Music APK, free open-source Android music player, YouTube Music player Android, Spotify playlist import, offline music player synced lyrics',
     image: ogImageUrl,
     screenshot: [
       `${site.siteUrl}assets/screenshots/immersive_player.jpg`,
@@ -208,9 +215,12 @@ function buildRouteHead(
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     url: site.siteUrl,
+    installUrl: `${site.siteUrl}install/`,
+    releaseNotes: `${site.siteUrl}changelog/`,
     downloadUrl:
       'https://github.com/mkr-infinity/mkr-music/releases/latest/download/mkr-music-universal.apk',
     author: { '@id': `${site.siteUrl}#developer` },
+    datePublished: '2025-01-01',
     dateModified: release.publishedAt || LAST_UPDATED,
   };
 
@@ -388,12 +398,36 @@ function buildRouteHead(
     });
   }
 
+  if (route !== '/404/' && route !== '/privacy/') {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${site.siteUrl}#website` },
+      about: { '@id': `${site.siteUrl}#app` },
+      primaryImageOfPage: ogImageUrl,
+      dateModified: versionRelease?.date || release.publishedAt || LAST_UPDATED,
+    });
+  }
+
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  const robotsContent =
+    route === '/404/'
+      ? robots
+      : `${robots}, max-image-preview:large, max-snippet:-1, max-video-preview:-1`;
+  const ogType = route === '/changelog/' ? 'article' : 'website';
+  const keywords =
+    'MKR Music, mkr-music, MKR Music APK, free open-source Android music player, ad-free YouTube Music player Android, Spotify playlist import, offline music player synced lyrics';
 
   return [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
-    `<meta name="robots" content="${robots}" />`,
+    `<meta name="keywords" content="${escapeHtml(keywords)}" />`,
+    `<meta name="author" content="Mohammad Kaif Raja" />`,
+    `<meta name="robots" content="${robotsContent}" />`,
     `<link rel="canonical" href="${canonicalUrl}" />`,
     `<link rel="icon" href="${site.basePath}favicon.ico" sizes="any" />`,
     `<link rel="shortcut icon" href="${site.basePath}favicon.ico" />`,
@@ -403,18 +437,22 @@ function buildRouteHead(
     `<link rel="icon" type="image/png" sizes="512x512" href="${site.basePath}favicon-512x512.png" />`,
     `<link rel="apple-touch-icon" sizes="180x180" href="${site.basePath}apple-touch-icon.png" />`,
     `<link rel="manifest" href="${site.basePath}site.webmanifest" />`,
+    `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:site_name" content="MKR Music" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${ogType}" />`,
     `<meta property="og:url" content="${canonicalUrl}" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
     `<meta property="og:image" content="${ogImageUrl}" />`,
+    `<meta property="og:image:type" content="image/png" />`,
+    `<meta property="og:image:alt" content="MKR Music — Free Open-Source Android Music Player" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
     `<meta name="twitter:image" content="${ogImageUrl}" />`,
+    `<meta name="twitter:image:alt" content="MKR Music — Free Open-Source Android Music Player" />`,
     `<script type="application/ld+json">${jsonLd}</script>`,
   ].join('\n    ');
 }
@@ -497,27 +535,43 @@ function prerenderAndSeoPlugin(
         fs.writeFileSync(outFile, pageHtml, 'utf8');
       }
 
+      const latestDate = release.publishedAt || LAST_UPDATED;
       const sitemapUrls = [
-        { loc: site.siteUrl, lastmod: LAST_UPDATED, priority: '1.0' },
-        { loc: `${site.siteUrl}install/`, lastmod: LAST_UPDATED, priority: '0.8' },
-        { loc: `${site.siteUrl}features/`, lastmod: LAST_UPDATED, priority: '0.8' },
-        { loc: `${site.siteUrl}offline-music-player/`, lastmod: LAST_UPDATED, priority: '0.8' },
-        { loc: `${site.siteUrl}changelog/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        {
+          loc: site.siteUrl,
+          lastmod: latestDate,
+          priority: '1.0',
+          images: [
+            `${site.siteUrl}og-image.png`,
+            `${site.siteUrl}assets/screenshots/immersive_player.jpg`,
+            `${site.siteUrl}assets/screenshots/home.jpg`,
+            `${site.siteUrl}assets/screenshots/lyrics.jpg`,
+          ],
+        },
+        { loc: `${site.siteUrl}install/`, lastmod: latestDate, priority: '0.8', images: [] as string[] },
+        { loc: `${site.siteUrl}features/`, lastmod: latestDate, priority: '0.8', images: [] as string[] },
+        { loc: `${site.siteUrl}offline-music-player/`, lastmod: latestDate, priority: '0.8', images: [] as string[] },
+        { loc: `${site.siteUrl}changelog/`, lastmod: latestDate, priority: '0.8', images: [] as string[] },
         ...changelog.map((rel) => ({
           loc: `${site.siteUrl}changelog/${rel.slug}/`,
-          lastmod: rel.date || LAST_UPDATED,
+          lastmod: rel.date || latestDate,
           priority: '0.7',
+          images: [] as string[],
         })),
-        { loc: `${site.siteUrl}about/`, lastmod: LAST_UPDATED, priority: '0.8' },
-        { loc: `${site.siteUrl}privacy/`, lastmod: LAST_UPDATED, priority: '0.8' },
+        { loc: `${site.siteUrl}about/`, lastmod: LAST_UPDATED, priority: '0.8', images: [] as string[] },
+        { loc: `${site.siteUrl}privacy/`, lastmod: LAST_UPDATED, priority: '0.8', images: [] as string[] },
       ];
       const sitemapXml =
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
-        `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+        `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
         sitemapUrls
           .map(
             (u) =>
-              `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+              `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${u.priority}</priority>${
+                u.images.length
+                  ? '\n' + u.images.map((img) => `    <image:image><image:loc>${img}</image:loc></image:image>`).join('\n')
+                  : ''
+              }\n  </url>`
           )
           .join('\n') +
         `\n</urlset>\n`;
@@ -527,24 +581,9 @@ function prerenderAndSeoPlugin(
         'User-agent: *',
         'Allow: /',
         '',
-        'User-agent: Googlebot',
-        'Allow: /',
-        '',
-        'User-agent: Googlebot-Image',
-        'Allow: /',
-        '',
-        'User-agent: OAI-SearchBot',
-        'Allow: /',
-        '',
-        'User-agent: GPTBot',
-        'Allow: /',
-        '',
-        'User-agent: PerplexityBot',
-        'Allow: /',
-        '',
-        'User-agent: ClaudeBot',
-        'Allow: /',
-        '',
+        ...['Googlebot', 'Googlebot-Image', 'Bingbot', 'msnbot', 'DuckDuckBot', 'YandexBot', 'Applebot', 'Applebot-Extended', 'OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'Google-Extended'].flatMap(
+          (ua) => [`User-agent: ${ua}`, 'Allow: /', '']
+        ),
         `Sitemap: ${site.siteUrl}sitemap.xml`,
         '',
       ].join('\n');

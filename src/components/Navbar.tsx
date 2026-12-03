@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { OFFICIAL_LINKS } from '@/lib/release';
 import { APP_LOGO, getRouteUrl, handleLogoError } from '@/lib/assets';
@@ -7,6 +7,15 @@ import { ExpressiveCookie } from './ExpressiveShapes';
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const homeBase = getRouteUrl('/');
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { label: 'Features', href: `${homeBase}#features` },
@@ -23,23 +32,23 @@ export const Navbar: React.FC = () => {
     >
       <div className="w-full max-w-5xl pointer-events-auto">
         {/* Split Expressive Navigation: Left Clay Dock + Detached Cookie APK Action */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="clay-navbar flex items-center gap-3 px-3 sm:px-4 py-1.5 flex-1 md:flex-initial">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
+          <div className="clay-navbar flex items-center gap-2 sm:gap-3 px-2.5 sm:px-4 py-1.5 flex-1 md:flex-initial min-w-0">
             <a
               href={homeBase}
-              className="flex items-center gap-2.5 group rounded-full pr-1"
+              className="flex items-center gap-2 sm:gap-2.5 group rounded-full pr-1 shrink-0"
             >
-              <ExpressiveCookie className="h-9 w-9 shrink-0">
+              <ExpressiveCookie className="h-8 w-8 sm:h-9 sm:w-9 shrink-0">
                 <img
                   src={APP_LOGO}
                   onError={handleLogoError}
                   alt="MKR Music logo"
                   width={26}
                   height={26}
-                  className="w-6 h-6 rounded-full object-cover"
+                  className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover"
                 />
               </ExpressiveCookie>
-              <span className="font-extrabold text-sm sm:text-base tracking-tight text-anime-cream group-hover:text-anime-green transition-colors">
+              <span className="font-extrabold text-sm sm:text-base tracking-tight text-anime-cream group-hover:text-anime-green transition-colors whitespace-nowrap">
                 MKR Music
               </span>
             </a>
@@ -60,12 +69,12 @@ export const Navbar: React.FC = () => {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <a
               href={OFFICIAL_LINKS.universalApkDownload}
               download={OFFICIAL_LINKS.universalApkName}
-              className="clay-cookie-btn text-xs sm:text-sm"
-              style={{ padding: '0.6875rem 1.25rem' }}
+              className="clay-cookie-btn text-xs sm:text-sm whitespace-nowrap"
+              style={{ padding: '0.625rem 0.9375rem' }}
             >
               <Download size={15} aria-hidden="true" />
               <span>Get APK</span>
@@ -76,8 +85,8 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="md:hidden clay-cookie-secondary"
-              style={{ padding: '0.6875rem' }}
+              className="md:hidden clay-cookie-secondary shrink-0"
+              style={{ padding: '0.625rem' }}
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -88,15 +97,9 @@ export const Navbar: React.FC = () => {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="md:hidden mt-3 clay-popup p-4 space-y-2 shadow-2xl"
+            className="md:hidden mt-3 clay-popup p-4 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain shadow-2xl"
           >
-            <div className="flex items-center justify-between px-2 pb-2 border-b border-white/10">
-              <span className="text-xs font-mono uppercase tracking-wider text-anime-green">
-                Navigate
-              </span>
-              <span className="text-[11px] font-mono text-anime-cream/55">MKR Music</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2 pt-1">
+            <div className="grid grid-cols-2 gap-2">
               {navLinks.map((link) => (
                 <a
                   key={link.label}

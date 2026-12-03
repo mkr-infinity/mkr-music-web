@@ -98,7 +98,7 @@ export const SupportSection: React.FC = () => {
                   <div className="w-12 h-12 rounded-2xl bg-anime-green/15 text-anime-green flex items-center justify-center border border-anime-green/30">
                     <CreditCard size={22} aria-hidden="true" />
                   </div>
-                  <span className="text-xs font-mono text-anime-green font-semibold">
+                  <span className="text-xs font-semibold text-anime-green">
                     Direct UPI (India)
                   </span>
                 </div>
@@ -111,10 +111,10 @@ export const SupportSection: React.FC = () => {
                 </p>
 
                 {/* Static UPI ID Display Field */}
-                <div className="p-4 rounded-2xl bg-graphite-950/90 border border-white/10 mb-5 select-all flex items-center justify-between font-mono text-sm">
-                  <div className="flex flex-col">
-                    <span className="text-[11px] text-anime-cream/70 uppercase tracking-wider">Official UPI ID</span>
-                    <span className="text-anime-green font-bold text-base sm:text-lg">{OFFICIAL_LINKS.upiId}</span>
+                <div className="p-4 rounded-2xl bg-graphite-950/90 border border-white/10 mb-5 select-all flex items-center justify-between text-sm">
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-[11px] font-semibold text-anime-cream/70 uppercase tracking-wider">Official UPI ID</span>
+                    <span className="font-mono text-anime-green font-bold text-base sm:text-lg break-all">{OFFICIAL_LINKS.upiId}</span>
                   </div>
                 </div>
 
@@ -156,7 +156,7 @@ export const SupportSection: React.FC = () => {
                   <div className="w-12 h-12 rounded-2xl bg-anime-yellow/15 text-anime-yellow flex items-center justify-center border border-anime-yellow/30">
                     <Coffee size={22} aria-hidden="true" />
                   </div>
-                  <span className="text-xs font-mono text-anime-yellow font-semibold">
+                  <span className="text-xs font-semibold text-anime-yellow">
                     Cards &amp; PayPal
                   </span>
                 </div>
@@ -168,10 +168,10 @@ export const SupportSection: React.FC = () => {
                   Back development using international debit/credit cards, Apple Pay, Google Pay, or PayPal via the official Buy Me a Coffee page.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-graphite-950/90 border border-white/10 mb-5 flex items-center justify-between font-mono text-sm">
-                  <div className="flex flex-col">
-                    <span className="text-[11px] text-anime-cream/70 uppercase tracking-wider">Creator Page</span>
-                    <span className="text-anime-yellow font-bold">buymeacoffee.com/mkr_infinity</span>
+                <div className="p-4 rounded-2xl bg-graphite-950/90 border border-white/10 mb-5 flex items-center justify-between text-sm">
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-[11px] font-semibold text-anime-cream/70 uppercase tracking-wider">Creator Page</span>
+                    <span className="font-mono text-anime-yellow font-bold break-all">buymeacoffee.com/mkr_infinity</span>
                   </div>
                 </div>
               </div>
@@ -205,17 +205,19 @@ export const SupportSection: React.FC = () => {
           if (e.target === dialogRef.current) setShowThankYouModal(false);
         }}
         aria-labelledby="thank-you-heading"
-        className="clay-dialog clay-popup m-auto w-[min(92dvw,28rem)] p-6 sm:p-8 text-center text-anime-cream"
+        className="clay-dialog clay-popup m-auto max-h-[92dvh] overflow-y-auto overscroll-contain w-[min(92dvw,28rem)] p-5 sm:p-8 text-center text-anime-cream"
       >
-        <button
-          type="button"
-          onClick={() => setShowThankYouModal(false)}
-          className="clay-cookie-secondary absolute top-4 right-4"
-          style={{ padding: '0.5rem' }}
-          aria-label="Close thank-you message"
-        >
-          <X size={16} aria-hidden="true" />
-        </button>
+        <div className="flex justify-end mb-1">
+          <button
+            type="button"
+            onClick={() => setShowThankYouModal(false)}
+            className="clay-cookie-secondary shrink-0"
+            style={{ padding: '0.5rem' }}
+            aria-label="Close thank-you message"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
 
         <div className="relative mx-auto w-16 h-16 mb-5 flex items-center justify-center">
           <ExpressiveCookie className="h-14 w-14">
